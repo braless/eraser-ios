@@ -81,7 +81,7 @@ def run_config(model, img, mask, cfg, torch, np):
 
     if masked:
         # 先归一化再置零，和官方 dataloader 的顺序一致
-        x = x * (1.0 - gray)
+        x = x * (1.0 - gray[..., None])
 
     t_img = torch.from_numpy(np.ascontiguousarray(x.transpose(2, 0, 1)[None]))
     t_mask = torch.from_numpy(gray[None, None].copy())
@@ -98,7 +98,13 @@ def run_config(model, img, mask, cfg, torch, np):
         arr = (arr + 1.0) * 127.5
     elif out_norm == "x255":
         arr = arr * 255.0
-    return np.clip(arr, 0, 255).astype(np.uint8)
+    gen = np.clip(arr, 0, 255).astype(np.float32)
+
+    # 官方 results 是「生成结果按遮罩贴回原图」之后的成品，
+    # 这里做同样的事再比，否则洞外区域会被算成误差。
+    m = mask.astype(np.float32)[..., None] / 255.0
+    blended = img.astype(np.float32) * (1.0 - m) + gen * m
+    return np.clip(blended, 0, 255).astype(np.uint8)
 
 
 def find_reference(repo, resolution, sample):
