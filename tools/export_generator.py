@@ -220,7 +220,8 @@ def main() -> int:
                              color_layout=ct.colorlayout.RGB),
             ],
             outputs=[
-                ct.ImageType(name="output", shape=(1, 3, size, size),
+                # 注意：输出不能指定 shape，coremltools 会从输入和图自动推断
+                ct.ImageType(name="output",
                              scale=255.0, bias=[0.0, 0.0, 0.0],
                              color_layout=ct.colorlayout.RGB),
             ],
