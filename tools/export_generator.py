@@ -113,23 +113,37 @@ def find_reference(repo, resolution, sample):
     if dataset is None:
         return None, None
     base = os.path.join(repo, "examples", dataset)
-    for rel in (os.path.join("results", "migan", f"{sample}.png"),
-                os.path.join("results", f"{sample}.png")):
-        path = os.path.join(base, rel)
-        if os.path.exists(path):
-            return base, path
+    for sub in (os.path.join("results", "migan"), "results"):
+        hit = find_file(os.path.join(base, sub), sample)
+        if hit:
+            return base, hit
     return base, None
 
 
+IMG_EXTS = (".png", ".jpg", ".jpeg", ".webp", ".bmp")
+
+
+def find_file(directory, stem):
+    for ext in IMG_EXTS:
+        path = os.path.join(directory, f"{stem}{ext}")
+        if os.path.exists(path):
+            return path
+    return None
+
+
 def pick_sample(base, sample):
-    """256 / 512 两个数据集的图片命名不一致，找不到就退到目录里第一张。"""
-    if os.path.exists(os.path.join(base, "images", f"{sample}.png")):
+    """256 / 512 两个数据集的图片命名和扩展名都不一致，找不到就退到目录里第一张。"""
+    hit = find_file(os.path.join(base, "images"), sample)
+    if hit:
         return sample
-    hits = sorted(glob.glob(os.path.join(base, "images", "*.png")))
+
+    hits = []
+    for ext in IMG_EXTS:
+        hits += glob.glob(os.path.join(base, "images", f"*{ext}"))
     if not hits:
         return None
-    stem = os.path.splitext(os.path.basename(hits[0]))[0]
-    print(f"[sample] {sample}.png 不存在，改用 {stem}.png")
+    stem = os.path.splitext(os.path.basename(sorted(hits)[0]))[0]
+    print(f"[sample] {sample} 不存在，改用 {stem}")
     return stem
 
 
@@ -169,11 +183,11 @@ def main() -> int:
     if stem != args.sample:
         _, ref_path = find_reference(repo, size, stem)
 
-    img_path = os.path.join(base, "images", f"{stem}.png")
-    mask_path = os.path.join(base, "masks", f"{stem}.png")
+    img_path = find_file(os.path.join(base, "images"), stem)
+    mask_path = find_file(os.path.join(base, "masks"), stem)
 
-    if not os.path.exists(img_path) or not os.path.exists(mask_path):
-        print(f"[fatal] 缺少样例 {img_path} / {mask_path}", file=sys.stderr)
+    if img_path is None or mask_path is None:
+        print(f"[fatal] 缺少样例 {base}/images|masks/{stem}", file=sys.stderr)
         return 2
 
     img_np = np.array(Image.open(img_path).convert("RGB").resize((size, size), Image.BICUBIC))

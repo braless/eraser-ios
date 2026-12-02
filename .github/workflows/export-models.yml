@@ -77,6 +77,7 @@ jobs:
           ls -lh
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: migan-coreml
           path: |
