@@ -1,0 +1,2728 @@
+{
+  "sha": "2b793c5ece43f4253e32d4afc257120a5deed6f5",
+  "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/2b793c5ece43f4253e32d4afc257120a5deed6f5",
+  "tree": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "faeb55fcdfa02f3b3db7e6da092a6a38719fea64",
+      "size": 122,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/faeb55fcdfa02f3b3db7e6da092a6a38719fea64"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66247bb1c9e330a954d7edeb56f77d823e6f2fca",
+      "size": 1083,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/66247bb1c9e330a954d7edeb56f77d823e6f2fca"
+    },
+    {
+      "path": "LICENSE-WEIGHTS",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66247bb1c9e330a954d7edeb56f77d823e6f2fca",
+      "size": 1083,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/66247bb1c9e330a954d7edeb56f77d823e6f2fca"
+    },
+    {
+      "path": "README.md",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "040bf79ac4f4ec6ac406aa1478b1e01e2ee863ec",
+      "size": 12659,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/040bf79ac4f4ec6ac406aa1478b1e01e2ee863ec"
+    },
+    {
+      "path": "__assets__",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "53ef1a5390abd0a7f0cda92c0e5669c2bd43d484",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/53ef1a5390abd0a7f0cda92c0e5669c2bd43d484"
+    },
+    {
+      "path": "__assets__/github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f8e5c31697b23b5382062283549a00b057e8c486",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/f8e5c31697b23b5382062283549a00b057e8c486"
+    },
+    {
+      "path": "__assets__/github/teaser.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb2caf23adb9526cc85b85b8be4fe3d16dd1d5cf",
+      "size": 1595584,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/bb2caf23adb9526cc85b85b8be4fe3d16dd1d5cf"
+    },
+    {
+      "path": "configs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "992037e1e9c17904bf8c3fc830a39c974d58a8f6",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/992037e1e9c17904bf8c3fc830a39c974d58a8f6"
+    },
+    {
+      "path": "configs/dataset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "dac6317a954d2646b5c1486ceee78bd1a962eb66",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/dac6317a954d2646b5c1486ceee78bd1a962eb66"
+    },
+    {
+      "path": "configs/dataset/ffhq.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2b436daca5f27c64141525ccd3f26f02b4002f9",
+      "size": 2164,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/f2b436daca5f27c64141525ccd3f26f02b4002f9"
+    },
+    {
+      "path": "configs/dataset/places2.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "509a7122bfc5d8b25f0a9295a04a5e2cfda1d811",
+      "size": 1072,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/509a7122bfc5d8b25f0a9295a04a5e2cfda1d811"
+    },
+    {
+      "path": "configs/experiment",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "db1268ba16f267215aa82ff14dd82842879e09de",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/db1268ba16f267215aa82ff14dd82842879e09de"
+    },
+    {
+      "path": "configs/experiment/ablation_dw_places256.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3ceeabf66eb5f3fc56766f9d50cbc258a145f89",
+      "size": 1241,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/b3ceeabf66eb5f3fc56766f9d50cbc258a145f89"
+    },
+    {
+      "path": "configs/experiment/ablation_dw_reparam_kd_places256.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53af96df07aa19a473d15fb03dcb9c03d3e6bf9a",
+      "size": 1435,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/53af96df07aa19a473d15fb03dcb9c03d3e6bf9a"
+    },
+    {
+      "path": "configs/experiment/ablation_dw_reparam_places256.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38dba8aba46105c59e177533b35f382acd928633",
+      "size": 1257,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/38dba8aba46105c59e177533b35f382acd928633"
+    },
+    {
+      "path": "configs/experiment/comodgan_ffhq256.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e067b775dbf6ff44466dfa10d9664c7a86914ba5",
+      "size": 1250,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/e067b775dbf6ff44466dfa10d9664c7a86914ba5"
+    },
+    {
+      "path": "configs/experiment/comodgan_places256.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aae6faf1befb124298da1a4b14ea396caf82db28",
+      "size": 1250,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/aae6faf1befb124298da1a4b14ea396caf82db28"
+    },
+    {
+      "path": "configs/experiment/comodgan_places512.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e24ef5f077995935764de0f8910beb9902e000ca",
+      "size": 1250,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/e24ef5f077995935764de0f8910beb9902e000ca"
+    },
+    {
+      "path": "configs/experiment/migan_ffhq256.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f89672a665f5b96b88f86435513f26c21d564f50",
+      "size": 1432,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/f89672a665f5b96b88f86435513f26c21d564f50"
+    },
+    {
+      "path": "configs/experiment/migan_places256.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53af96df07aa19a473d15fb03dcb9c03d3e6bf9a",
+      "size": 1435,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/53af96df07aa19a473d15fb03dcb9c03d3e6bf9a"
+    },
+    {
+      "path": "configs/experiment/migan_places512.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4361a3cd6c8e06258c7d8d6f9519758c1c6fa59",
+      "size": 1435,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/f4361a3cd6c8e06258c7d8d6f9519758c1c6fa59"
+    },
+    {
+      "path": "configs/model",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "14975d602db1e3a551412dd8be22a6892985029e",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/14975d602db1e3a551412dd8be22a6892985029e"
+    },
+    {
+      "path": "configs/model/comodgan.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a657e157c12a11676968feb184b2faa026bb188a",
+      "size": 2238,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/a657e157c12a11676968feb184b2faa026bb188a"
+    },
+    {
+      "path": "configs/model/migan.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb7c61eab9397c643556cad3729791b3d259bffa",
+      "size": 6027,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/fb7c61eab9397c643556cad3729791b3d259bffa"
+    },
+    {
+      "path": "dnnlib",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a860cc2498b042f5cf25486d63acf8b380608430",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/a860cc2498b042f5cf25486d63acf8b380608430"
+    },
+    {
+      "path": "dnnlib/__init__.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "2f08cf36f11f9b0fd94c1b7caeadf69b98375b04",
+      "size": 478,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/2f08cf36f11f9b0fd94c1b7caeadf69b98375b04"
+    },
+    {
+      "path": "dnnlib/util.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "76725336d01e75e1c68daa88be47f4fde0bbc63b",
+      "size": 16627,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/76725336d01e75e1c68daa88be47f4fde0bbc63b"
+    },
+    {
+      "path": "examples",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "26c067b0697393cc677b0ec35d6b55a6079dfcdc",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/26c067b0697393cc677b0ec35d6b55a6079dfcdc"
+    },
+    {
+      "path": "examples/ffhq_256_freeform",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "03a08715fc56312cf719d80585c114302844c819",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/03a08715fc56312cf719d80585c114302844c819"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f61161434c80d22a2370b6497a935603d8efad4e",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/f61161434c80d22a2370b6497a935603d8efad4e"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images/1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7320b5e0208fe95c7081d9b3b5f84fea783a97ad",
+      "size": 196993,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/7320b5e0208fe95c7081d9b3b5f84fea783a97ad"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images/10.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "608b004e39f19770f0efbbeabba5eb68b47b0849",
+      "size": 196993,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/608b004e39f19770f0efbbeabba5eb68b47b0849"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images/11.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3aa8137b93d39b6192aa3107ce070e4f69726bfc",
+      "size": 196993,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/3aa8137b93d39b6192aa3107ce070e4f69726bfc"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images/12.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "707c6aa5f9c05b760a85164471ba84866ee115b7",
+      "size": 196993,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/707c6aa5f9c05b760a85164471ba84866ee115b7"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images/13.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d18b27a936b7efe02f60687e23d7fce83976fc0c",
+      "size": 196993,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/d18b27a936b7efe02f60687e23d7fce83976fc0c"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images/14.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ee7d7d6216577703e025018c157cc98fee0bb62",
+      "size": 196993,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/0ee7d7d6216577703e025018c157cc98fee0bb62"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images/15.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50932feb73fdd8f6e267cca6de4dc2f277c88337",
+      "size": 196993,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/50932feb73fdd8f6e267cca6de4dc2f277c88337"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images/16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8dceb0219ee9629e608d6b33cc1566ac9e3c899",
+      "size": 196993,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/d8dceb0219ee9629e608d6b33cc1566ac9e3c899"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images/17.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4910ac02782f3c4f7c8eebc16d76e796d4a7b992",
+      "size": 196993,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/4910ac02782f3c4f7c8eebc16d76e796d4a7b992"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images/18.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6941c68dfaee049219c44d20924d360d5138476f",
+      "size": 196993,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/6941c68dfaee049219c44d20924d360d5138476f"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images/2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22cea7a19d46c98e66d498057ac11e0238f051b2",
+      "size": 196993,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/22cea7a19d46c98e66d498057ac11e0238f051b2"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images/3.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17e203f0a0279a032f52b9f02410496c0194003d",
+      "size": 196993,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/17e203f0a0279a032f52b9f02410496c0194003d"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images/4.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbdd9395b3ef791703295adc7780c6b7dcd7eb52",
+      "size": 196993,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/cbdd9395b3ef791703295adc7780c6b7dcd7eb52"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images/5.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "170dee546af11412e19edf01bb721162b1231136",
+      "size": 196993,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/170dee546af11412e19edf01bb721162b1231136"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images/6.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d35c724595ff5e504a027264602b500173aa13c9",
+      "size": 196993,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/d35c724595ff5e504a027264602b500173aa13c9"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images/7.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e617fc3c203c79ae86e99e06ed70de85dab74d42",
+      "size": 196993,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/e617fc3c203c79ae86e99e06ed70de85dab74d42"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images/8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27f4abd2d58f2cd5b527618c675992bdcdedbf1a",
+      "size": 196993,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/27f4abd2d58f2cd5b527618c675992bdcdedbf1a"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/images/9.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecab50b249d9ac653f942cb9d8c5448feb8a0a7c",
+      "size": 196993,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/ecab50b249d9ac653f942cb9d8c5448feb8a0a7c"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1eb42081718e062a538f739f244c6aa0a50f540a",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/1eb42081718e062a538f739f244c6aa0a50f540a"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks/1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdf0b4f084096ac0ae8164bb389915d4b89d6f7b",
+      "size": 644,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/fdf0b4f084096ac0ae8164bb389915d4b89d6f7b"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks/10.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "560649935db62bcf5471b33b3f606e4bebc5761c",
+      "size": 1540,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/560649935db62bcf5471b33b3f606e4bebc5761c"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks/11.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dff982c1a9bbbb5b1d0c22eb276359568bceb784",
+      "size": 588,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/dff982c1a9bbbb5b1d0c22eb276359568bceb784"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks/12.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "630655346d6a40ecd9f3bdfa620c6617f170397b",
+      "size": 1332,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/630655346d6a40ecd9f3bdfa620c6617f170397b"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks/13.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91a1b59da85f9fdc9006e01b8e6c25a07617af40",
+      "size": 1111,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/91a1b59da85f9fdc9006e01b8e6c25a07617af40"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks/14.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "987037c9d83f57234e4866da7d68f065659d3836",
+      "size": 1032,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/987037c9d83f57234e4866da7d68f065659d3836"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks/15.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d53bae65d0e6e88184b60d0edc90c45693de24b",
+      "size": 1306,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/6d53bae65d0e6e88184b60d0edc90c45693de24b"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks/16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ee1c9b43bb65f0cf4e55a2da7f3e4304e34f9ab",
+      "size": 1299,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/7ee1c9b43bb65f0cf4e55a2da7f3e4304e34f9ab"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks/17.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa06de0332436dd6de866c20d6632b14e3d34edd",
+      "size": 1846,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/fa06de0332436dd6de866c20d6632b14e3d34edd"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks/18.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a665f2636ad189a3c55c8fedb215ce79f708a02",
+      "size": 1419,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/2a665f2636ad189a3c55c8fedb215ce79f708a02"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks/2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28b0b06c590e0e95e24b8cdd78e0ad9efe8e9ae7",
+      "size": 2124,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/28b0b06c590e0e95e24b8cdd78e0ad9efe8e9ae7"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks/3.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "825315bd2b800767d0c0d30066b70938c1360e2b",
+      "size": 1529,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/825315bd2b800767d0c0d30066b70938c1360e2b"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks/4.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6e81c7e05daa7bbf37e25f6ed8ce84c9f42a04c",
+      "size": 556,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/f6e81c7e05daa7bbf37e25f6ed8ce84c9f42a04c"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks/5.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e77ccee96dfa8476ac6d7ef021e4b83c7d05bf2",
+      "size": 1442,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/2e77ccee96dfa8476ac6d7ef021e4b83c7d05bf2"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks/6.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5295806e8f5b23a464a06b79a64b0b3ce23a119",
+      "size": 1506,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/f5295806e8f5b23a464a06b79a64b0b3ce23a119"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks/7.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42d32fc37ff3e38fc05dfc6566f64cf5c226c65e",
+      "size": 794,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/42d32fc37ff3e38fc05dfc6566f64cf5c226c65e"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks/8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d634f5a24d7eee81dadd02506829749a4a26c8d",
+      "size": 1367,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/7d634f5a24d7eee81dadd02506829749a4a26c8d"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/masks/9.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5c2d0f50c682c362e413dd7c732bc9f5d5ce014",
+      "size": 1383,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/f5c2d0f50c682c362e413dd7c732bc9f5d5ce014"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3a2c188f392268d380ffc26483f888ea9f24f99e",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/3a2c188f392268d380ffc26483f888ea9f24f99e"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "66d19675843160d4109222a8b68edecccb3ed4d1",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/66d19675843160d4109222a8b68edecccb3ed4d1"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan/1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f68ee089627b7c3eafd8092b84ca3b19d77b666",
+      "size": 109455,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/6f68ee089627b7c3eafd8092b84ca3b19d77b666"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan/10.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15230341e73fe98838339a8756f152fa9ac6db12",
+      "size": 110362,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/15230341e73fe98838339a8756f152fa9ac6db12"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan/11.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20a650e5fad8324ba6f81e06cbfa3ef8671adb6e",
+      "size": 99691,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/20a650e5fad8324ba6f81e06cbfa3ef8671adb6e"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan/12.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0880a02dcea184139d02e7d8c95262f7c30f219a",
+      "size": 96763,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/0880a02dcea184139d02e7d8c95262f7c30f219a"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan/13.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79d8cbfd91fcb44a5a79586d8cd660f848041809",
+      "size": 115483,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/79d8cbfd91fcb44a5a79586d8cd660f848041809"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan/14.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71f8a6b0f7ad66258e3e0222c55a1f3c1b20b6f9",
+      "size": 104596,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/71f8a6b0f7ad66258e3e0222c55a1f3c1b20b6f9"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan/15.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ae227a9e6530925656ee7730938f65fdef8f5f3",
+      "size": 126929,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/3ae227a9e6530925656ee7730938f65fdef8f5f3"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan/16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4a7c40e76c663ad6ede4981f264f027f8d0bbf9",
+      "size": 93388,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/d4a7c40e76c663ad6ede4981f264f027f8d0bbf9"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan/17.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "318176ab080174e72fd92a560c6b8ce56cbf07eb",
+      "size": 105625,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/318176ab080174e72fd92a560c6b8ce56cbf07eb"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan/18.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "124be3e98ea1b94c2a2389d145c2b0de0ad8dabf",
+      "size": 97780,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/124be3e98ea1b94c2a2389d145c2b0de0ad8dabf"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan/2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "003bdb2a9c881deae3863c29ce0bb1d1ab254381",
+      "size": 116920,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/003bdb2a9c881deae3863c29ce0bb1d1ab254381"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan/3.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ca9edcabee503a7084d8ab469f2fc5690ef6a12",
+      "size": 97713,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/2ca9edcabee503a7084d8ab469f2fc5690ef6a12"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan/4.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c23ab1d9c3589b85f05a37e86f8225af4990018",
+      "size": 107198,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/6c23ab1d9c3589b85f05a37e86f8225af4990018"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan/5.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "989684a2f8d633154584a71b39ab0f89319ac2d6",
+      "size": 99552,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/989684a2f8d633154584a71b39ab0f89319ac2d6"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan/6.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e857704c8b5385fabb3538cb86dce1138513bb98",
+      "size": 102706,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/e857704c8b5385fabb3538cb86dce1138513bb98"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan/7.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69f248dd9ec3dca45412dc10797c2e8fcd2caba1",
+      "size": 97856,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/69f248dd9ec3dca45412dc10797c2e8fcd2caba1"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan/8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd454d8c46d7c5efff1d1733656110cc71909536",
+      "size": 118685,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/dd454d8c46d7c5efff1d1733656110cc71909536"
+    },
+    {
+      "path": "examples/ffhq_256_freeform/results/migan/9.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d2ee966b6d6253a924522f4beddde15e35b4d6ca",
+      "size": 112680,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/d2ee966b6d6253a924522f4beddde15e35b4d6ca"
+    },
+    {
+      "path": "examples/places2_256_freeform",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4e3f5378b88e3e4c65ecac054b4657faaf5b38b6",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/4e3f5378b88e3e4c65ecac054b4657faaf5b38b6"
+    },
+    {
+      "path": "examples/places2_256_freeform/images",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f360801695b90cfcf10b2bac476e6d2d86799c50",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/f360801695b90cfcf10b2bac476e6d2d86799c50"
+    },
+    {
+      "path": "examples/places2_256_freeform/images/Places365_val_00000262.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "869bbbbd599fad40192aac002a93dd730047a53d",
+      "size": 19546,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/869bbbbd599fad40192aac002a93dd730047a53d"
+    },
+    {
+      "path": "examples/places2_256_freeform/images/Places365_val_00000267.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cd80a6dc1acec1e3da34094e4774b0395f73a30",
+      "size": 15969,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/8cd80a6dc1acec1e3da34094e4774b0395f73a30"
+    },
+    {
+      "path": "examples/places2_256_freeform/images/Places365_val_00000285.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c0ff4744253aefeb9b9b268ceabda1cf7102c6b",
+      "size": 19007,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/9c0ff4744253aefeb9b9b268ceabda1cf7102c6b"
+    },
+    {
+      "path": "examples/places2_256_freeform/images/Places365_val_00000332.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea7419e502550612701cc20184daa80a390184fb",
+      "size": 13316,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/ea7419e502550612701cc20184daa80a390184fb"
+    },
+    {
+      "path": "examples/places2_256_freeform/images/Places365_val_00000352.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbf3ac29cfe4e23018815434244f55ba0d71026c",
+      "size": 7557,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/dbf3ac29cfe4e23018815434244f55ba0d71026c"
+    },
+    {
+      "path": "examples/places2_256_freeform/images/Places365_val_00000495.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03b72c3e6e1728e45178d4b423147907c857a6a0",
+      "size": 11975,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/03b72c3e6e1728e45178d4b423147907c857a6a0"
+    },
+    {
+      "path": "examples/places2_256_freeform/images/Places365_val_00010702.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8662ba244c6f25d24412ee36f8b6da57daf2dd93",
+      "size": 8937,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/8662ba244c6f25d24412ee36f8b6da57daf2dd93"
+    },
+    {
+      "path": "examples/places2_256_freeform/images/Places365_val_00012329.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22a9d67438b0c66ece761ab6ad58183619f6e04c",
+      "size": 13157,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/22a9d67438b0c66ece761ab6ad58183619f6e04c"
+    },
+    {
+      "path": "examples/places2_256_freeform/images/Places365_val_00012996.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a94bd15c7ef45ebc38dfac5f9f4488e3c9dbbeda",
+      "size": 5864,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/a94bd15c7ef45ebc38dfac5f9f4488e3c9dbbeda"
+    },
+    {
+      "path": "examples/places2_256_freeform/images/Places365_val_00014605.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa70fa02c7a774b7ecf9de13b865aa3b1f3753aa",
+      "size": 4566,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/fa70fa02c7a774b7ecf9de13b865aa3b1f3753aa"
+    },
+    {
+      "path": "examples/places2_256_freeform/images/Places365_val_00017131.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "920e1f5a15953881fb4e22bc2fa23516e59dec25",
+      "size": 6463,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/920e1f5a15953881fb4e22bc2fa23516e59dec25"
+    },
+    {
+      "path": "examples/places2_256_freeform/images/Places365_val_00020807.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f813394970a2af0ae24a2c0b0b1417201f25e57",
+      "size": 12728,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/1f813394970a2af0ae24a2c0b0b1417201f25e57"
+    },
+    {
+      "path": "examples/places2_256_freeform/images/Places365_val_00024714.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c93b840b211eca6d711e5d6a4e5948637ca49886",
+      "size": 12339,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/c93b840b211eca6d711e5d6a4e5948637ca49886"
+    },
+    {
+      "path": "examples/places2_256_freeform/images/Places365_val_00025169.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41219cec73525f0d7670ee4b30b0a5f7c78f5fbf",
+      "size": 11742,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/41219cec73525f0d7670ee4b30b0a5f7c78f5fbf"
+    },
+    {
+      "path": "examples/places2_256_freeform/images/Places365_val_00029797.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c4a5c1634c2b14976034a2ae32754292f45a42e",
+      "size": 12821,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/6c4a5c1634c2b14976034a2ae32754292f45a42e"
+    },
+    {
+      "path": "examples/places2_256_freeform/images/Places365_val_00032775.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "606361189eadd5ee0a0421445390dad254aa4d38",
+      "size": 7090,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/606361189eadd5ee0a0421445390dad254aa4d38"
+    },
+    {
+      "path": "examples/places2_256_freeform/masks",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9f14d41af01d57af2091524945a5c3295d5291c0",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/9f14d41af01d57af2091524945a5c3295d5291c0"
+    },
+    {
+      "path": "examples/places2_256_freeform/masks/Places365_val_00000262.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c253d1940682fe292d1386a61e990e20db1b4455",
+      "size": 1390,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/c253d1940682fe292d1386a61e990e20db1b4455"
+    },
+    {
+      "path": "examples/places2_256_freeform/masks/Places365_val_00000267.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80a51859f33be8b621efba1770446130922eab75",
+      "size": 1372,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/80a51859f33be8b621efba1770446130922eab75"
+    },
+    {
+      "path": "examples/places2_256_freeform/masks/Places365_val_00000285.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95ee61970a5fc7fd8ea0d60ba4446d3d40a25b48",
+      "size": 1277,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/95ee61970a5fc7fd8ea0d60ba4446d3d40a25b48"
+    },
+    {
+      "path": "examples/places2_256_freeform/masks/Places365_val_00000332.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aab1713553071f585360bcfe91703f0590c13147",
+      "size": 1512,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/aab1713553071f585360bcfe91703f0590c13147"
+    },
+    {
+      "path": "examples/places2_256_freeform/masks/Places365_val_00000352.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "822e731f9840f7dd83912aea7c14e0bb4c4f48a6",
+      "size": 1102,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/822e731f9840f7dd83912aea7c14e0bb4c4f48a6"
+    },
+    {
+      "path": "examples/places2_256_freeform/masks/Places365_val_00000495.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0433c2410cf17116fc2f09e5e7fb81292fd8b755",
+      "size": 1103,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/0433c2410cf17116fc2f09e5e7fb81292fd8b755"
+    },
+    {
+      "path": "examples/places2_256_freeform/masks/Places365_val_00010702.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8431254a537ce90f48e56dcff29dd5fb3e04c663",
+      "size": 643,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/8431254a537ce90f48e56dcff29dd5fb3e04c663"
+    },
+    {
+      "path": "examples/places2_256_freeform/masks/Places365_val_00012329.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef3fa396b4b64f5aafdf275b32a5bb0c4209b583",
+      "size": 1170,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/ef3fa396b4b64f5aafdf275b32a5bb0c4209b583"
+    },
+    {
+      "path": "examples/places2_256_freeform/masks/Places365_val_00012996.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73dccf739b3eb2709920f4724dd586ae9d8ecd9a",
+      "size": 1444,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/73dccf739b3eb2709920f4724dd586ae9d8ecd9a"
+    },
+    {
+      "path": "examples/places2_256_freeform/masks/Places365_val_00014605.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dacb0c52fb7468cdb891d28d384438d5173075aa",
+      "size": 1245,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/dacb0c52fb7468cdb891d28d384438d5173075aa"
+    },
+    {
+      "path": "examples/places2_256_freeform/masks/Places365_val_00017131.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6081e7a680011b685a09baba0ac025b2054b74b5",
+      "size": 1638,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/6081e7a680011b685a09baba0ac025b2054b74b5"
+    },
+    {
+      "path": "examples/places2_256_freeform/masks/Places365_val_00020807.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e6e3f1fa30312575aba035d95676226dbc34779",
+      "size": 1502,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/1e6e3f1fa30312575aba035d95676226dbc34779"
+    },
+    {
+      "path": "examples/places2_256_freeform/masks/Places365_val_00024714.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "522569838adee41abc996befa92d63483ffd3153",
+      "size": 1175,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/522569838adee41abc996befa92d63483ffd3153"
+    },
+    {
+      "path": "examples/places2_256_freeform/masks/Places365_val_00025169.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7ed8ab37a7516ba1c52f7b6057167cf68720590",
+      "size": 1628,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/c7ed8ab37a7516ba1c52f7b6057167cf68720590"
+    },
+    {
+      "path": "examples/places2_256_freeform/masks/Places365_val_00029797.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7f25a279a0f665d54589659fd178b94e602e861",
+      "size": 1291,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/a7f25a279a0f665d54589659fd178b94e602e861"
+    },
+    {
+      "path": "examples/places2_256_freeform/masks/Places365_val_00032775.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ca85b6955631e39a1ec268fab2b59674287f9d1",
+      "size": 1540,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/1ca85b6955631e39a1ec268fab2b59674287f9d1"
+    },
+    {
+      "path": "examples/places2_256_freeform/results",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3eeacdd15b1555843470c1f2e951663b08736def",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/3eeacdd15b1555843470c1f2e951663b08736def"
+    },
+    {
+      "path": "examples/places2_256_freeform/results/migan",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "dbec4ed6207b704e742fef43faece52101c0d35c",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/dbec4ed6207b704e742fef43faece52101c0d35c"
+    },
+    {
+      "path": "examples/places2_256_freeform/results/migan/Places365_val_00000262.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0007adcbdaed162154d4ec5d237b5300babdd2a",
+      "size": 137038,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/e0007adcbdaed162154d4ec5d237b5300babdd2a"
+    },
+    {
+      "path": "examples/places2_256_freeform/results/migan/Places365_val_00000267.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "539fa432c5ce847805432c0ddd27ef751e1e0069",
+      "size": 114381,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/539fa432c5ce847805432c0ddd27ef751e1e0069"
+    },
+    {
+      "path": "examples/places2_256_freeform/results/migan/Places365_val_00000285.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0cb1893bb8dce5b9642f477b81f6ffdd61f4c028",
+      "size": 135189,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/0cb1893bb8dce5b9642f477b81f6ffdd61f4c028"
+    },
+    {
+      "path": "examples/places2_256_freeform/results/migan/Places365_val_00000332.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f09a4ab6a201b07a3eff80e3206e49e2c83339a2",
+      "size": 100628,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/f09a4ab6a201b07a3eff80e3206e49e2c83339a2"
+    },
+    {
+      "path": "examples/places2_256_freeform/results/migan/Places365_val_00000352.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40ca694cc6b8e2ea20e8a5a0a3546ecb7d580de4",
+      "size": 69009,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/40ca694cc6b8e2ea20e8a5a0a3546ecb7d580de4"
+    },
+    {
+      "path": "examples/places2_256_freeform/results/migan/Places365_val_00000495.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e98a653a64bc95dcf47b1ae474ae7364f98f811",
+      "size": 96054,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/9e98a653a64bc95dcf47b1ae474ae7364f98f811"
+    },
+    {
+      "path": "examples/places2_256_freeform/results/migan/Places365_val_00010702.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce3b7a14a7fb6ee37a7406e3d6901ea211ec7fd5",
+      "size": 84167,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/ce3b7a14a7fb6ee37a7406e3d6901ea211ec7fd5"
+    },
+    {
+      "path": "examples/places2_256_freeform/results/migan/Places365_val_00012329.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c68d92ede8b7afe4d5a8620b38cef64c567b7499",
+      "size": 110817,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/c68d92ede8b7afe4d5a8620b38cef64c567b7499"
+    },
+    {
+      "path": "examples/places2_256_freeform/results/migan/Places365_val_00012996.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65bdd967bc8acf431d705c62b46aca9d5f1df975",
+      "size": 50190,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/65bdd967bc8acf431d705c62b46aca9d5f1df975"
+    },
+    {
+      "path": "examples/places2_256_freeform/results/migan/Places365_val_00014605.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f48a4e43fa2bed1a7fce8fccf93714a472241d3d",
+      "size": 40742,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/f48a4e43fa2bed1a7fce8fccf93714a472241d3d"
+    },
+    {
+      "path": "examples/places2_256_freeform/results/migan/Places365_val_00017131.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19bd134eed6f20889bceec1c3ad50da2f8e8a25d",
+      "size": 60850,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/19bd134eed6f20889bceec1c3ad50da2f8e8a25d"
+    },
+    {
+      "path": "examples/places2_256_freeform/results/migan/Places365_val_00020807.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fe2f3def6c4bb1bc65c2e8ce2e0401b9120d664",
+      "size": 96031,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/5fe2f3def6c4bb1bc65c2e8ce2e0401b9120d664"
+    },
+    {
+      "path": "examples/places2_256_freeform/results/migan/Places365_val_00024714.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "143ed240639da06c5cb6d46a732794e3f501452a",
+      "size": 101680,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/143ed240639da06c5cb6d46a732794e3f501452a"
+    },
+    {
+      "path": "examples/places2_256_freeform/results/migan/Places365_val_00025169.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c1fc666606fde61fd345f72751c6fa80dfd9707",
+      "size": 100981,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/7c1fc666606fde61fd345f72751c6fa80dfd9707"
+    },
+    {
+      "path": "examples/places2_256_freeform/results/migan/Places365_val_00029797.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0683ccccb47a524391f9aafef4760805650fcd12",
+      "size": 88983,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/0683ccccb47a524391f9aafef4760805650fcd12"
+    },
+    {
+      "path": "examples/places2_256_freeform/results/migan/Places365_val_00032775.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "289016d3c9faebfd57f7159ba95075839ee26f65",
+      "size": 69476,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/289016d3c9faebfd57f7159ba95075839ee26f65"
+    },
+    {
+      "path": "examples/places2_512_freeform",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "950e81884cd2dd823791339f8ca0fc04c6447c27",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/950e81884cd2dd823791339f8ca0fc04c6447c27"
+    },
+    {
+      "path": "examples/places2_512_freeform/images",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9298c91052b3cd7af84e791b81c149f5ba83443d",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/9298c91052b3cd7af84e791b81c149f5ba83443d"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00001629.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6c51e9159a34b0099d745e93c857627e0490dce",
+      "size": 67003,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/a6c51e9159a34b0099d745e93c857627e0490dce"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00006343.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24e564e6c1d8267921cdfa28b6e4f62d032a96af",
+      "size": 67194,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/24e564e6c1d8267921cdfa28b6e4f62d032a96af"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00006529.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f45b1c2a25c1d1a6abb74c29282acbe495802f9e",
+      "size": 98590,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/f45b1c2a25c1d1a6abb74c29282acbe495802f9e"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00006549.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2dbeb4868488af8835c899534ceb52683deebf7c",
+      "size": 113589,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/2dbeb4868488af8835c899534ceb52683deebf7c"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00007346.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2a5c138621cf5c358d21192fead02ed92921d9a",
+      "size": 83388,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/a2a5c138621cf5c358d21192fead02ed92921d9a"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00008015.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84458ccf156d2568a30f18c1610f171eaa4347db",
+      "size": 154052,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/84458ccf156d2568a30f18c1610f171eaa4347db"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00008993.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8288d54c5f6349c3253545f4e5a811c3d26b5a11",
+      "size": 89170,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/8288d54c5f6349c3253545f4e5a811c3d26b5a11"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00013004.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eba3a04b54ed0fe87d3bf16abf6ae0c3b52c9375",
+      "size": 128240,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/eba3a04b54ed0fe87d3bf16abf6ae0c3b52c9375"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00013448.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fffc715482eec2425daa977fc3e551d959f6dc0",
+      "size": 122608,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/5fffc715482eec2425daa977fc3e551d959f6dc0"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00013972.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebe3b9d6ebf1c7e9f9db6284834651861b34bc01",
+      "size": 112358,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/ebe3b9d6ebf1c7e9f9db6284834651861b34bc01"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00016820.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f159eb51f0f7ddf948d0e3b41eb788465ff3d638",
+      "size": 172478,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/f159eb51f0f7ddf948d0e3b41eb788465ff3d638"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00020238.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8129545072f99e6bc2402d620444aa2acd7d9067",
+      "size": 106892,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/8129545072f99e6bc2402d620444aa2acd7d9067"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00020502.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c25f2a81d82eb250b0a885a8c2e1ac498146e5dd",
+      "size": 155863,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/c25f2a81d82eb250b0a885a8c2e1ac498146e5dd"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00020897.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebad9849abc473b7eaaef0cdb6243681706ad616",
+      "size": 152354,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/ebad9849abc473b7eaaef0cdb6243681706ad616"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00023136.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af37b09ec33b674a94afe95e2cb513ee4212762b",
+      "size": 78422,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/af37b09ec33b674a94afe95e2cb513ee4212762b"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00028028.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af262855a706aaa646c33ff1b6f1656925b3b94c",
+      "size": 80166,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/af262855a706aaa646c33ff1b6f1656925b3b94c"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00030329.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9e8355f4b3f486f52f5a16d013434b5ff713cbe",
+      "size": 78850,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/d9e8355f4b3f486f52f5a16d013434b5ff713cbe"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00030354.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "459ba269f599e7c77b5099e48614f2d5ddc4d25d",
+      "size": 130907,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/459ba269f599e7c77b5099e48614f2d5ddc4d25d"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00032725.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d2bce1a03d0ccc92c627a1d45ad73733ce0de5f",
+      "size": 166940,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/6d2bce1a03d0ccc92c627a1d45ad73733ce0de5f"
+    },
+    {
+      "path": "examples/places2_512_freeform/images/Places365_val_00033556.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c461cfc9475244428b2ac179db4d4437804aa354",
+      "size": 109122,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/c461cfc9475244428b2ac179db4d4437804aa354"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fc0fd05e5a7b5cdc8ffd0b356b7b0d5f4fbcde98",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/fc0fd05e5a7b5cdc8ffd0b356b7b0d5f4fbcde98"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00001629.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8648b7421e55e8e3286b66e90b500d2c52e6bb68",
+      "size": 4333,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/8648b7421e55e8e3286b66e90b500d2c52e6bb68"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00006343.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4969f600032e4ca7fe4ebc8f1f3d839c5ba1daf",
+      "size": 6075,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/b4969f600032e4ca7fe4ebc8f1f3d839c5ba1daf"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00006529.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9394f355e250958e7a8e4b46c9287a17aecb2b98",
+      "size": 4117,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/9394f355e250958e7a8e4b46c9287a17aecb2b98"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00006549.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecc75f53633141abb73e6622b181961729faeeaf",
+      "size": 1911,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/ecc75f53633141abb73e6622b181961729faeeaf"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00007346.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d73231ee4faaacb4d81c756b5347093813995f83",
+      "size": 1716,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/d73231ee4faaacb4d81c756b5347093813995f83"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00008015.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "038ca6de476d763a29760537b5d16c398fee8cb1",
+      "size": 4867,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/038ca6de476d763a29760537b5d16c398fee8cb1"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00008993.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d15236bb92cbfddd88bcc68308154b38653d1404",
+      "size": 1891,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/d15236bb92cbfddd88bcc68308154b38653d1404"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00013004.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14fc3118a325f5085185c5d020ba2f264a4fb8b6",
+      "size": 5386,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/14fc3118a325f5085185c5d020ba2f264a4fb8b6"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00013448.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34c2329f4f7fb28f6e7eb91a01e52c8a70ab0e30",
+      "size": 5428,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/34c2329f4f7fb28f6e7eb91a01e52c8a70ab0e30"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00013972.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fcd152b20314127685c402943ba9c8498246be4a",
+      "size": 2584,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/fcd152b20314127685c402943ba9c8498246be4a"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00016820.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dba1e3b261f4e8edfa6028ffb478328b09d5c933",
+      "size": 1814,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/dba1e3b261f4e8edfa6028ffb478328b09d5c933"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00020238.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "400e6974b6f352b2ae592d6d49603a6b3ffb2c79",
+      "size": 2457,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/400e6974b6f352b2ae592d6d49603a6b3ffb2c79"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00020502.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfa9dd143c6650f4878da87a45326141c7ce9b63",
+      "size": 1379,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/bfa9dd143c6650f4878da87a45326141c7ce9b63"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00020897.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b549e10001406235bd63b6dacd17a240732cf24c",
+      "size": 3394,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/b549e10001406235bd63b6dacd17a240732cf24c"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00023136.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "216e8dc446bd858b1a7e1d01780fafcd91c01d21",
+      "size": 4315,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/216e8dc446bd858b1a7e1d01780fafcd91c01d21"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00028028.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c86ffb05820ce69e50b6d7bb25b48bcb3c786076",
+      "size": 3331,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/c86ffb05820ce69e50b6d7bb25b48bcb3c786076"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00030329.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6fafbc3c51b19e5ab9811d274cef0fc82686bb1",
+      "size": 4730,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/f6fafbc3c51b19e5ab9811d274cef0fc82686bb1"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00030354.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "55e75f7c3373aca329fb4b27aabf43a1b3aaec02",
+      "size": 4514,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/55e75f7c3373aca329fb4b27aabf43a1b3aaec02"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00032725.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d4c4c368228ea785fbccd1efa3f98531f5bc97e",
+      "size": 3175,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/9d4c4c368228ea785fbccd1efa3f98531f5bc97e"
+    },
+    {
+      "path": "examples/places2_512_freeform/masks/Places365_val_00033556.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90099dafc04683df7a159466051c6d4043ea3d8e",
+      "size": 4969,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/90099dafc04683df7a159466051c6d4043ea3d8e"
+    },
+    {
+      "path": "examples/places2_512_freeform/results",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6f38931be05a6224711db7039f493374080600f6",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/6f38931be05a6224711db7039f493374080600f6"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "988195d39c9c5a02d9694fb3abd81425c7b57528",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/988195d39c9c5a02d9694fb3abd81425c7b57528"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00001629.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07bb99babe3758d6a6afb9e3542aa6014d9b1519",
+      "size": 325662,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/07bb99babe3758d6a6afb9e3542aa6014d9b1519"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00006343.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b08a61d6acb9ea76e9e56e185170f5b8524191e9",
+      "size": 302138,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/b08a61d6acb9ea76e9e56e185170f5b8524191e9"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00006529.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47f539a2c404d680da37f7d73cebdeb441bfbda8",
+      "size": 358011,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/47f539a2c404d680da37f7d73cebdeb441bfbda8"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00006549.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fada9ca2ff097235a6347d1a3fbf50f3d2ebc7cd",
+      "size": 438719,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/fada9ca2ff097235a6347d1a3fbf50f3d2ebc7cd"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00007346.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eeff0125ef7e090de4830df62c866f9151dae010",
+      "size": 368138,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/eeff0125ef7e090de4830df62c866f9151dae010"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00008015.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebbc8c99bdd7c0ad5a4750e92a780f02b01fbf3e",
+      "size": 552148,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/ebbc8c99bdd7c0ad5a4750e92a780f02b01fbf3e"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00008993.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a62334071d280ad983580bbebbd2032a0ea3b7c",
+      "size": 356390,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/7a62334071d280ad983580bbebbd2032a0ea3b7c"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00013004.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "566094b71a81f07e3d8a7e8986ed37841d984997",
+      "size": 488689,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/566094b71a81f07e3d8a7e8986ed37841d984997"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00013448.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec4b7967ce1b95b93abb55bd2bc57aaf80748055",
+      "size": 477745,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/ec4b7967ce1b95b93abb55bd2bc57aaf80748055"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00013972.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "455a71aca624cdf5dc41d845c55463f253d917e2",
+      "size": 424819,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/455a71aca624cdf5dc41d845c55463f253d917e2"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00016820.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd69c85e72703c09858790d8108485e7a9a3c8c9",
+      "size": 591523,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/bd69c85e72703c09858790d8108485e7a9a3c8c9"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00020238.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6501cebaa5f8d713793a19cd4ed78b391d2ee43d",
+      "size": 409258,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/6501cebaa5f8d713793a19cd4ed78b391d2ee43d"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00020502.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "119df9b45bab185b41479b0d446829e9d2132029",
+      "size": 561395,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/119df9b45bab185b41479b0d446829e9d2132029"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00020897.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5286e5af88a213c68929573e8ac25e44067915a",
+      "size": 542643,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/a5286e5af88a213c68929573e8ac25e44067915a"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00023136.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29015d79e3e40b550ed09b87e27091151e1a4fba",
+      "size": 337793,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/29015d79e3e40b550ed09b87e27091151e1a4fba"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00028028.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "159d60ebd7153367a6ac87d628b0fe4a0daeaea3",
+      "size": 331607,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/159d60ebd7153367a6ac87d628b0fe4a0daeaea3"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00030329.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7cd6be9523df5669eb188f156008d9dea49626f",
+      "size": 349786,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/a7cd6be9523df5669eb188f156008d9dea49626f"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00030354.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "378b57522ccf9d210345384a007f6049a8ebb5ad",
+      "size": 486078,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/378b57522ccf9d210345384a007f6049a8ebb5ad"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00032725.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bd4826468716a1c5fbc6e04089831443a398782",
+      "size": 627216,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/9bd4826468716a1c5fbc6e04089831443a398782"
+    },
+    {
+      "path": "examples/places2_512_freeform/results/migan/Places365_val_00033556.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65e762d9bed3b8d83e6cc1fb28f51c976d4201cd",
+      "size": 426603,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/65e762d9bed3b8d83e6cc1fb28f51c976d4201cd"
+    },
+    {
+      "path": "examples/places2_512_object",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "109530d290db3d246d0a124997ac3965d1b0b02a",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/109530d290db3d246d0a124997ac3965d1b0b02a"
+    },
+    {
+      "path": "examples/places2_512_object/images",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ec13d89eaed449c4ccc5822d2f4f6ba13dc9049c",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/ec13d89eaed449c4ccc5822d2f4f6ba13dc9049c"
+    },
+    {
+      "path": "examples/places2_512_object/images/1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a73c455b27f1080b50d63ed07536c7844ca64ada",
+      "size": 396505,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/a73c455b27f1080b50d63ed07536c7844ca64ada"
+    },
+    {
+      "path": "examples/places2_512_object/images/10.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c23f8f7a60a5a8d06271460537f099ecb7b0e1b",
+      "size": 504085,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/0c23f8f7a60a5a8d06271460537f099ecb7b0e1b"
+    },
+    {
+      "path": "examples/places2_512_object/images/11.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae9f4a9b118223cd7b0a496f77ebd4ac2db492a2",
+      "size": 346875,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/ae9f4a9b118223cd7b0a496f77ebd4ac2db492a2"
+    },
+    {
+      "path": "examples/places2_512_object/images/12.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07367bb8c7bb6249b3c1ebaba18137d5ea6e53e4",
+      "size": 334204,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/07367bb8c7bb6249b3c1ebaba18137d5ea6e53e4"
+    },
+    {
+      "path": "examples/places2_512_object/images/13.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14386397f607d648e4f930ea37896c2ff6f7ddb2",
+      "size": 288156,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/14386397f607d648e4f930ea37896c2ff6f7ddb2"
+    },
+    {
+      "path": "examples/places2_512_object/images/14.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8da50c8ed268161fd3880072db472a4e2e00429f",
+      "size": 382053,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/8da50c8ed268161fd3880072db472a4e2e00429f"
+    },
+    {
+      "path": "examples/places2_512_object/images/15.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0dcb44382ebbb0f7df7a19fb2cc931000024e8cb",
+      "size": 272824,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/0dcb44382ebbb0f7df7a19fb2cc931000024e8cb"
+    },
+    {
+      "path": "examples/places2_512_object/images/16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db64faff4efb2cca0be039199df2614fee88e09f",
+      "size": 394570,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/db64faff4efb2cca0be039199df2614fee88e09f"
+    },
+    {
+      "path": "examples/places2_512_object/images/17.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ffc4da8d7c0f280e8df66b8b7b3b503f5c24cb58",
+      "size": 348358,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/ffc4da8d7c0f280e8df66b8b7b3b503f5c24cb58"
+    },
+    {
+      "path": "examples/places2_512_object/images/18.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1c28540e01ff78a927bbcae2064b12f8165f543",
+      "size": 220518,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/f1c28540e01ff78a927bbcae2064b12f8165f543"
+    },
+    {
+      "path": "examples/places2_512_object/images/19.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d3742bf14d3bfa1c6f304bd7a0dfcf780e3cfed",
+      "size": 309940,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/5d3742bf14d3bfa1c6f304bd7a0dfcf780e3cfed"
+    },
+    {
+      "path": "examples/places2_512_object/images/2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "522f74a6fbc50105f47fa1e1a2fdc4f21b8cf088",
+      "size": 278804,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/522f74a6fbc50105f47fa1e1a2fdc4f21b8cf088"
+    },
+    {
+      "path": "examples/places2_512_object/images/20.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "239311dbfad32957beae86ef5e1a1e298eef30f9",
+      "size": 271409,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/239311dbfad32957beae86ef5e1a1e298eef30f9"
+    },
+    {
+      "path": "examples/places2_512_object/images/3.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73f7c134a9fcbabee875dae64333ecb9d52a436f",
+      "size": 240307,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/73f7c134a9fcbabee875dae64333ecb9d52a436f"
+    },
+    {
+      "path": "examples/places2_512_object/images/4.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e9906051970ba58fb06dcd9d24340679a4055b9",
+      "size": 242151,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/5e9906051970ba58fb06dcd9d24340679a4055b9"
+    },
+    {
+      "path": "examples/places2_512_object/images/5.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "534a49d600954110039c72bf17e5753ce106dc33",
+      "size": 289028,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/534a49d600954110039c72bf17e5753ce106dc33"
+    },
+    {
+      "path": "examples/places2_512_object/images/6.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "566a18f7be6d0c95ba7e4ac287746de0a853178c",
+      "size": 391094,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/566a18f7be6d0c95ba7e4ac287746de0a853178c"
+    },
+    {
+      "path": "examples/places2_512_object/images/7.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "431cfa9881d5cbf49290752dbc6167021574c9c3",
+      "size": 308338,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/431cfa9881d5cbf49290752dbc6167021574c9c3"
+    },
+    {
+      "path": "examples/places2_512_object/images/8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cff69312af9ab8c26db133dc1d251384d2bbf9ab",
+      "size": 370805,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/cff69312af9ab8c26db133dc1d251384d2bbf9ab"
+    },
+    {
+      "path": "examples/places2_512_object/images/9.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "869d7d6830c16261e708dd87ad97fde6b3f80d9b",
+      "size": 502639,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/869d7d6830c16261e708dd87ad97fde6b3f80d9b"
+    },
+    {
+      "path": "examples/places2_512_object/masks",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f59dbfdb040a81022179de10a7d934416698d0aa",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/f59dbfdb040a81022179de10a7d934416698d0aa"
+    },
+    {
+      "path": "examples/places2_512_object/masks/1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2951183f0188eafe6d1b998cd7d6ef8618692e38",
+      "size": 2325,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/2951183f0188eafe6d1b998cd7d6ef8618692e38"
+    },
+    {
+      "path": "examples/places2_512_object/masks/10.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7b8270088ede9686e520fc88369641d00418656",
+      "size": 1511,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/c7b8270088ede9686e520fc88369641d00418656"
+    },
+    {
+      "path": "examples/places2_512_object/masks/11.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a833890f6d5227777a2d1feed4474f58c67147a",
+      "size": 1613,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/6a833890f6d5227777a2d1feed4474f58c67147a"
+    },
+    {
+      "path": "examples/places2_512_object/masks/12.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "837734bccfe25a8f50d8ea88b010c21a193e8f26",
+      "size": 1385,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/837734bccfe25a8f50d8ea88b010c21a193e8f26"
+    },
+    {
+      "path": "examples/places2_512_object/masks/13.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de5cb25cdd8615eda8563668d12e4330142b7bf6",
+      "size": 1279,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/de5cb25cdd8615eda8563668d12e4330142b7bf6"
+    },
+    {
+      "path": "examples/places2_512_object/masks/14.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "231f117d3dcdcaa6bd4303efcf6be0f5984cdc51",
+      "size": 1211,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/231f117d3dcdcaa6bd4303efcf6be0f5984cdc51"
+    },
+    {
+      "path": "examples/places2_512_object/masks/15.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2cbaf4d60b2040b0f822c1fa31320b9e17630c7d",
+      "size": 1360,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/2cbaf4d60b2040b0f822c1fa31320b9e17630c7d"
+    },
+    {
+      "path": "examples/places2_512_object/masks/16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d0dd4a9f5242a565d5a7b108a6b6fcf3c6753a4",
+      "size": 1019,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/2d0dd4a9f5242a565d5a7b108a6b6fcf3c6753a4"
+    },
+    {
+      "path": "examples/places2_512_object/masks/17.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d6fb5eb2ab818f0a3e5cbec4fc0a3b26a8d9854",
+      "size": 2218,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/5d6fb5eb2ab818f0a3e5cbec4fc0a3b26a8d9854"
+    },
+    {
+      "path": "examples/places2_512_object/masks/18.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5681922f230675e918c2271ec7d3d883e6f7ae02",
+      "size": 2236,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/5681922f230675e918c2271ec7d3d883e6f7ae02"
+    },
+    {
+      "path": "examples/places2_512_object/masks/19.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd270a776995584ef4f938659e2e31f2cb0346ac",
+      "size": 1100,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/bd270a776995584ef4f938659e2e31f2cb0346ac"
+    },
+    {
+      "path": "examples/places2_512_object/masks/2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ef9ebc7460860b2f8236b26c3c725b09d57d328",
+      "size": 2341,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/3ef9ebc7460860b2f8236b26c3c725b09d57d328"
+    },
+    {
+      "path": "examples/places2_512_object/masks/20.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "778dd189617e5f731d07a4d9f8358c79ef099a97",
+      "size": 1755,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/778dd189617e5f731d07a4d9f8358c79ef099a97"
+    },
+    {
+      "path": "examples/places2_512_object/masks/3.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b52a96f7c906e73db2546f83cfdc93dea8b60bf",
+      "size": 1693,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/6b52a96f7c906e73db2546f83cfdc93dea8b60bf"
+    },
+    {
+      "path": "examples/places2_512_object/masks/4.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21bf8456b2627025154659ba26ec91b8bb4ce6a8",
+      "size": 2132,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/21bf8456b2627025154659ba26ec91b8bb4ce6a8"
+    },
+    {
+      "path": "examples/places2_512_object/masks/5.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b96c6ac0d9c8bdae3a678b39706164de5dd5931d",
+      "size": 1389,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/b96c6ac0d9c8bdae3a678b39706164de5dd5931d"
+    },
+    {
+      "path": "examples/places2_512_object/masks/6.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a78ab3e118f654a204a558adee3af9bc2b8c694a",
+      "size": 1903,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/a78ab3e118f654a204a558adee3af9bc2b8c694a"
+    },
+    {
+      "path": "examples/places2_512_object/masks/7.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5d7894bb7fa5acc4a05ee9135b2a1ef841ecab2",
+      "size": 1400,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/c5d7894bb7fa5acc4a05ee9135b2a1ef841ecab2"
+    },
+    {
+      "path": "examples/places2_512_object/masks/8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe89ce3e92be3c1a546366b11800036f1d83f01a",
+      "size": 2350,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/fe89ce3e92be3c1a546366b11800036f1d83f01a"
+    },
+    {
+      "path": "examples/places2_512_object/masks/9.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f919c59d3a453a37758bd17b392cd2b4e651ed7",
+      "size": 1873,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/1f919c59d3a453a37758bd17b392cd2b4e651ed7"
+    },
+    {
+      "path": "examples/places2_512_object/results",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1fdcd22885c5f341a8a9b1a121c2d2ba6882f261",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/1fdcd22885c5f341a8a9b1a121c2d2ba6882f261"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e6eb36cef60b4b7c77ec12b5534638b9579f7a7c",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/e6eb36cef60b4b7c77ec12b5534638b9579f7a7c"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15c073f129d9f77b09251259011ed757a219def2",
+      "size": 392594,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/15c073f129d9f77b09251259011ed757a219def2"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/10.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f54ac0db20caf4b9f8dcde98d7df43be0feed9f9",
+      "size": 500837,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/f54ac0db20caf4b9f8dcde98d7df43be0feed9f9"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/11.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0851fe708029fc315fffbe39de8b626de08550ec",
+      "size": 338902,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/0851fe708029fc315fffbe39de8b626de08550ec"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/12.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "698eba5b0f5aeb1e265c2b3e9e6b3b9d5f017e55",
+      "size": 327418,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/698eba5b0f5aeb1e265c2b3e9e6b3b9d5f017e55"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/13.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d63faf174cee443fbf9551eea5460fabf0f8130",
+      "size": 287538,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/1d63faf174cee443fbf9551eea5460fabf0f8130"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/14.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c853223569bb24d6a2ac41a4acc7b2597c348640",
+      "size": 378628,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/c853223569bb24d6a2ac41a4acc7b2597c348640"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/15.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eedad5677905586a080588c7799be60be5ca4db3",
+      "size": 263047,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/eedad5677905586a080588c7799be60be5ca4db3"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fceeeb545ea0e5f71c8b36b007077e05ac93a25",
+      "size": 389315,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/0fceeeb545ea0e5f71c8b36b007077e05ac93a25"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/17.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2017c8a330c1f0941be3d959a03c9bcb8ff3bab1",
+      "size": 326031,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/2017c8a330c1f0941be3d959a03c9bcb8ff3bab1"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/18.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "507ef901ec0987081cd537177b33a4afc2ba0009",
+      "size": 229418,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/507ef901ec0987081cd537177b33a4afc2ba0009"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/19.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22dc219a59b2f5bc6ce3e48f8581177c78700136",
+      "size": 306797,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/22dc219a59b2f5bc6ce3e48f8581177c78700136"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be9f2fe3c1462439eb226c98dad97d7138eab6a0",
+      "size": 274005,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/be9f2fe3c1462439eb226c98dad97d7138eab6a0"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/20.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9a379dff20b34fc2edfa2bbb051fee61464f2d2",
+      "size": 267611,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/d9a379dff20b34fc2edfa2bbb051fee61464f2d2"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/3.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77b53d1cc7cb82f8ab7312da32138ac24a8a5753",
+      "size": 231845,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/77b53d1cc7cb82f8ab7312da32138ac24a8a5753"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/4.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac82411721af6e2e5c9ecb3e70ad714b1bf5cdb9",
+      "size": 193059,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/ac82411721af6e2e5c9ecb3e70ad714b1bf5cdb9"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/5.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "448ab7f4805c334aa8a934e6ab6fbc0506169665",
+      "size": 277830,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/448ab7f4805c334aa8a934e6ab6fbc0506169665"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/6.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "18e12fddf4fe44efb3023dabfa3cc6a46fe4ddaa",
+      "size": 385507,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/18e12fddf4fe44efb3023dabfa3cc6a46fe4ddaa"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/7.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7722b1ab0fdb9ad70beea4fa25735bd1f10d6e57",
+      "size": 301183,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/7722b1ab0fdb9ad70beea4fa25735bd1f10d6e57"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0217b41e34bba59446b6638560bf3d2ac50e460b",
+      "size": 358996,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/0217b41e34bba59446b6638560bf3d2ac50e460b"
+    },
+    {
+      "path": "examples/places2_512_object/results/migan/9.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4891118f4e72587cc2573b2e3d56ef93003c5d3b",
+      "size": 498005,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/4891118f4e72587cc2573b2e3d56ef93003c5d3b"
+    },
+    {
+      "path": "lib",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f092d951f2c03133c47489a564174f8a4a6dc3e2",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/f092d951f2c03133c47489a564174f8a4a6dc3e2"
+    },
+    {
+      "path": "lib/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "lib/cfg_helper.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f19c50dcc0086189ac70d8cd5895a6526db32c23",
+      "size": 17243,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/f19c50dcc0086189ac70d8cd5895a6526db32c23"
+    },
+    {
+      "path": "lib/cfg_holder.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "18d16b0eeab83e3284ac2345135e018bcfebd9cc",
+      "size": 678,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/18d16b0eeab83e3284ac2345135e018bcfebd9cc"
+    },
+    {
+      "path": "lib/data_factory",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8518f458deec3f93ce03aa3ec3e0ca85046b25b3",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/8518f458deec3f93ce03aa3ec3e0ca85046b25b3"
+    },
+    {
+      "path": "lib/data_factory/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0befdc92fc1207d28f16a15595e73ad0bba9afa",
+      "size": 187,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/d0befdc92fc1207d28f16a15595e73ad0bba9afa"
+    },
+    {
+      "path": "lib/data_factory/common",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0cf4e585b954ab994fe9e6f3969239f2cc4e8323",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/0cf4e585b954ab994fe9e6f3969239f2cc4e8323"
+    },
+    {
+      "path": "lib/data_factory/common/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cac7641863df0c4c30b2b2db094a0b2512e2a918",
+      "size": 177,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/cac7641863df0c4c30b2b2db094a0b2512e2a918"
+    },
+    {
+      "path": "lib/data_factory/common/ds_base.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b277ff0e7ffe7853bef9cac15250f250b7e663fd",
+      "size": 3585,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/b277ff0e7ffe7853bef9cac15250f250b7e663fd"
+    },
+    {
+      "path": "lib/data_factory/common/ds_formatter.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0742f89671aa80fca7bc28e2275dde10f4838479",
+      "size": 677,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/0742f89671aa80fca7bc28e2275dde10f4838479"
+    },
+    {
+      "path": "lib/data_factory/common/ds_loader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd71c2f0eb894b6a9cf9a134a8ca1788a925e7f3",
+      "size": 2440,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/cd71c2f0eb894b6a9cf9a134a8ca1788a925e7f3"
+    },
+    {
+      "path": "lib/data_factory/common/ds_sampler.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "604091fd7e4a5a28d2b7860cffcdde26c3dceeb2",
+      "size": 2494,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/604091fd7e4a5a28d2b7860cffcdde26c3dceeb2"
+    },
+    {
+      "path": "lib/data_factory/ds_ffhq.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9afa42339b1fc701d540b30474b19f80493e776b",
+      "size": 11092,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/9afa42339b1fc701d540b30474b19f80493e776b"
+    },
+    {
+      "path": "lib/data_factory/ds_places2.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a6a35cb7a73ef57e58229735c26d404ccce5145",
+      "size": 6629,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/1a6a35cb7a73ef57e58229735c26d404ccce5145"
+    },
+    {
+      "path": "lib/evaluator",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "998fbb2b6d67b61772cd49e9f9481992f3e3cc43",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/998fbb2b6d67b61772cd49e9f9481992f3e3cc43"
+    },
+    {
+      "path": "lib/evaluator/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "947850b4c6b49834ac187f9021f87f5579499827",
+      "size": 35,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/947850b4c6b49834ac187f9021f87f5579499827"
+    },
+    {
+      "path": "lib/evaluator/eva_base.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e46ab338942f6136c735c3716b4381c367605c1",
+      "size": 7795,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/2e46ab338942f6136c735c3716b4381c367605c1"
+    },
+    {
+      "path": "lib/evaluator/eva_lpips.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4725fe04ca2446f4dab25b206c62288161bc84f1",
+      "size": 2385,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/4725fe04ca2446f4dab25b206c62288161bc84f1"
+    },
+    {
+      "path": "lib/evaluator/eva_null.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a697c612418283af9a83e252409179417b4d7c1e",
+      "size": 421,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/a697c612418283af9a83e252409179417b4d7c1e"
+    },
+    {
+      "path": "lib/evaluator/eva_psnr.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d522862f6df0e43f93ccd71dbe12b8dc7140c0a",
+      "size": 2436,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/7d522862f6df0e43f93ccd71dbe12b8dc7140c0a"
+    },
+    {
+      "path": "lib/evaluator/eva_ssim.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8d6395bf5e46a1deb8712b6840e9f0dc49529d6",
+      "size": 4281,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/d8d6395bf5e46a1deb8712b6840e9f0dc49529d6"
+    },
+    {
+      "path": "lib/evaluator/stylegan_metrics",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d1e8440eb086a282e7a9a91b4fc4132a6e3e3c1d",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/d1e8440eb086a282e7a9a91b4fc4132a6e3e3c1d"
+    },
+    {
+      "path": "lib/evaluator/stylegan_metrics/__init__.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "e1e1a5ba99e56a56ecaa14f7d4fa41777789c0cf",
+      "size": 435,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/e1e1a5ba99e56a56ecaa14f7d4fa41777789c0cf"
+    },
+    {
+      "path": "lib/evaluator/stylegan_metrics/frechet_inception_distance.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "5f20b9bdf609eb81358343cfcf3cb8853e8b0793",
+      "size": 2329,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/5f20b9bdf609eb81358343cfcf3cb8853e8b0793"
+    },
+    {
+      "path": "lib/evaluator/stylegan_metrics/metric_main.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "d1ab7922abd013b1791d3e2cc2b28649fd012f46",
+      "size": 3823,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/d1ab7922abd013b1791d3e2cc2b28649fd012f46"
+    },
+    {
+      "path": "lib/evaluator/stylegan_metrics/metric_utils.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "5577cb082fa452365cb23d7c7aee23fb767f177e",
+      "size": 11965,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/5577cb082fa452365cb23d7c7aee23fb767f177e"
+    },
+    {
+      "path": "lib/experiments",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e78e8461175d8c09b05147233698dcdab0ac8bbe",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/e78e8461175d8c09b05147233698dcdab0ac8bbe"
+    },
+    {
+      "path": "lib/experiments/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5259400d750901ce086f45c26dbc0937bde65951",
+      "size": 42,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/5259400d750901ce086f45c26dbc0937bde65951"
+    },
+    {
+      "path": "lib/experiments/comodgan_default.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "059a6e47aee78e763daabfad1f480bb292e57f4f",
+      "size": 39267,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/059a6e47aee78e763daabfad1f480bb292e57f4f"
+    },
+    {
+      "path": "lib/experiments/comodgan_loss.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2fc6719245c5cc149b9ab91ddb6092413ff3630",
+      "size": 7871,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/b2fc6719245c5cc149b9ab91ddb6092413ff3630"
+    },
+    {
+      "path": "lib/experiments/get_experiment.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04f44eede18c178fa44f406e8739125872e25efa",
+      "size": 216,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/04f44eede18c178fa44f406e8739125872e25efa"
+    },
+    {
+      "path": "lib/experiments/loss.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fbdebe93c97b8d86249ca7f9d0fdaa65cd09cf7",
+      "size": 10450,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/6fbdebe93c97b8d86249ca7f9d0fdaa65cd09cf7"
+    },
+    {
+      "path": "lib/experiments/migan_default.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b03356f1be942c23d182ad50aff598ade145d88e",
+      "size": 25614,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/b03356f1be942c23d182ad50aff598ade145d88e"
+    },
+    {
+      "path": "lib/log_service.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71dc9f6d474273528b776657677fce5bc15f25de",
+      "size": 526,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/71dc9f6d474273528b776657677fce5bc15f25de"
+    },
+    {
+      "path": "lib/model_zoo",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6e5998c268e4cf675f28b2da85190787c40cf651",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/6e5998c268e4cf675f28b2da85190787c40cf651"
+    },
+    {
+      "path": "lib/model_zoo/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28bb29d4dcdd4316580baca52c1bf4ef83d3cafa",
+      "size": 149,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/28bb29d4dcdd4316580baca52c1bf4ef83d3cafa"
+    },
+    {
+      "path": "lib/model_zoo/common",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "dba108670deb64000e7747bf614373255e5f8358",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/dba108670deb64000e7747bf614373255e5f8358"
+    },
+    {
+      "path": "lib/model_zoo/common/get_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecc8159267217beb44219a77f4272f078e810758",
+      "size": 2791,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/ecc8159267217beb44219a77f4272f078e810758"
+    },
+    {
+      "path": "lib/model_zoo/common/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "670455a4109956649da75d3b512d107c8f49aa68",
+      "size": 4634,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/670455a4109956649da75d3b512d107c8f49aa68"
+    },
+    {
+      "path": "lib/model_zoo/comodgan.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7fde6b7139fe1b326395e1d726615779d017bbb1",
+      "size": 15499,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/7fde6b7139fe1b326395e1d726615779d017bbb1"
+    },
+    {
+      "path": "lib/model_zoo/migan.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3c0d4b05478d575c06246b5282024c2a38de264",
+      "size": 25239,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/b3c0d4b05478d575c06246b5282024c2a38de264"
+    },
+    {
+      "path": "lib/model_zoo/migan_inference.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "023850b05a68690e693455e891cb05fe4e2eacb5",
+      "size": 10431,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/023850b05a68690e693455e891cb05fe4e2eacb5"
+    },
+    {
+      "path": "lib/model_zoo/simpleinpainting.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54354d1369463766738ee448ef81169542c31cfa",
+      "size": 112,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/54354d1369463766738ee448ef81169542c31cfa"
+    },
+    {
+      "path": "lib/model_zoo/stylegan.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50ca3ab97478f95813f222889bd1361cb62259ae",
+      "size": 32263,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/50ca3ab97478f95813f222889bd1361cb62259ae"
+    },
+    {
+      "path": "lib/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98847fdcb553623eaa40e41d6ebec11d35340abf",
+      "size": 1946,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/98847fdcb553623eaa40e41d6ebec11d35340abf"
+    },
+    {
+      "path": "main.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57c48ed783eb158d4ee8a7539c45fbd664a51b38",
+      "size": 975,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/57c48ed783eb158d4ee8a7539c45fbd664a51b38"
+    },
+    {
+      "path": "requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6aa2819a2afbce24272a8d9da1dd50d557758c61",
+      "size": 430,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/6aa2819a2afbce24272a8d9da1dd50d557758c61"
+    },
+    {
+      "path": "run.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "954ca770357e9a2c833ea1672de67df443e1ff25",
+      "size": 2512,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/954ca770357e9a2c833ea1672de67df443e1ff25"
+    },
+    {
+      "path": "scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "727bd6682792e6abca8b1ba1bb0d9a3f371bc9f1",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/727bd6682792e6abca8b1ba1bb0d9a3f371bc9f1"
+    },
+    {
+      "path": "scripts/calculate_flops.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5db130c4be71fe8249040d3c0629eaffcf00c17c",
+      "size": 5010,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/5db130c4be71fe8249040d3c0629eaffcf00c17c"
+    },
+    {
+      "path": "scripts/create_onnx_pipeline.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4f663dcbcf7dc5df94d96c003de95c0bd4ff4f7",
+      "size": 13172,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/f4f663dcbcf7dc5df94d96c003de95c0bd4ff4f7"
+    },
+    {
+      "path": "scripts/demo.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "55f0e6b4fc12a8569f7c23f5e29837085d77a372",
+      "size": 5478,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/55f0e6b4fc12a8569f7c23f5e29837085d77a372"
+    },
+    {
+      "path": "scripts/evaluate_fid_lpips.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82a974eb772a009382bd28be0822504342ad3126",
+      "size": 9979,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/82a974eb772a009382bd28be0822504342ad3126"
+    },
+    {
+      "path": "scripts/export_inference_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2945852beaa1612ab8b4250e681d3c7d0bb80cb",
+      "size": 8529,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/f2945852beaa1612ab8b4250e681d3c7d0bb80cb"
+    },
+    {
+      "path": "scripts/generate_masks.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51735d44e415aea947dfbf33b226bdd9347bed73",
+      "size": 4259,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/51735d44e415aea947dfbf33b226bdd9347bed73"
+    },
+    {
+      "path": "torch_utils",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "27b3c5bbcb2506234e7984bf417030df4cc2b947",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/27b3c5bbcb2506234e7984bf417030df4cc2b947"
+    },
+    {
+      "path": "torch_utils/__init__.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "ece0ea08fe2e939cc260a1dafc0ab5b391b773d9",
+      "size": 438,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/ece0ea08fe2e939cc260a1dafc0ab5b391b773d9"
+    },
+    {
+      "path": "torch_utils/custom_ops.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "4cc4e43fc6f6ce79f2bd68a44ba87990b9b8564e",
+      "size": 5644,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/4cc4e43fc6f6ce79f2bd68a44ba87990b9b8564e"
+    },
+    {
+      "path": "torch_utils/misc.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "7829f4d9f168557ce8a9a6dec289aa964234cb8c",
+      "size": 10994,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/7829f4d9f168557ce8a9a6dec289aa964234cb8c"
+    },
+    {
+      "path": "torch_utils/ops",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d1d9e43188f56f47c3ecd0ce160cda613783fdad",
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/trees/d1d9e43188f56f47c3ecd0ce160cda613783fdad"
+    },
+    {
+      "path": "torch_utils/ops/__init__.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "ece0ea08fe2e939cc260a1dafc0ab5b391b773d9",
+      "size": 438,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/ece0ea08fe2e939cc260a1dafc0ab5b391b773d9"
+    },
+    {
+      "path": "torch_utils/ops/bias_act.cpp",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "5d2425d8054991a8e8b6f7a940fd0ff7fa0bb330",
+      "size": 4376,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/5d2425d8054991a8e8b6f7a940fd0ff7fa0bb330"
+    },
+    {
+      "path": "torch_utils/ops/bias_act.cu",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "dd8fc4756d7d94727f94af738665b68d9c518880",
+      "size": 6147,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/dd8fc4756d7d94727f94af738665b68d9c518880"
+    },
+    {
+      "path": "torch_utils/ops/bias_act.h",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "a32187e1fb7e3bae509d4eceaf900866866875a4",
+      "size": 1280,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/a32187e1fb7e3bae509d4eceaf900866866875a4"
+    },
+    {
+      "path": "torch_utils/ops/bias_act.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "4bcb409a89ccf6c6f6ecfca5962683df2d280b1f",
+      "size": 10047,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/4bcb409a89ccf6c6f6ecfca5962683df2d280b1f"
+    },
+    {
+      "path": "torch_utils/ops/conv2d_gradfix.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "e95e10d0b1d0315a63a76446fd4c5c293c8bbc6d",
+      "size": 7677,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/e95e10d0b1d0315a63a76446fd4c5c293c8bbc6d"
+    },
+    {
+      "path": "torch_utils/ops/conv2d_resample.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "cd4750744c83354bab78704d4ef51ad1070fcc4a",
+      "size": 7591,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/cd4750744c83354bab78704d4ef51ad1070fcc4a"
+    },
+    {
+      "path": "torch_utils/ops/fma.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "2eeac58a626c49231e04122b93e321ada954c5d3",
+      "size": 2034,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/2eeac58a626c49231e04122b93e321ada954c5d3"
+    },
+    {
+      "path": "torch_utils/ops/grid_sample_gradfix.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "ca6b3413ea72a734703c34382c023b84523601fd",
+      "size": 3299,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/ca6b3413ea72a734703c34382c023b84523601fd"
+    },
+    {
+      "path": "torch_utils/ops/upfirdn2d.cpp",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "2d7177fc60040751d20e9a8da0301fa3ab64968a",
+      "size": 4559,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/2d7177fc60040751d20e9a8da0301fa3ab64968a"
+    },
+    {
+      "path": "torch_utils/ops/upfirdn2d.cu",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "ebdd9879f4bb16fc57a23cbc81f9de8ef54e4916",
+      "size": 21050,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/ebdd9879f4bb16fc57a23cbc81f9de8ef54e4916"
+    },
+    {
+      "path": "torch_utils/ops/upfirdn2d.h",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "c9e2032bcac9d2abde7a75eea4d812da348afadd",
+      "size": 1836,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/c9e2032bcac9d2abde7a75eea4d812da348afadd"
+    },
+    {
+      "path": "torch_utils/ops/upfirdn2d.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "ceeac2b9834e33b7c601c28bf27f32aa91c69256",
+      "size": 16287,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/ceeac2b9834e33b7c601c28bf27f32aa91c69256"
+    },
+    {
+      "path": "torch_utils/persistence.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "0186cfd97bca0fcb397a7b73643520c1d1105a02",
+      "size": 9710,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/0186cfd97bca0fcb397a7b73643520c1d1105a02"
+    },
+    {
+      "path": "torch_utils/training_stats.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "26f467f9eaa074ee13de1cf2625cd7da44880847",
+      "size": 10707,
+      "url": "https://api.github.com/repos/Picsart-AI-Research/MI-GAN/git/blobs/26f467f9eaa074ee13de1cf2625cd7da44880847"
+    }
+  ],
+  "truncated": false
+}

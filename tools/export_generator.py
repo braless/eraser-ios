@@ -106,15 +106,19 @@ def evaluate(model, img_np, mask_np, cfg, size, torch, np):
         src = src[..., ::-1]
 
     x_img = torch.from_numpy(np.ascontiguousarray(src.transpose(2, 0, 1)[None]))
-    x_mask = torch.from_numpy(gray[None, None].copy())
-    if masked:
-        x_img = x_img * (1.0 - x_mask)
+    m01 = torch.from_numpy(gray[None, None].copy())
+
     if in_norm == "pm1":
         x_img = x_img * 2.0 - 1.0
     elif in_norm == "x255":
-        # 生成器激活 clamp 到 256，官方 ONNX 管线也是直接喂 uint8 量级
         x_img = x_img * 255.0
-        x_mask = x_mask * 255.0
+
+    # 官方 dataloader 的顺序是「先归一化，再把洞置零」，
+    # 洞在归一化空间里落在 0；先置零再归一化会变成 -1，分布完全不同。
+    if masked:
+        x_img = x_img * (1.0 - m01)
+
+    x_mask = m01 * 255.0 if in_norm == "x255" else m01
 
     with torch.no_grad():
         y = model(torch.cat([x_img, x_mask], dim=1))
@@ -257,12 +261,14 @@ def main() -> int:
                 gray = 1.0 - gray
 
             x = torch.flip(image, dims=[1]) if self.order == "bgr" else image
-            if self.masked:
-                x = x * (1.0 - gray)
             if self.in_norm == "pm1":
                 x = x * 2.0 - 1.0
             elif self.in_norm == "x255":
                 x = x * 255.0
+            if self.masked:
+                # 先归一化再置零，与官方 dataloader 一致
+                x = x * (1.0 - gray)
+            if self.in_norm == "x255":
                 gray = gray * 255.0
 
             out = self.inner(torch.cat([x, gray], dim=1))
