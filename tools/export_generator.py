@@ -165,6 +165,14 @@ def main() -> int:
         print(f"[fatal] 不认识的权重类型 {type(obj)}", file=sys.stderr)
         return 2
 
+    import inspect
+    try:
+        src = inspect.getsource(type(model).forward)
+        print("[arch] Generator.forward 源码:")
+        print(src[:1500])
+    except Exception as exc:  # noqa: BLE001
+        print(f"[arch] 取不到 forward 源码: {type(exc).__name__}: {exc}")
+
     kind, _ = probe(model, size, torch)
     if kind is None:
         print("[fatal] 模型无法调用，输入形态未知", file=sys.stderr)
@@ -291,8 +299,22 @@ def main() -> int:
         outside = float(np.abs(out_img[0:40, 0:40].astype(np.float32)
                                - img[0:40, 0:40].astype(np.float32)).mean())
         print(f"[preview] hole_changed={hole:.2f} outside_kept={outside:.2f}")
-        if outside > 12:
-            print("[preview] 警告：洞外变化偏大，归一化或通道顺序可能仍不匹配")
+
+        # 诊断：洞外区域逐通道相关性，用来判断是通道顺序问题还是归一化问题
+        keep = mask < 128
+        inp = img.astype(np.float32)
+        outp = out_img.astype(np.float32)
+        for i in range(3):
+            for j in range(3):
+                a = inp[..., i][keep]
+                b = outp[..., j][keep]
+                if a.std() < 1e-3 or b.std() < 1e-3:
+                    continue
+                print(f"[diag] corr in{i} -> out{j} = {float(np.corrcoef(a, b)[0, 1]):+.3f}")
+        for c in range(3):
+            print(f"[diag] ch{c}: in_mean={inp[..., c][keep].mean():6.1f} "
+                  f"out_mean={outp[..., c][keep].mean():6.1f} "
+                  f"out_min={outp[..., c].min():6.1f} out_max={outp[..., c].max():6.1f}")
 
         canvas = Image.new("RGB", (size * 3 + 16, size), (12, 12, 14))
         canvas.paste(Image.fromarray(img), (0, 0))
