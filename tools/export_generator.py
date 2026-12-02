@@ -65,26 +65,63 @@ def load_generator(repo, weights_path, resolution, torch):
     return model.eval(), "state_dict"
 
 
-def run_config(model, img, mask, cfg, torch, np):
-    """按一种预处理组合跑一次，返回 0-255 的 uint8 图。"""
+def roi_box(mask, expand=3.0, min_side_ratio=0.25):
+    """mask 外接框外扩成正方形，和 App 里的 ROICropper 一个思路。"""
+    ys, xs = np.where(mask > 127)
+    if xs.size == 0:
+        return None
+    x0, x1 = int(xs.min()), int(xs.max())
+    y0, y1 = int(ys.min()), int(ys.max())
+    h, w = mask.shape[:2]
+    cx, cy = (x0 + x1) / 2.0, (y0 + y1) / 2.0
+    side = max(x1 - x0 + 1, y1 - y0 + 1) * expand
+    side = max(side, min(w, h) * min_side_ratio)
+    side = int(min(round(side), min(w, h)))
+    left = int(max(0, min(round(cx - side / 2), w - side)))
+    top = int(max(0, min(round(cy - side / 2), h - side)))
+    return left, top, side
+
+
+def run_config(model, img, mask, cfg, torch, np, size, use_roi=True):
+    """按一种预处理组合跑一次，返回 (贴回原图的成品, 原始生成结果)。"""
+    from PIL import Image as PILImage
+
     in_norm, out_norm, invert, masked = cfg
 
     gray = mask.astype(np.float32) / 255.0
     if invert:
         gray = 1.0 - gray
 
-    x = img.astype(np.float32) / 255.0
+    # 和官方流水线 / App 一致：先裁 mask 附近的正方形再放大到模型分辨率，
+    # 否则洞在整帧里占比太小，模型会直接把原物体抄过去（幽灵）。
+    box = roi_box(mask) if use_roi else None
+    if box:
+        left, top, side = box
+        sub_img = img[top:top + side, left:left + side]
+        sub_mask = mask[top:top + side, left:left + side]
+    else:
+        left, top, side = 0, 0, img.shape[0]
+        sub_img, sub_mask = img, mask
+
+    if side != size:
+        sub_img = np.array(PILImage.fromarray(sub_img).resize((size, size), PILImage.BICUBIC))
+        sub_mask = np.array(PILImage.fromarray(sub_mask).resize((size, size), PILImage.NEAREST))
+
+    sub_gray = sub_mask.astype(np.float32) / 255.0
+    if invert:
+        sub_gray = 1.0 - sub_gray
+
+    x = sub_img.astype(np.float32) / 255.0
     if in_norm == "pm1":
         x = x * 2.0 - 1.0
     elif in_norm == "x255":
         x = x * 255.0
 
     if masked:
-        # 先归一化再置零，和官方 dataloader 的顺序一致
-        x = x * (1.0 - gray[..., None])
+        x = x * (1.0 - sub_gray[..., None])
 
     t_img = torch.from_numpy(np.ascontiguousarray(x.transpose(2, 0, 1)[None]))
-    t_mask = torch.from_numpy(gray[None, None].copy())
+    t_mask = torch.from_numpy(sub_gray[None, None].copy())
     if in_norm == "x255":
         t_mask = t_mask * 255.0
 
@@ -100,11 +137,18 @@ def run_config(model, img, mask, cfg, torch, np):
         arr = arr * 255.0
     gen = np.clip(arr, 0, 255).astype(np.float32)
 
-    # 官方 results 是「生成结果按遮罩贴回原图」之后的成品，
-    # 这里做同样的事再比，否则洞外区域会被算成误差。
+    if side != size:
+        gen = np.array(
+            PILImage.fromarray(gen.astype(np.uint8)).resize((side, side), PILImage.BICUBIC)
+        ).astype(np.float32)
+
+    gen_full = img.astype(np.float32).copy()
+    gen_full[top:top + side, left:left + side] = gen
+
+    # 官方 results 是「生成结果按遮罩贴回原图」之后的成品，这里做同样的事再比
     m = mask.astype(np.float32)[..., None] / 255.0
-    blended = img.astype(np.float32) * (1.0 - m) + gen * m
-    return np.clip(blended, 0, 255).astype(np.uint8)
+    blended = img.astype(np.float32) * (1.0 - m) + gen_full * m
+    return np.clip(blended, 0, 255).astype(np.uint8), np.clip(gen_full, 0, 255).astype(np.uint8)
 
 
 def find_reference(repo, resolution, sample):
@@ -165,7 +209,10 @@ def main() -> int:
     size = args.resolution
     repo = os.path.abspath(args.repo)
 
-    pts = sorted(glob.glob(os.path.join(args.weights, "**", f"*{size}*.pt"), recursive=True))
+    # 权重目录里同时有 ffhq（人脸）和 places2（场景）两套，样例是 Places365，
+    # 必须优先选 places2，否则等于拿人脸模型跑风景图。
+    pts = sorted(glob.glob(os.path.join(args.weights, "**", f"*{size}*.pt"), recursive=True),
+                 key=lambda p: (0 if "places2" in os.path.basename(p) else 1, p))
     if not pts:
         print(f"[fatal] 没有匹配 {size} 的 .pt", file=sys.stderr)
         return 1
@@ -208,14 +255,14 @@ def main() -> int:
                                      ("x255", "pm1to255", "identity"),
                                      (False, True),
                                      (False, True)):
-            out = run_config(model, img_np, mask_np, cfg, torch, np)
+            out, raw = run_config(model, img_np, mask_np, cfg, torch, np, size)
             mae = float(np.abs(out.astype(np.float32) - ref_np.astype(np.float32)).mean())
-            results.append((mae, cfg, out))
+            results.append((mae, cfg, out, raw))
             print(f"        in={cfg[0]:4} out={cfg[1]:9} inv={str(cfg[2]):5} "
                   f"masked={str(cfg[3]):5} -> MAE={mae:7.2f}")
 
         results.sort(key=lambda r: r[0])
-        best_mae, cfg, best_out = results[0]
+        best_mae, cfg, best_out, _ = results[0]
         print(f"[calib] 最优 {cfg} MAE={best_mae:.2f}")
         if best_mae > 25:
             print(f"[fatal] 最优 MAE={best_mae:.1f}，与官方实现差距过大，模型不可用",
@@ -227,7 +274,8 @@ def main() -> int:
         # 512 上标定出来的组合：输入 0-1、mask 反相（1=已知）、输出 (x+1)*127.5
         cfg = ("01", "pm1to255", True, False)
         best_mae = -1.0
-        best_out = run_config(model, img_np, mask_np, cfg, torch, np)
+        best_out, _ = run_config(model, img_np, mask_np, cfg, torch, np, size)
+        results = [(0.0, cfg, best_out, best_out)]
 
     in_norm, out_norm, invert, masked = cfg
 
@@ -318,9 +366,17 @@ def main() -> int:
     try:
         panels = [Image.fromarray(img_np),
                   Image.fromarray(np.stack([mask_np] * 3, axis=-1))]
+        labels = ["input", "mask"]
+
         if ref_np is not None:
             panels.append(Image.fromarray(ref_np))
-        panels.append(Image.fromarray(best_out))
+            labels.append("official")
+
+        print("[preview] 前 4 名配置的原始生成结果（未贴回原图）：")
+        for rank, (mae, c, _blended, raw) in enumerate(results[:4]):
+            panels.append(Image.fromarray(raw))
+            labels.append(f"#{rank + 1} {c} MAE={mae:.1f}")
+            print(f"          #{rank + 1} {c} MAE={mae:.2f}")
 
         gap = 8
         sheet = Image.new("RGB", (size * len(panels) + gap * (len(panels) - 1), size), (12, 12, 14))
@@ -329,7 +385,7 @@ def main() -> int:
         os.makedirs("out", exist_ok=True)
         out_png = f"out/preview-{size}.png"
         sheet.save(out_png)
-        print(f"[preview] {out_png}（输入 | 遮罩 | 官方 | 我的）")
+        print(f"[preview] {out_png}  ← {' | '.join(labels)}")
     except Exception as exc:  # noqa: BLE001
         print(f"[preview] 跳过: {type(exc).__name__}: {exc}")
 
