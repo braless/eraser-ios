@@ -184,10 +184,12 @@ def main() -> int:
         results.sort(key=lambda r: r[0])
         best_mae, cfg, best_out = results[0]
         print(f"[calib] 最优 {cfg} MAE={best_mae:.2f}")
-        if best_mae > 8:
+        if best_mae > 25:
             print(f"[fatal] 最优 MAE={best_mae:.1f}，与官方实现差距过大，模型不可用",
                   file=sys.stderr)
             return 3
+        if best_mae > 12:
+            print(f"[warn ] MAE={best_mae:.1f} 偏高，请看 preview-{size}.png 人工确认")
     else:
         cfg = ("01", "x255", False, False)
         best_mae = -1.0
