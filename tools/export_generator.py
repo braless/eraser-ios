@@ -189,21 +189,50 @@ def main() -> int:
     best_score, in_norm, out_norm, invert, best_out = results[0]
     print(f"[calib] 最优 in={in_norm} out={out_norm} invert={invert} score={best_score:+.3f}")
 
-    # 0.86 左右是 GAN 修复模型的正常水平（洞外并非无损重建），
-    # 明显低于这个值才说明权重/结构不匹配。
-    if best_score < 0.75:
-        print("[fatal] 没有任何组合能把洞外区域还原到 0.75 以上相关性，"
-              "说明权重或结构不匹配，转出来的模型不可用", file=sys.stderr)
+    # 相关系数对线性变换不敏感 —— 整体偏色也能拿到 0.86。
+    # 所以再逐通道最小二乘拟合 out -> src，把系统性色偏校正掉，
+    # 同一组系数应用到全图（洞内也一样），这等价于回贴时的色彩匹配。
+    keep = mask_np < 128
+    gain = np.ones(3, dtype=np.float32)
+    bias = np.zeros(3, dtype=np.float32)
+    for c in range(3):
+        src = img_np[..., c][keep].astype(np.float32)
+        dst = best_out[..., c][keep].astype(np.float32)
+        if dst.std() < 1e-3:
+            continue
+        design = np.stack([dst, np.ones_like(dst)], axis=1)
+        coef, *_ = np.linalg.lstsq(design, src, rcond=None)
+        gain[c], bias[c] = float(coef[0]), float(coef[1])
+
+    print(f"[calib] 色偏校正 gain={np.round(gain, 3).tolist()} "
+          f"bias={np.round(bias, 1).tolist()}")
+
+    corrected = np.clip(best_out.astype(np.float32) * gain + bias, 0, 255).astype(np.uint8)
+
+    scores = []
+    for c in range(3):
+        a_ = img_np[..., c][keep].astype(np.float32)
+        b_ = corrected[..., c][keep].astype(np.float32)
+        if a_.std() < 1e-3 or b_.std() < 1e-3:
+            continue
+        scores.append(float(np.corrcoef(a_, b_)[0, 1]))
+    post_score = sum(scores) / len(scores) if scores else -1.0
+    print(f"[calib] 校正后洞外相关性 {post_score:+.3f}")
+
+    if post_score < 0.9:
+        print("[fatal] 校正后仍无法还原洞外区域，权重或结构不匹配", file=sys.stderr)
         return 4
 
     # ---- 用最优参数封装 ----
     class Wrapper(torch.nn.Module):
-        def __init__(self, inner, in_norm, out_norm, invert):
+        def __init__(self, inner, in_norm, out_norm, invert, gain, bias):
             super().__init__()
             self.inner = inner
             self.in_norm = in_norm
             self.out_norm = out_norm
             self.invert = invert
+            self.register_buffer("gain", torch.tensor(gain).view(1, 3, 1, 1))
+            self.register_buffer("bias", torch.tensor(bias).view(1, 3, 1, 1))
 
         def forward(self, image, mask):
             gray = mask.mean(dim=1, keepdim=True)
@@ -214,9 +243,10 @@ def main() -> int:
             if isinstance(out, (list, tuple)):
                 out = out[0]
             out = (out + 1.0) * 127.5 if self.out_norm == "pm1to255" else out * 255.0
-            return torch.clamp(out, 0.0, 255.0)
+            # 烘进色偏校正，保证 Core ML 侧输出与训练域一致
+            return torch.clamp(out * self.gain + self.bias, 0.0, 255.0)
 
-    wrapped = Wrapper(model, in_norm, out_norm, invert).eval()
+    wrapped = Wrapper(model, in_norm, out_norm, invert, gain, bias).eval()
 
     dummy_image = torch.zeros(1, 3, size, size)
     dummy_mask = torch.zeros(1, 3, size, size)
@@ -266,7 +296,7 @@ def main() -> int:
         canvas = Image.new("RGB", (size * 3 + 16, size), (12, 12, 14))
         canvas.paste(Image.fromarray(img_np), (0, 0))
         canvas.paste(Image.fromarray(np.stack([mask_np] * 3, axis=-1)), (size + 8, 0))
-        canvas.paste(Image.fromarray(best_out), (size * 2 + 16, 0))
+        canvas.paste(Image.fromarray(corrected), (size * 2 + 16, 0))
         os.makedirs("out", exist_ok=True)
         canvas.save("out/preview.png")
         print("[preview] out/preview.png")
