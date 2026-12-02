@@ -307,12 +307,15 @@ def main() -> int:
         results.sort(key=lambda r: r[0])
         best_mae, cfg, best_out, _ = results[0]
         print(f"[calib] 最优 {cfg} MAE={best_mae:.2f}")
-        if best_mae > 25:
-            print(f"[fatal] 最优 MAE={best_mae:.1f}，与官方实现差距过大，模型不可用",
+        # 官方实现和这里的差异如果超过这个量级，模型一定有问题，不能发布。
+        if best_mae > 8:
+            print(f"[fatal] 最优 MAE={best_mae:.1f}，与官方实现差距过大，拒绝发布",
+                  file=sys.stderr)
+            print("[hint] 说明权重和 migan_inference.Generator 不匹配。"
+                  "下一步应该用官方 scripts/export_inference_model 重新导出，"
+                  "并把 .pkl 的 torch.load 改成 map_location='cpu' 绕过 CUDA 元数据。",
                   file=sys.stderr)
             return 3
-        if best_mae > 12:
-            print(f"[warn ] MAE={best_mae:.1f} 偏高，请看 preview-{size}.png 人工确认")
     else:
         # 512 上标定出来的组合：输入 0-1、mask 反相（1=已知）、输出 (x+1)*127.5
         cfg = ("01", "pm1to255", True, False, "rgb")
