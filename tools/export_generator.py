@@ -111,6 +111,10 @@ def evaluate(model, img_np, mask_np, cfg, size, torch, np):
         x_img = x_img * (1.0 - x_mask)
     if in_norm == "pm1":
         x_img = x_img * 2.0 - 1.0
+    elif in_norm == "x255":
+        # 生成器激活 clamp 到 256，官方 ONNX 管线也是直接喂 uint8 量级
+        x_img = x_img * 255.0
+        x_mask = x_mask * 255.0
 
     with torch.no_grad():
         y = model(torch.cat([x_img, x_mask], dim=1))
@@ -118,7 +122,11 @@ def evaluate(model, img_np, mask_np, cfg, size, torch, np):
         y = y[0]
 
     arr = y.detach().cpu().numpy()[0].transpose(1, 2, 0)
-    arr = (arr + 1.0) * 127.5 if out_norm == "pm1to255" else arr * 255.0
+    if out_norm == "pm1to255":
+        arr = (arr + 1.0) * 127.5
+    elif out_norm == "x255":
+        arr = arr * 255.0
+    # identity：输出本来就在 0-255
     if order == "bgr":
         arr = arr[..., ::-1]
     out = np.clip(arr, 0, 255).astype(np.uint8)
@@ -197,8 +205,8 @@ def main() -> int:
     # ---- 网格搜索 ----
     print("[calib] 网格搜索（评分 = 校正后洞外 MAE，越小越好）")
     results = []
-    for in_norm in ("01", "pm1"):
-        for out_norm in ("x255", "pm1to255"):
+    for in_norm in ("01", "pm1", "x255"):
+        for out_norm in ("x255", "pm1to255", "identity"):
             for invert in (False, True):
                 for order in ("rgb", "bgr"):
                     for masked in (False, True):
@@ -239,12 +247,18 @@ def main() -> int:
                 x = x * (1.0 - gray)
             if self.in_norm == "pm1":
                 x = x * 2.0 - 1.0
+            elif self.in_norm == "x255":
+                x = x * 255.0
+                gray = gray * 255.0
 
             out = self.inner(torch.cat([x, gray], dim=1))
             if isinstance(out, (list, tuple)):
                 out = out[0]
 
-            out = (out + 1.0) * 127.5 if self.out_norm == "pm1to255" else out * 255.0
+            if self.out_norm == "pm1to255":
+                out = (out + 1.0) * 127.5
+            elif self.out_norm == "x255":
+                out = out * 255.0
             if self.order == "bgr":
                 out = torch.flip(out, dims=[1])
             # 烘进色偏校正，保证 Core ML 输出落在训练域
