@@ -1,6 +1,9 @@
-torch>=2.2
-onnx>=1.16
-onnx2torch>=1.5
-coremltools>=8.0
-numpy>=1.26
+# coremltools 9.0 明确只测过 torch 2.7.0，其他版本会报 "has not been tested"
+torch==2.7.0
+torchvision==0.22.0
+onnx>=1.16,<1.20
+onnx2torch>=1.5,<1.6
+onnxsim>=0.4.36
+coremltools>=8.0,<10
+numpy>=1.26,<2.3
 pillow>=10.0
