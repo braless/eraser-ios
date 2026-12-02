@@ -177,18 +177,19 @@ def main() -> int:
             self.call_kind = call_kind
 
         def forward(self, image, mask):
+            # 输入 [0,1] -> [-1,1]，MI-GAN 生成器按这个范围训练
             gray = mask.mean(dim=1, keepdim=True)
             if self.call_kind == "concat4":
-                out = self.inner(torch.cat([image, gray], dim=1))
+                out = self.inner(torch.cat([image * 2.0 - 1.0, gray], dim=1))
             elif self.call_kind == "two_3_1":
-                out = self.inner(image, gray)
+                out = self.inner(image * 2.0 - 1.0, gray)
             else:
-                out = self.inner(image, mask)
+                out = self.inner(image * 2.0 - 1.0, mask)
             if isinstance(out, (list, tuple)):
                 out = out[0]
-            # coremltools 不允许给输出 ImageType 设 scale，
-            # 所以在模型内部就把 [0,1] 还原成 0-255。
-            return torch.clamp(out * 255.0, 0.0, 255.0)
+            # 输出 [-1,1] -> [0,255]。coremltools 不允许给输出 ImageType 设 scale，
+            # 所以在这里就还原成像素值。
+            return torch.clamp((out + 1.0) * 127.5, 0.0, 255.0)
 
     wrapped = Wrapper(model, kind).eval()
 
@@ -250,12 +251,25 @@ def main() -> int:
     try:
         from PIL import Image
 
-        rng = np.random.default_rng(7)
-        img = rng.integers(70, 190, size=(size, size, 3), dtype=np.uint8)
-        img[170:370, 190:340] = np.array([225, 85, 70], dtype=np.uint8)
+        repo = os.path.abspath(args.repo)
+        sample = None
+        hits = sorted(glob.glob(os.path.join(repo, "examples", "*", "images", "*")))
+        hits = [h for h in hits if h.lower().endswith((".jpg", ".jpeg", ".png"))]
+        if hits:
+            sample = hits[0]
 
+        if sample:
+            print(f"[preview] 仓库样例 {os.path.basename(sample)}")
+            img = np.array(Image.open(sample).convert("RGB").resize((size, size), Image.BICUBIC))
+        else:
+            print("[preview] 无样例图，改用合成图")
+            rng = np.random.default_rng(7)
+            img = rng.integers(70, 190, size=(size, size, 3), dtype=np.uint8)
+            img[170:370, 190:340] = np.array([225, 85, 70], dtype=np.uint8)
+
+        cy, cx, half = size // 2, size // 2, size // 6
         mask = np.zeros((size, size), dtype=np.uint8)
-        mask[150:390, 170:360] = 255
+        mask[cy - half:cy + half, cx - half:cx + half] = 255
 
         t_img = torch.from_numpy(img.transpose(2, 0, 1)[None].astype(np.float32) / 255.0)
         t_mask = torch.from_numpy(mask[None, None].astype(np.float32) / 255.0).repeat(1, 3, 1, 1)
@@ -272,11 +286,13 @@ def main() -> int:
             arr = arr * 255.0
         out_img = np.clip(arr, 0, 255).astype(np.uint8)
 
-        hole = float(np.abs(out_img[150:390, 170:360].astype(np.float32)
-                            - img[150:390, 170:360].astype(np.float32)).mean())
+        hole = float(np.abs(out_img[cy - half:cy + half, cx - half:cx + half].astype(np.float32)
+                            - img[cy - half:cy + half, cx - half:cx + half].astype(np.float32)).mean())
         outside = float(np.abs(out_img[0:40, 0:40].astype(np.float32)
                                - img[0:40, 0:40].astype(np.float32)).mean())
         print(f"[preview] hole_changed={hole:.2f} outside_kept={outside:.2f}")
+        if outside > 12:
+            print("[preview] 警告：洞外变化偏大，归一化或通道顺序可能仍不匹配")
 
         canvas = Image.new("RGB", (size * 3 + 16, size), (12, 12, 14))
         canvas.paste(Image.fromarray(img), (0, 0))
