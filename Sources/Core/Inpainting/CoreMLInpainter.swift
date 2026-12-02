@@ -5,7 +5,8 @@ import Foundation
 /// CoreML 推理封装。模型的输入输出名称在转换时确定，这里做运行时自省，
 /// 这样换模型（MI-GAN / LaMa）不用改代码。
 final class CoreMLInpainter {
-    static let side = 512
+    /// 模型输入边长。256 / 512 两档模型不一样，从模型描述里读，不要写死。
+    let side: Int
 
     private let model: MLModel
     private let imageInputName: String
@@ -39,16 +40,19 @@ final class CoreMLInpainter {
             $0.key != firstImage.key && $0.value.type == .image
         }?.key
 
+        let inputSide = firstImage.value.imageType?.pixelsWide ?? 512
+
         self.model = loaded
+        self.side = inputSide
         self.imageInputName = firstImage.key
         self.maskInputName = maskName
         self.outputName = output.key
         self.outputIsImage = output.value.type == .image
     }
 
-    /// 输入已经是 512×512 的 ROI 图与遮罩，输出同尺寸的补全结果。
+    /// 输入已经是 side×side 的 ROI 图与遮罩，输出同尺寸的补全结果。
     func predict(image: CGImage, mask: CGImage) throws -> CGImage {
-        let side = CoreMLInpainter.side
+        let side = self.side
 
         guard let imageBuffer = ImageUtils.pixelBuffer(from: image, width: side, height: side),
               let maskBuffer = ImageUtils.pixelBuffer(from: mask, width: side, height: side) else {

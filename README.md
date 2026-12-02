@@ -5,9 +5,9 @@
 UI 遵循 iOS 26 Liquid Glass 语言，最低支持 iOS 18.0。
 
 ```
-App 体积   ≈ 3 MB（不含模型）
-标准模型   MI-GAN  · 6.2M 参数 · ≈ 23 MB
-高清模型   LaMa    · 51M  参数 · ≈ 110 MB（可选）
+App 体积   ≈ 1 MB（不含模型）
+高清模型   MI-GAN 512 · ≈ 11.4 MB（默认）
+标准模型   MI-GAN 256 · ≈ 10.6 MB
 ```
 
 ---
@@ -78,13 +78,26 @@ PLAN.md                      设计与技术方案
 模型文件不放在仓库里，放在 Release 资产 `models-v1` 下：
 
 ```
-migan-512-fp16.zip     MI-GAN，默认
-lama-fp16.zip          LaMa，可选
+migan-512-fp16.zip     高清模型，11.4 MB，默认
+migan-256-fp16.zip     标准模型，10.6 MB
 ```
 
-转换用 `tools/export_coreml.py`，输出 `.mlpackage`（输入 `image` + `mask` 两张 512×512 图，输出补全结果）。
+转换用 `tools/export_generator.py`。预处理**完全照抄**官方
+`scripts/export_inference_model.py`：
 
-> LaMa 的 FFC 用到 `torch.fft.rfft2`，coremltools 支持不完整，转换可能失败 —— 这也是默认选 MI-GAN 的原因。
+```python
+img  = (ToTensor()(img) - 0.5) * 2          # [-1, 1]
+mask = ToTensor()(mask)[0:1]                 # [0, 1]
+x    = cat([mask - 0.5, img * mask], dim=1)  # 4 通道：mask 在**第 0 通道**
+y    = img * mask + out * (1 - mask)
+y    = y * 127.5 + 127.5
+```
+
+注意 4 通道输入是 `[mask-0.5, r*m, g*m, b*m]`，不是 `[rgb, mask]` —— 搞错这个，
+任何归一化调参都救不回来。
+
+标定用官方自带的 `examples/*/results/migan/` 当 oracle（官方实现跑出来的正确输出），
+逐像素比 MAE。当前 512 档 MAE 0.41、256 档 MAE 0.00，与官方实现一致。
 
 ## License
 

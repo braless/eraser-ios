@@ -19,7 +19,7 @@ struct InpaintPipeline {
             throw InpaintError.imageProcessingFailed
         }
 
-        let side = CGFloat(CoreMLInpainter.side)
+        let side = CGFloat(engine.side)
         let square = CGSize(width: side, height: side)
 
         guard let sourceInput = ImageUtils.resize(sourceROI, to: square),

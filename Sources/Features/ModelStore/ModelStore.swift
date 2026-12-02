@@ -29,14 +29,14 @@ final class ModelStore {
             id: "migan512",
             name: "高清模型",
             detail: "MI-GAN 512 · 细节更完整",
-            bytes: 11_400_000,
+            bytes: 11_380_000,
             remoteURL: URL(string: "https://github.com/braless/eraser-ios/releases/download/models-v1/migan-512-fp16.zip")!
         ),
         Spec(
             id: "migan256",
             name: "标准模型",
             detail: "MI-GAN 256 · 更快、占用更小",
-            bytes: 9_000_000,
+            bytes: 10_630_000,
             remoteURL: URL(string: "https://github.com/braless/eraser-ios/releases/download/models-v1/migan-256-fp16.zip")!
         )
     ]
