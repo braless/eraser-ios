@@ -117,7 +117,7 @@ def run_config(model, img, mask, cfg, torch, np, size, use_roi=True):
     """按一种预处理组合跑一次，返回 (贴回原图的成品, 原始生成结果)。"""
     from PIL import Image as PILImage
 
-    in_norm, out_norm, invert, masked = cfg
+    in_norm, out_norm, invert, masked, order = cfg
 
     gray = mask.astype(np.float32) / 255.0
     if invert:
@@ -141,6 +141,10 @@ def run_config(model, img, mask, cfg, torch, np, size, use_roi=True):
     sub_gray = sub_mask.astype(np.float32) / 255.0
     if invert:
         sub_gray = 1.0 - sub_gray
+
+    # 很多这类仓库走 OpenCV，权重是按 BGR 训的
+    if order == "bgr":
+        sub_img = sub_img[..., ::-1]
 
     x = sub_img.astype(np.float32) / 255.0
     if in_norm == "pm1":
@@ -167,6 +171,8 @@ def run_config(model, img, mask, cfg, torch, np, size, use_roi=True):
     elif out_norm == "x255":
         arr = arr * 255.0
     gen = np.clip(arr, 0, 255).astype(np.float32)
+    if order == "bgr":
+        gen = gen[..., ::-1]
 
     if side != size:
         gen = np.array(
@@ -290,12 +296,13 @@ def main() -> int:
         for cfg in itertools.product(("01", "pm1", "x255"),
                                      ("x255", "pm1to255", "identity"),
                                      (False, True),
-                                     (False, True)):
+                                     (False, True),
+                                     ("rgb", "bgr")):
             out, raw = run_config(model, img_np, mask_np, cfg, torch, np, size)
             mae = float(np.abs(out.astype(np.float32) - ref_np.astype(np.float32)).mean())
             results.append((mae, cfg, out, raw))
             print(f"        in={cfg[0]:4} out={cfg[1]:9} inv={str(cfg[2]):5} "
-                  f"masked={str(cfg[3]):5} -> MAE={mae:7.2f}")
+                  f"masked={str(cfg[3]):5} {cfg[4]} -> MAE={mae:7.2f}")
 
         results.sort(key=lambda r: r[0])
         best_mae, cfg, best_out, _ = results[0]
@@ -308,29 +315,30 @@ def main() -> int:
             print(f"[warn ] MAE={best_mae:.1f} 偏高，请看 preview-{size}.png 人工确认")
     else:
         # 512 上标定出来的组合：输入 0-1、mask 反相（1=已知）、输出 (x+1)*127.5
-        cfg = ("01", "pm1to255", True, False)
+        cfg = ("01", "pm1to255", True, False, "rgb")
         best_mae = -1.0
         best_out, _ = run_config(model, img_np, mask_np, cfg, torch, np, size)
         results = [(0.0, cfg, best_out, best_out)]
 
-    in_norm, out_norm, invert, masked = cfg
+    in_norm, out_norm, invert, masked, order = cfg
 
     # ---- 封装成 App 需要的接口 ----
     class Wrapper(torch.nn.Module):
-        def __init__(self, inner, in_norm, out_norm, invert, masked):
+        def __init__(self, inner, in_norm, out_norm, invert, masked, order):
             super().__init__()
             self.inner = inner
             self.in_norm = in_norm
             self.out_norm = out_norm
             self.invert = invert
             self.masked = masked
+            self.order = order
 
         def forward(self, image, mask):
             gray = mask.mean(dim=1, keepdim=True)
             if self.invert:
                 gray = 1.0 - gray
 
-            x = image
+            x = torch.flip(image, dims=[1]) if self.order == "bgr" else image
             if self.in_norm == "pm1":
                 x = x * 2.0 - 1.0
             elif self.in_norm == "x255":
@@ -348,10 +356,12 @@ def main() -> int:
                 out = (out + 1.0) * 127.5
             elif self.out_norm == "x255":
                 out = out * 255.0
+            if self.order == "bgr":
+                out = torch.flip(out, dims=[1])
             # coremltools 不允许给输出 ImageType 设 scale，这里必须已经落在 0-255
             return torch.clamp(out, 0.0, 255.0)
 
-    wrapped = Wrapper(model, in_norm, out_norm, invert, masked).eval()
+    wrapped = Wrapper(model, in_norm, out_norm, invert, masked, order).eval()
 
     dummy_image = torch.zeros(1, 3, size, size)
     dummy_mask = torch.zeros(1, 3, size, size)
