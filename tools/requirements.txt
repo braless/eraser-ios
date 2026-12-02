@@ -1,0 +1,6 @@
+torch>=2.2
+onnx>=1.16
+onnx2torch>=1.5
+coremltools>=8.0
+numpy>=1.26
+pillow>=10.0
