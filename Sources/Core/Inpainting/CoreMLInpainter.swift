@@ -40,7 +40,7 @@ final class CoreMLInpainter {
             $0.key != firstImage.key && $0.value.type == .image
         }?.key
 
-        let inputSide = firstImage.value.imageType?.pixelsWide ?? 512
+        let inputSide = firstImage.value.imageConstraint?.pixelsWide ?? 512
 
         self.model = loaded
         self.side = inputSide
