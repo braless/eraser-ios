@@ -22,3 +22,11 @@ tools/out/
 
 # WorkBuddy project data
 .workbuddy-ai/
+
+# export scratch
+.art/
+.tree.json
+.ci_export.log
+weights/
+out/
+MI-GAN/
