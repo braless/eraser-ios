@@ -18,7 +18,9 @@ permissions:
 jobs:
   export:
     name: Export MI-GAN to CoreML
-    runs-on: macos-15
+    # coremltools 的转换（convert）在 Linux 上可用，只有 predict 需要 macOS。
+    # Linux runner 不用排队，比 macOS 快得多。
+    runs-on: ubuntu-latest
     timeout-minutes: 60
 
     steps:
