@@ -57,6 +57,7 @@ jobs:
             --precision "$PRECISION"
 
       - name: Export 256 (标准)
+        continue-on-error: true
         env:
           PRECISION: ${{ inputs.precision }}
         run: |
