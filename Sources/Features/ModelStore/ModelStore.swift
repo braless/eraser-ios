@@ -23,26 +23,34 @@ final class ModelStore {
     }
 
     /// 模型不随包分发，放 GitHub Release，按需下载。
+    /// MI-GAN 只有 256 / 512 两档权重，512 细节更好，作为默认。
     static let specs: [Spec] = [
         Spec(
-            id: "migan",
-            name: "标准模型",
-            detail: "MI-GAN · 6.2M 参数 · 适合日常小物体",
-            bytes: 23_000_000,
+            id: "migan512",
+            name: "高清模型",
+            detail: "MI-GAN 512 · 细节更完整",
+            bytes: 11_400_000,
             remoteURL: URL(string: "https://github.com/braless/eraser-ios/releases/download/models-v1/migan-512-fp16.zip")!
         ),
         Spec(
-            id: "lama",
-            name: "高清模型",
-            detail: "LaMa · 51M 参数 · 大块遮挡更自然",
-            bytes: 110_000_000,
-            remoteURL: URL(string: "https://github.com/braless/eraser-ios/releases/download/models-v1/lama-fp16.zip")!
+            id: "migan256",
+            name: "标准模型",
+            detail: "MI-GAN 256 · 更快、占用更小",
+            bytes: 9_000_000,
+            remoteURL: URL(string: "https://github.com/braless/eraser-ios/releases/download/models-v1/migan-256-fp16.zip")!
         )
     ]
+
+    private static let selectedKey = "eraser.selectedModel"
 
     private(set) var installed: Set<String> = []
     private(set) var phases: [String: Phase] = [:]
     private(set) var activeDownload: String?
+
+    /// 当前使用的模型，选择结果持久化
+    var selectedID: String {
+        didSet { UserDefaults.standard.set(selectedID, forKey: Self.selectedKey) }
+    }
 
     private let root: URL
 
@@ -50,6 +58,11 @@ final class ModelStore {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         root = base.appendingPathComponent("Models", isDirectory: true)
         try? FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+
+        let stored = UserDefaults.standard.string(forKey: Self.selectedKey)
+        selectedID = (stored.flatMap { id in Self.specs.contains { $0.id == id } ? id : nil })
+            ?? Self.specs[0].id
+
         refresh()
     }
 
@@ -76,6 +89,15 @@ final class ModelStore {
             phases[spec.id] = .ready
         }
         installed = found
+    }
+
+    /// 删掉已安装的模型，用于重新下载（文件损坏、想换档位、腾空间）。
+    func delete(_ id: String) {
+        let dir = root.appendingPathComponent(id, isDirectory: true)
+        try? FileManager.default.removeItem(at: dir)
+        installed.remove(id)
+        phases[id] = .idle
+        Haptics.tap()
     }
 
     // MARK: - 安装

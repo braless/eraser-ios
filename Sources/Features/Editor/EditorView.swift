@@ -289,7 +289,7 @@ struct EditorView: View {
     private func promptModelIfNeeded() {
         guard !didPromptModel else { return }
         didPromptModel = true
-        guard !store.installed.contains("migan") else { return }
+        guard !store.installed.contains(store.selectedID) else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
             showModels = true
         }
@@ -333,7 +333,7 @@ struct EditorView: View {
 
         Task {
             do {
-                let modelURL = try await store.ensure("migan")
+                let modelURL = try await store.ensure(store.selectedID)
                 await MainActor.run { progress = max(progress, 0.3) }
                 try await runPipeline(modelURL: modelURL, source: cgImage, strokes: snapshot)
             } catch {

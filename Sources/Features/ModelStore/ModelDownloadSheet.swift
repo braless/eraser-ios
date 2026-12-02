@@ -4,7 +4,7 @@ struct ModelDownloadSheet: View {
     @Environment(ModelStore.self) private var store
     @Environment(\.dismiss) private var dismiss
 
-    @State private var selected: String = "migan"
+    @State private var selected: String = ModelStore.specs[0].id
     @State private var errorText: String?
 
     var body: some View {
@@ -50,6 +50,7 @@ struct ModelDownloadSheet: View {
         }
         .padding(.horizontal, 20)
         .padding(.bottom, 26)
+        .onAppear { selected = store.selectedID }
     }
 
     // MARK: - 卡片
@@ -57,14 +58,16 @@ struct ModelDownloadSheet: View {
     private func card(_ spec: ModelStore.Spec) -> some View {
         let isSelected = selected == spec.id
         let phase = store.phase(for: spec.id)
+        let isPrimary = spec.id == ModelStore.specs[0].id
 
         return Button {
             Haptics.select()
             selected = spec.id
+            store.selectedID = spec.id
         } label: {
             VStack(spacing: 10) {
                 HStack(spacing: 13) {
-                    Image(systemName: spec.id == "migan" ? "cube.transparent" : "sparkles")
+                    Image(systemName: isPrimary ? "sparkles" : "cube.transparent")
                         .font(.system(size: 18, weight: .semibold))
                         .foregroundStyle(.white)
                         .frame(width: 44, height: 44)
@@ -79,7 +82,7 @@ struct ModelDownloadSheet: View {
                                 .font(.system(size: 15, weight: .semibold))
                                 .foregroundStyle(Theme.ink)
 
-                            if spec.id == "migan" {
+                            if isPrimary {
                                 Text("推荐")
                                     .font(.system(size: 9.5, weight: .bold))
                                     .foregroundStyle(.white)
@@ -179,7 +182,52 @@ struct ModelDownloadSheet: View {
             .buttonStyle(PressableButtonStyle(scale: 0.975))
             .disabled(isBusy)
             .opacity(isBusy ? 0.65 : 1)
+
+            if isInstalled {
+                HStack(spacing: 22) {
+                    Button(action: reinstall) {
+                        Label("重新下载", systemImage: "arrow.clockwise")
+                    }
+                    Button(action: removeModel) {
+                        Label("删除模型", systemImage: "trash")
+                    }
+                }
+                .font(.system(size: 12.5, weight: .medium))
+                .foregroundStyle(Theme.ink2)
+                .disabled(isBusy)
+                .opacity(isBusy ? 0.4 : 1)
+            }
         }
+    }
+
+    private var isInstalled: Bool {
+        guard let spec = selectedSpec else { return false }
+        return store.phase(for: spec.id) == .ready
+    }
+
+    /// 重新下载：先删掉现有文件再走一遍完整流程，顺便能修好损坏的模型。
+    private func reinstall() {
+        guard let spec = selectedSpec else { return }
+        Haptics.tap()
+        errorText = nil
+        store.delete(spec.id)
+
+        Task {
+            do {
+                try await store.install(spec)
+                Haptics.success()
+                dismiss()
+            } catch {
+                errorText = error.localizedDescription
+                Haptics.error()
+            }
+        }
+    }
+
+    private func removeModel() {
+        guard let spec = selectedSpec else { return }
+        errorText = nil
+        store.delete(spec.id)
     }
 
     private var selectedSpec: ModelStore.Spec? {

@@ -1,49 +1,48 @@
 #!/usr/bin/env python3
 """
-MI-GAN 生成器 -> Core ML (.mlpackage)
+MI-GAN 生成器 -> Core ML (.mlpackage)，用官方自带结果自动标定预处理。
 
-权重：官方 Google Drive（gdown）里的 `migan_512_places2.pt`（29.6 MB）。
-      它是 state_dict，不是 TorchScript，需要借官方仓库的网络结构实例化。
+权重：官方 Google Drive（gdown）里的 `migan_{256,512}_places2.pt`（state_dict）。
+网络结构：官方仓库 `lib.model_zoo.migan_inference.Generator(resolution=N)`。
 
-关键点：`Generator.forward(x)` 只接受 4 通道 rgb+mask，内部**不做任何归一化**，
-        归一化和 mask 约定完全由调用方决定。所以这里不靠猜 —— 用网格搜索
-        在真实样例图上试遍 (输入归一化 x 输出反归一化 x mask 极性)，
-        以「洞外区域与原图的相关性」为评分自动选出正确组合。
-
-为什么不用 HuggingFace 上的 migan_pipeline_v2.onnx：
-    那是整条流水线，内部用 NonZero/ReduceMin/Range 动态算裁剪框，
-    trace 会把尺寸固化成常量，模型只对 trace 时的 mask 位置有效；
-    而且 onnx2torch 对图里的 Gather 直接报错。
+标定方法（oracle）：
+    官方仓库同时提供了 images / masks / **results/migan** 三套文件，
+    最后一套就是官方实现跑出来的正确输出。拿它当标准答案，
+    对每种预处理组合逐像素算 MAE，最小的那组就是正确的。
+    这比之前「和输入图比洞外相关性」精确得多 —— 那个只是代理指标，
+    而且 Pearson 相关系数对逐通道仿射不变，整体偏色也能拿高分。
 
 用法:
     python tools/export_generator.py --repo MI-GAN --weights weights \
-        --out out/migan-512-fp16.mlpackage
+        --resolution 512 --out out/migan-512-fp16.mlpackage
 """
 
 import argparse
 import glob
 import importlib
+import itertools
 import os
 import sys
 
 
-# --------------------------------------------------------------------------- #
-# 权重
-# --------------------------------------------------------------------------- #
+DATASETS = {
+    256: "places2_256_freeform",
+    512: "places2_512_object",
+}
+
 
 def strip_prefixes(state):
     for prefix in ("module.", "model.", "generator.", "_orig_mod.", "net."):
         if state and all(k.startswith(prefix) for k in state):
-            print(f"[arch] 去掉前缀 {prefix}")
+            print(f"[arch] strip prefix {prefix}")
             state = {k[len(prefix):]: v for k, v in state.items()}
     return state
 
 
-def build_from_state_dict(repo, state, resolution, torch):
+def load_generator(repo, weights_path, resolution, torch):
     sys.path.insert(0, repo)
-
     module = None
-    for name in ("lib.model_zoo.migan_inference", "lib.model_zoo.migan", "lib.model_zoo"):
+    for name in ("lib.model_zoo.migan_inference", "lib.model_zoo.migan"):
         try:
             module = importlib.import_module(name)
             print(f"[arch] import {name} ok")
@@ -52,76 +51,45 @@ def build_from_state_dict(repo, state, resolution, torch):
             print(f"[arch] import {name} failed: {type(exc).__name__}: {exc}")
 
     if module is None:
-        return None
+        raise RuntimeError("无法导入官方模型定义")
 
-    classes = [n for n in dir(module) if isinstance(getattr(module, n), type)]
-    candidates = [n for n in classes if "enerator" in n] or classes
-    print(f"[arch] candidates: {candidates}")
+    obj = torch.load(weights_path, map_location="cpu", weights_only=False)
+    if isinstance(obj, torch.nn.Module):
+        return obj.eval(), "nn.Module"
 
-    for name in candidates:
-        cls = getattr(module, name)
-        for kwargs in ({"resolution": resolution}, {"img_size": resolution},
-                       {"size": resolution}, {}):
-            try:
-                model = cls(**kwargs)
-            except Exception as exc:  # noqa: BLE001
-                print(f"[arch] {name}(**{kwargs}) -> {type(exc).__name__}: {exc}")
-                continue
-
-            try:
-                result = model.load_state_dict(state, strict=False)
-            except Exception as exc:  # noqa: BLE001
-                print(f"[arch] {name}(**{kwargs}) load -> {type(exc).__name__}: {exc}")
-                continue
-
-            missing = list(getattr(result, "missing_keys", []))
-            unexpected = list(getattr(result, "unexpected_keys", []))
-            print(f"[arch] {name}(**{kwargs}) load ok "
-                  f"missing={len(missing)} unexpected={len(unexpected)}")
-            if not missing and not unexpected:
-                print(f"[arch] 命中 {name}")
-                return model.eval()
-
-    return None
+    state = strip_prefixes(dict(obj))
+    model = module.Generator(resolution=resolution)
+    result = model.load_state_dict(state, strict=False)
+    print(f"[arch] load missing={len(result.missing_keys)} "
+          f"unexpected={len(result.unexpected_keys)}")
+    return model.eval(), "state_dict"
 
 
-# --------------------------------------------------------------------------- #
-# 归一化网格搜索
-# --------------------------------------------------------------------------- #
+def run_config(model, img, mask, cfg, torch, np):
+    """按一种预处理组合跑一次，返回 0-255 的 uint8 图。"""
+    in_norm, out_norm, invert, masked = cfg
 
-def evaluate(model, img_np, mask_np, cfg, size, torch, np):
-    """跑一次前向，返回 (校正后 MAE, 逐通道 gain, 校正后输出图)。
-
-    注意：不能用相关系数当评分 —— Pearson 对逐通道仿射不变，
-    整体偏色的图照样能拿 0.86。必须用校正后的像素误差。
-    """
-    in_norm, out_norm, invert, order, masked = cfg
-
-    gray = mask_np.astype(np.float32) / 255.0
+    gray = mask.astype(np.float32) / 255.0
     if invert:
         gray = 1.0 - gray
 
-    src = img_np.astype(np.float32) / 255.0
-    if order == "bgr":
-        src = src[..., ::-1]
-
-    x_img = torch.from_numpy(np.ascontiguousarray(src.transpose(2, 0, 1)[None]))
-    m01 = torch.from_numpy(gray[None, None].copy())
-
+    x = img.astype(np.float32) / 255.0
     if in_norm == "pm1":
-        x_img = x_img * 2.0 - 1.0
+        x = x * 2.0 - 1.0
     elif in_norm == "x255":
-        x_img = x_img * 255.0
+        x = x * 255.0
 
-    # 官方 dataloader 的顺序是「先归一化，再把洞置零」，
-    # 洞在归一化空间里落在 0；先置零再归一化会变成 -1，分布完全不同。
     if masked:
-        x_img = x_img * (1.0 - m01)
+        # 先归一化再置零，和官方 dataloader 的顺序一致
+        x = x * (1.0 - gray)
 
-    x_mask = m01 * 255.0 if in_norm == "x255" else m01
+    t_img = torch.from_numpy(np.ascontiguousarray(x.transpose(2, 0, 1)[None]))
+    t_mask = torch.from_numpy(gray[None, None].copy())
+    if in_norm == "x255":
+        t_mask = t_mask * 255.0
 
     with torch.no_grad():
-        y = model(torch.cat([x_img, x_mask], dim=1))
+        y = model(torch.cat([t_img, t_mask], dim=1))
     if isinstance(y, (list, tuple)):
         y = y[0]
 
@@ -130,27 +98,21 @@ def evaluate(model, img_np, mask_np, cfg, size, torch, np):
         arr = (arr + 1.0) * 127.5
     elif out_norm == "x255":
         arr = arr * 255.0
-    # identity：输出本来就在 0-255
-    if order == "bgr":
-        arr = arr[..., ::-1]
-    out = np.clip(arr, 0, 255).astype(np.uint8)
+    return np.clip(arr, 0, 255).astype(np.uint8)
 
-    keep = mask_np < 128
-    gain = np.ones(3, dtype=np.float32)
-    bias = np.zeros(3, dtype=np.float32)
-    for c in range(3):
-        s = img_np[..., c][keep].astype(np.float32)
-        d = out[..., c][keep].astype(np.float32)
-        if d.std() < 1e-3:
-            continue
-        design = np.stack([d, np.ones_like(d)], axis=1)
-        coef, *_ = np.linalg.lstsq(design, s, rcond=None)
-        gain[c], bias[c] = float(coef[0]), float(coef[1])
 
-    corrected = np.clip(out.astype(np.float32) * gain + bias, 0, 255)
-    mae = float(np.abs(corrected[keep] - img_np.astype(np.float32)[keep]).mean())
-
-    return mae, gain, bias, corrected.astype(np.uint8)
+def find_reference(repo, resolution, sample):
+    """官方结果图：优先 results/migan/<n>.png，其次 results/<n>.png。"""
+    dataset = DATASETS.get(resolution)
+    if dataset is None:
+        return None, None
+    base = os.path.join(repo, "examples", dataset)
+    for rel in (os.path.join("results", "migan", f"{sample}.png"),
+                os.path.join("results", f"{sample}.png")):
+        path = os.path.join(base, rel)
+        if os.path.exists(path):
+            return base, path
+    return base, None
 
 
 def main() -> int:
@@ -160,6 +122,7 @@ def main() -> int:
     parser.add_argument("--out", default="out/migan-512-fp16.mlpackage")
     parser.add_argument("--resolution", type=int, default=512)
     parser.add_argument("--precision", choices=["fp16", "fp32"], default="fp16")
+    parser.add_argument("--sample", default="1")
     args = parser.parse_args()
 
     import numpy as np
@@ -168,105 +131,85 @@ def main() -> int:
     from PIL import Image
 
     size = args.resolution
-    tag = str(size)
+    repo = os.path.abspath(args.repo)
 
-    pts = sorted(glob.glob(os.path.join(args.weights, "**", "*.pt"), recursive=True))
-    matched = [p for p in pts if tag in os.path.basename(p)]
-    if not matched:
+    pts = sorted(glob.glob(os.path.join(args.weights, "**", f"*{size}*.pt"), recursive=True))
+    if not pts:
         print(f"[fatal] 没有匹配 {size} 的 .pt", file=sys.stderr)
         return 1
+    print(f"[weights] {pts[0]}")
 
-    weights_path = matched[0]
-    print(f"[weights] {weights_path}")
-    obj = torch.load(weights_path, map_location="cpu", weights_only=False)
+    model, kind = load_generator(repo, pts[0], size, torch)
+    print(f"[weights] {kind}")
 
-    if isinstance(obj, torch.nn.Module):
-        model = obj.eval()
-    elif isinstance(obj, dict):
-        print(f"[weights] state_dict，{len(obj)} 个张量")
-        model = build_from_state_dict(os.path.abspath(args.repo), strip_prefixes(dict(obj)), size, torch)
-        if model is None:
-            print("[fatal] 无法用官方结构加载 state_dict", file=sys.stderr)
-            return 2
-    else:
-        print(f"[fatal] 不认识的权重类型 {type(obj)}", file=sys.stderr)
+    # ---- 样例 + 官方结果 ----
+    base, ref_path = find_reference(repo, size, args.sample)
+    img_path = os.path.join(base, "images", f"{args.sample}.png")
+    mask_path = os.path.join(base, "masks", f"{args.sample}.png")
+
+    if not os.path.exists(img_path) or not os.path.exists(mask_path):
+        print(f"[fatal] 缺少样例 {img_path} / {mask_path}", file=sys.stderr)
         return 2
 
-    # ---- 样例图 ----
-    hits = sorted(glob.glob(os.path.join(os.path.abspath(args.repo), "examples", "*", "images", "*")))
-    hits = [h for h in hits if h.lower().endswith((".jpg", ".jpeg", ".png"))]
-    if not hits:
-        print("[fatal] 仓库里找不到样例图，无法标定归一化", file=sys.stderr)
-        return 3
+    img_np = np.array(Image.open(img_path).convert("RGB").resize((size, size), Image.BICUBIC))
+    mask_np = np.array(Image.open(mask_path).convert("L").resize((size, size), Image.NEAREST))
 
-    print(f"[sample] {os.path.basename(hits[0])}")
-    img_np = np.array(Image.open(hits[0]).convert("RGB").resize((size, size), Image.BICUBIC))
+    ref_np = None
+    if ref_path:
+        ref_np = np.array(Image.open(ref_path).convert("RGB").resize((size, size), Image.BICUBIC))
+        print(f"[oracle] 官方结果 {ref_path}")
+    else:
+        print("[oracle] 没找到官方结果，退回默认组合")
 
-    cy, cx, half = size // 2, size // 2, size // 6
-    mask_np = np.zeros((size, size), dtype=np.uint8)
-    mask_np[cy - half:cy + half, cx - half:cx + half] = 255
+    # ---- 标定 ----
+    if ref_np is not None:
+        print("[calib] 与官方输出逐像素比 MAE（越小越接近标准答案）")
+        results = []
+        for cfg in itertools.product(("01", "pm1", "x255"),
+                                     ("x255", "pm1to255", "identity"),
+                                     (False, True),
+                                     (False, True)):
+            out = run_config(model, img_np, mask_np, cfg, torch, np)
+            mae = float(np.abs(out.astype(np.float32) - ref_np.astype(np.float32)).mean())
+            results.append((mae, cfg, out))
+            print(f"        in={cfg[0]:4} out={cfg[1]:9} inv={str(cfg[2]):5} "
+                  f"masked={str(cfg[3]):5} -> MAE={mae:7.2f}")
 
-    # ---- 网格搜索 ----
-    print("[calib] 网格搜索（评分 = 校正后洞外 MAE，越小越好）")
-    results = []
-    for in_norm in ("01", "pm1", "x255"):
-        for out_norm in ("x255", "pm1to255", "identity"):
-            for invert in (False, True):
-                for order in ("rgb", "bgr"):
-                    for masked in (False, True):
-                        cfg = (in_norm, out_norm, invert, order, masked)
-                        mae, g, b, out = evaluate(model, img_np, mask_np, cfg, size, torch, np)
-                        results.append((mae, cfg, g, b, out))
-                        print(f"        in={in_norm:3} out={out_norm:8} inv={str(invert):5} "
-                              f"{order} masked={str(masked):5} -> MAE={mae:6.2f} "
-                              f"gain={np.round(g, 2).tolist()}")
+        results.sort(key=lambda r: r[0])
+        best_mae, cfg, best_out = results[0]
+        print(f"[calib] 最优 {cfg} MAE={best_mae:.2f}")
+        if best_mae > 8:
+            print(f"[fatal] 最优 MAE={best_mae:.1f}，与官方实现差距过大，模型不可用",
+                  file=sys.stderr)
+            return 3
+    else:
+        cfg = ("01", "x255", False, False)
+        best_mae = -1.0
+        best_out = run_config(model, img_np, mask_np, cfg, torch, np)
 
-    results.sort(key=lambda r: r[0])
-    best_mae, cfg, gain, bias, best_out = results[0]
-    in_norm, out_norm, invert, order, masked = cfg
-    print(f"[calib] 最优 in={in_norm} out={out_norm} invert={invert} {order} "
-          f"masked={masked} MAE={best_mae:.2f} gain={np.round(gain, 3).tolist()}")
+    in_norm, out_norm, invert, masked = cfg
 
-    # 先把最优结果出图 —— 即使后面卡在阈值上也要有人眼可判的产物
-    try:
-        canvas = Image.new("RGB", (size * 3 + 16, size), (12, 12, 14))
-        canvas.paste(Image.fromarray(img_np), (0, 0))
-        canvas.paste(Image.fromarray(np.stack([mask_np] * 3, axis=-1)), (size + 8, 0))
-        canvas.paste(Image.fromarray(best_out), (size * 2 + 16, 0))
-        os.makedirs("out", exist_ok=True)
-        canvas.save("out/preview.png")
-        print("[preview] out/preview.png（已做色偏校正）")
-    except Exception as exc:  # noqa: BLE001
-        print(f"[preview] 跳过: {type(exc).__name__}: {exc}")
-
-    if best_mae > 25:
-        print(f"[fatal] 最优组合 MAE={best_mae:.1f} 过高，模型输出不可用",
-              file=sys.stderr)
-        return 4
-    if best_mae > 12:
-        print(f"[warn ] MAE={best_mae:.1f} 偏高，请人工确认 preview.png")
-
-    # ---- 用最优参数封装 ----
+    # ---- 封装成 App 需要的接口 ----
     class Wrapper(torch.nn.Module):
-        def __init__(self, inner, cfg, gain, bias):
+        def __init__(self, inner, in_norm, out_norm, invert, masked):
             super().__init__()
             self.inner = inner
-            self.in_norm, self.out_norm, self.invert, self.order, self.masked = cfg
-            self.register_buffer("gain", torch.tensor(gain).view(1, 3, 1, 1))
-            self.register_buffer("bias", torch.tensor(bias).view(1, 3, 1, 1))
+            self.in_norm = in_norm
+            self.out_norm = out_norm
+            self.invert = invert
+            self.masked = masked
 
         def forward(self, image, mask):
             gray = mask.mean(dim=1, keepdim=True)
             if self.invert:
                 gray = 1.0 - gray
 
-            x = torch.flip(image, dims=[1]) if self.order == "bgr" else image
+            x = image
             if self.in_norm == "pm1":
                 x = x * 2.0 - 1.0
             elif self.in_norm == "x255":
                 x = x * 255.0
             if self.masked:
-                # 先归一化再置零，与官方 dataloader 一致
                 x = x * (1.0 - gray)
             if self.in_norm == "x255":
                 gray = gray * 255.0
@@ -279,16 +222,16 @@ def main() -> int:
                 out = (out + 1.0) * 127.5
             elif self.out_norm == "x255":
                 out = out * 255.0
-            if self.order == "bgr":
-                out = torch.flip(out, dims=[1])
-            # 烘进色偏校正，保证 Core ML 输出落在训练域
-            return torch.clamp(out * self.gain + self.bias, 0.0, 255.0)
+            # coremltools 不允许给输出 ImageType 设 scale，这里必须已经落在 0-255
+            return torch.clamp(out, 0.0, 255.0)
 
-    wrapped = Wrapper(model, cfg, gain, bias).eval()
+    wrapped = Wrapper(model, in_norm, out_norm, invert, masked).eval()
 
     dummy_image = torch.zeros(1, 3, size, size)
     dummy_mask = torch.zeros(1, 3, size, size)
-    dummy_mask[:, :, cy - half:cy + half, cx - half:cx + half] = 1.0
+    half = size // 8
+    dummy_mask[:, :, size // 2 - half:size // 2 + half,
+               size // 2 - half:size // 2 + half] = 1.0
 
     print("[trace] torch.jit.trace")
     try:
@@ -296,7 +239,7 @@ def main() -> int:
             runnable = torch.jit.trace(wrapped, (dummy_image, dummy_mask), strict=False)
     except Exception as exc:  # noqa: BLE001
         print(f"[fatal] trace 失败: {type(exc).__name__}: {exc}", file=sys.stderr)
-        return 5
+        return 4
 
     precision = ct.precision.FLOAT16 if args.precision == "fp16" else ct.precision.FLOAT32
     print(f"[coreml] converting ({args.precision}, {size}x{size})")
@@ -318,7 +261,7 @@ def main() -> int:
         )
     except Exception as exc:  # noqa: BLE001
         print(f"[fatal] coremltools 失败: {type(exc).__name__}: {exc}", file=sys.stderr)
-        return 6
+        return 5
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     mlmodel.save(args.out)
@@ -329,15 +272,22 @@ def main() -> int:
             total += os.path.getsize(os.path.join(root, name))
     print(f"[done ] {args.out}  ({total / 1e6:.1f} MB)")
 
-    # ---- 预览三联图 ----
+    # ---- 四联图：输入 | 遮罩 | 官方 | 我的 ----
     try:
-        canvas = Image.new("RGB", (size * 3 + 16, size), (12, 12, 14))
-        canvas.paste(Image.fromarray(img_np), (0, 0))
-        canvas.paste(Image.fromarray(np.stack([mask_np] * 3, axis=-1)), (size + 8, 0))
-        canvas.paste(Image.fromarray(best_out), (size * 2 + 16, 0))
+        panels = [Image.fromarray(img_np),
+                  Image.fromarray(np.stack([mask_np] * 3, axis=-1))]
+        if ref_np is not None:
+            panels.append(Image.fromarray(ref_np))
+        panels.append(Image.fromarray(best_out))
+
+        gap = 8
+        sheet = Image.new("RGB", (size * len(panels) + gap * (len(panels) - 1), size), (12, 12, 14))
+        for i, p in enumerate(panels):
+            sheet.paste(p, (i * (size + gap), 0))
         os.makedirs("out", exist_ok=True)
-        canvas.save("out/preview.png")
-        print("[preview] out/preview.png")
+        out_png = f"out/preview-{size}.png"
+        sheet.save(out_png)
+        print(f"[preview] {out_png}（输入 | 遮罩 | 官方 | 我的）")
     except Exception as exc:  # noqa: BLE001
         print(f"[preview] 跳过: {type(exc).__name__}: {exc}")
 

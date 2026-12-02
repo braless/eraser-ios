@@ -3,10 +3,6 @@ name: Export Models
 on:
   workflow_dispatch:
     inputs:
-      size:
-        description: "Input resolution"
-        required: true
-        default: "512"
       precision:
         description: "fp16 or fp32"
         required: true
@@ -17,7 +13,7 @@ permissions:
 
 jobs:
   export:
-    name: Export MI-GAN generator to CoreML
+    name: Export MI-GAN 256 + 512 to CoreML
     # coremltools 的 convert 在 Linux 上可用（只有 predict 需要 macOS）。
     # Linux runner 不用排队，比 macOS 快得多。
     runs-on: ubuntu-latest
@@ -41,34 +37,43 @@ jobs:
       - name: Clone MI-GAN
         run: |
           git clone --depth 1 https://github.com/Picsart-AI-Research/MI-GAN.git MI-GAN
-          ls MI-GAN/lib/model_zoo 2>/dev/null || ls MI-GAN/lib || true
+          ls MI-GAN/examples
 
       - name: Download weights
         run: |
           mkdir -p weights
           gdown --folder "https://drive.google.com/drive/folders/1xNtvN2lto0p5yFKOEEg9RioMjGrYM74w" \
             -O weights --quiet || echo "::warning::gdown 失败（可能被限流）"
-          echo "--- weights ---"
-          find weights -name "*.pt" -o -name "*.pkl" | head -20
+          find weights -name "*.pt" | sort
 
-      - name: Export and convert
+      - name: Export 512 (高清)
         env:
-          SIZE: ${{ inputs.size }}
           PRECISION: ${{ inputs.precision }}
         run: |
           python tools/export_generator.py \
-            --weights weights \
-            --out "out/migan-${SIZE}-${PRECISION}.mlpackage" \
-            --resolution "$SIZE" \
+            --repo MI-GAN --weights weights \
+            --resolution 512 \
+            --out "out/migan-512-${PRECISION}.mlpackage" \
+            --precision "$PRECISION"
+
+      - name: Export 256 (标准)
+        env:
+          PRECISION: ${{ inputs.precision }}
+        run: |
+          python tools/export_generator.py \
+            --repo MI-GAN --weights weights \
+            --resolution 256 \
+            --out "out/migan-256-${PRECISION}.mlpackage" \
             --precision "$PRECISION"
 
       - name: Package
         env:
-          SIZE: ${{ inputs.size }}
           PRECISION: ${{ inputs.precision }}
         run: |
           cd out
-          zip -qry "migan-${SIZE}-${PRECISION}.zip" "migan-${SIZE}-${PRECISION}.mlpackage"
+          for r in 512 256; do
+            zip -qry "migan-${r}-${PRECISION}.zip" "migan-${r}-${PRECISION}.mlpackage"
+          done
           ls -lh
 
       - uses: actions/upload-artifact@v4
@@ -76,7 +81,7 @@ jobs:
           name: migan-coreml
           path: |
             out/*.zip
-            out/preview.png
+            out/preview-*.png
           if-no-files-found: warn
 
       - name: Publish to models-v1 release
@@ -86,4 +91,7 @@ jobs:
           name: Models v1
           body: |
             端侧消除模型（Core ML mlpackage），App 首次使用时从这里下载。
+
+            - `migan-512-fp16.zip` 高清模型
+            - `migan-256-fp16.zip` 标准模型
           files: out/*.zip
