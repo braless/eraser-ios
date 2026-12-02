@@ -17,8 +17,8 @@ permissions:
 
 jobs:
   export:
-    name: Export MI-GAN to CoreML
-    # coremltools 的转换（convert）在 Linux 上可用，只有 predict 需要 macOS。
+    name: Export MI-GAN generator to CoreML
+    # coremltools 的 convert 在 Linux 上可用（只有 predict 需要 macOS）。
     # Linux runner 不用排队，比 macOS 快得多。
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -36,26 +36,57 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r tools/requirements.txt
+          pip install gdown
 
-      - name: Convert
+      - name: Clone MI-GAN
         run: |
-          python tools/export_coreml.py \
-            --out out/migan-${{ inputs.size }}-${{ inputs.precision }}.mlpackage \
-            --size ${{ inputs.size }} \
-            --precision ${{ inputs.precision }}
+          git clone --depth 1 https://github.com/Picsart-AI-Research/MI-GAN.git MI-GAN
+          ls MI-GAN
+          ls MI-GAN/examples || true
+
+      - name: Install MI-GAN requirements
+        run: |
+          if [ -f MI-GAN/requirements.txt ]; then
+            pip install -r MI-GAN/requirements.txt || echo "::warning::MI-GAN requirements 部分安装失败，继续"
+          fi
+
+      - name: Download weights
+        run: |
+          mkdir -p weights
+          gdown --folder "https://drive.google.com/drive/folders/1xNtvN2lto0p5yFKOEEg9RioMjGrYM74w" \
+            -O weights --quiet || echo "::warning::gdown 失败（可能被限流），继续尝试"
+          echo "--- weights ---"
+          find weights -type f | head -20
+          du -sh weights || true
+
+      - name: Export and convert
+        env:
+          SIZE: ${{ inputs.size }}
+          PRECISION: ${{ inputs.precision }}
+        run: |
+          python tools/export_generator.py \
+            --repo MI-GAN \
+            --weights weights \
+            --out "out/migan-${SIZE}-${PRECISION}.mlpackage" \
+            --resolution "$SIZE" \
+            --precision "$PRECISION"
 
       - name: Package
+        env:
+          SIZE: ${{ inputs.size }}
+          PRECISION: ${{ inputs.precision }}
         run: |
           cd out
-          zip -qry "migan-${{ inputs.size }}-${{ inputs.precision }}.zip" \
-            "migan-${{ inputs.size }}-${{ inputs.precision }}.mlpackage"
+          zip -qry "migan-${SIZE}-${PRECISION}.zip" "migan-${SIZE}-${PRECISION}.mlpackage"
           ls -lh
 
       - uses: actions/upload-artifact@v4
         with:
           name: migan-coreml
-          path: out/migan-${{ inputs.size }}-${{ inputs.precision }}.zip
-          if-no-files-found: error
+          path: |
+            out/*.zip
+            out/preview.png
+          if-no-files-found: warn
 
       - name: Publish to models-v1 release
         uses: softprops/action-gh-release@v2
@@ -63,6 +94,5 @@ jobs:
           tag_name: models-v1
           name: Models v1
           body: |
-            端侧消除模型（Core ML mlpackage）。
-            App 首次使用时从这里下载。
-          files: out/migan-${{ inputs.size }}-${{ inputs.precision }}.zip
+            端侧消除模型（Core ML mlpackage），App 首次使用时从这里下载。
+          files: out/*.zip
