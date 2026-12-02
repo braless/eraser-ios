@@ -121,6 +121,18 @@ def find_reference(repo, resolution, sample):
     return base, None
 
 
+def pick_sample(base, sample):
+    """256 / 512 两个数据集的图片命名不一致，找不到就退到目录里第一张。"""
+    if os.path.exists(os.path.join(base, "images", f"{sample}.png")):
+        return sample
+    hits = sorted(glob.glob(os.path.join(base, "images", "*.png")))
+    if not hits:
+        return None
+    stem = os.path.splitext(os.path.basename(hits[0]))[0]
+    print(f"[sample] {sample}.png 不存在，改用 {stem}.png")
+    return stem
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--repo", default="MI-GAN")
@@ -150,8 +162,15 @@ def main() -> int:
 
     # ---- 样例 + 官方结果 ----
     base, ref_path = find_reference(repo, size, args.sample)
-    img_path = os.path.join(base, "images", f"{args.sample}.png")
-    mask_path = os.path.join(base, "masks", f"{args.sample}.png")
+    stem = pick_sample(base, args.sample)
+    if stem is None:
+        print(f"[fatal] {base}/images 下没有样例图", file=sys.stderr)
+        return 2
+    if stem != args.sample:
+        _, ref_path = find_reference(repo, size, stem)
+
+    img_path = os.path.join(base, "images", f"{stem}.png")
+    mask_path = os.path.join(base, "masks", f"{stem}.png")
 
     if not os.path.exists(img_path) or not os.path.exists(mask_path):
         print(f"[fatal] 缺少样例 {img_path} / {mask_path}", file=sys.stderr)
@@ -191,7 +210,8 @@ def main() -> int:
         if best_mae > 12:
             print(f"[warn ] MAE={best_mae:.1f} 偏高，请看 preview-{size}.png 人工确认")
     else:
-        cfg = ("01", "x255", False, False)
+        # 512 上标定出来的组合：输入 0-1、mask 反相（1=已知）、输出 (x+1)*127.5
+        cfg = ("01", "pm1to255", True, False)
         best_mae = -1.0
         best_out = run_config(model, img_np, mask_np, cfg, torch, np)
 
