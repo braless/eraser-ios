@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>消除笔 · Eraser — iOS 26 UI 原型</title>
+<style>
+  :root{
+    --red:#FF455C;
+    --blue:#0A84FF;
+    --ink:#F5F5F7;
+    --ink-2:rgba(245,245,247,.62);
+    --ink-3:rgba(245,245,247,.38);
+    --glass-bg:linear-gradient(180deg, rgba(255,255,255,.155), rgba(255,255,255,.055));
+    --glass-line:rgba(255,255,255,.20);
+    --r-lg:34px;
+    --r-md:28px;
+    --spring:cubic-bezier(.34,1.32,.44,1);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(1200px 700px at 15% -10%, rgba(255,69,92,.10), transparent 60%),
+      radial-gradient(900px 600px at 95% 110%, rgba(10,132,255,.12), transparent 60%),
+      #08080a;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Helvetica Neue",sans-serif;
+    display:flex; justify-content:center; gap:64px;
+    padding:48px 32px 64px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- 左侧：设备 ---------- */
+  .stage{display:flex;flex-direction:column;align-items:center;gap:26px;}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:460px;}
+  .chip{
+    padding:7px 15px;border-radius:999px;font-size:12.5px;font-weight:560;
+    color:var(--ink-2);cursor:pointer;border:1px solid rgba(255,255,255,.10);
+    background:rgba(255,255,255,.045);transition:.22s var(--spring);
+    letter-spacing:.2px;
+  }
+  .chip:hover{background:rgba(255,255,255,.09);color:var(--ink);}
+  .chip.on{background:rgba(255,255,255,.95);color:#0a0a0c;border-color:transparent;}
+
+  .phone{
+    position:relative;width:402px;height:874px;border-radius:64px;
+    padding:11px;
+    background:linear-gradient(160deg,#4a4a52,#1a1a1f 38%,#2e2e36 62%,#15151a);
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,.10),
+      0 44px 100px -20px rgba(0,0,0,.9),
+      0 0 120px -30px rgba(255,69,92,.28);
+    flex-shrink:0;
+  }
+  .bezel{position:relative;width:100%;height:100%;border-radius:53px;overflow:hidden;background:#000;}
+
+  .screen{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    opacity:0;pointer-events:none;transform:scale(.985);
+    transition:opacity .3s ease, transform .42s var(--spring);
+  }
+  .screen.active{opacity:1;pointer-events:auto;transform:scale(1);}
+
+  /* 状态栏 */
+  .statusbar{
+    position:absolute;top:0;left:0;right:0;height:56px;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 30px;font-size:14.5px;font-weight:600;letter-spacing:.2px;
+    pointer-events:none;color:#fff;
+  }
+  .sb-right{display:flex;align-items:center;gap:5px;}
+  .island{
+    position:absolute;top:12px;left:50%;transform:translateX(-50%);
+    width:118px;height:34px;border-radius:20px;background:#000;z-index:70;pointer-events:none;
+  }
+  .home-bar{
+    position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+    width:138px;height:5px;border-radius:3px;background:rgba(255,255,255,.85);
+    z-index:65;pointer-events:none;
+  }
+
+  /* ---------- 玻璃 ---------- */
+  .glass{
+    position:relative;
+    background:var(--glass-bg);
+    -webkit-backdrop-filter:blur(28px) saturate(180%);
+    backdrop-filter:blur(28px) saturate(180%);
+    border:1px solid var(--glass-line);
+    box-shadow:
+      0 10px 34px -8px rgba(0,0,0,.55),
+      inset 0 1px 0 rgba(255,255,255,.34),
+      inset 0 -1px 0 rgba(255,255,255,.05);
+    overflow:hidden;
+  }
+  .glass::after{
+    content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+    background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 42%,transparent 62%,rgba(255,255,255,.07));
+    mix-blend-mode:screen;
+  }
+  .glass>*{position:relative;z-index:1;}
+
+  /* ---------- ① 首页 ---------- */
+  #s-home{background:linear-gradient(180deg,#111116,#08080b 62%);}
+  .home-body{flex:1;padding:76px 24px 0;overflow:hidden;}
+  .home-title{font-size:36px;font-weight:800;letter-spacing:-1.1px;line-height:1.1;margin:0;}
+  .home-sub{margin:8px 0 0;font-size:14.5px;color:var(--ink-3);letter-spacing:.1px;}
+  .grid{
+    margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;
+    border-radius:18px;overflow:hidden;
+  }
+  .sec-label{
+    margin-top:26px;font-size:12.5px;font-weight:700;letter-spacing:1.2px;
+    text-transform:uppercase;color:var(--ink-3);
+  }
+  .tip-card{
+    margin-top:20px;border-radius:22px;padding:14px 16px;display:flex;gap:11px;align-items:flex-start;
+  }
+  .tip-card svg{width:20px;height:20px;flex-shrink:0;margin-top:1px;}
+  .tip-card b{display:block;font-size:13.5px;font-weight:650;margin-bottom:3px;}
+  .tip-card span{font-size:12.5px;line-height:1.55;color:var(--ink-3);}
+  .cell{aspect-ratio:1;position:relative;overflow:hidden;cursor:pointer;}
+  .cell canvas{width:100%;height:100%;display:block;transition:transform .3s var(--spring);}
+  .cell:active canvas{transform:scale(.94);}
+  .cell .badge{
+    position:absolute;left:6px;bottom:6px;font-size:9.5px;padding:2px 6px;border-radius:6px;
+    background:rgba(0,0,0,.5);backdrop-filter:blur(8px);color:#fff;letter-spacing:.3px;
+  }
+  .home-dock{
+    padding:0 20px 34px;display:flex;gap:10px;
+  }
+  .dock-btn{
+    flex:1;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+    gap:8px;font-size:16.5px;font-weight:600;cursor:pointer;border:1px solid var(--glass-line);
+    background:var(--glass-bg);backdrop-filter:blur(28px) saturate(180%);
+    box-shadow:0 10px 30px -8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.3);
+    transition:.22s var(--spring);color:var(--ink);
+  }
+  .dock-btn:active{transform:scale(.965);}
+  .dock-btn.primary{background:rgba(255,255,255,.95);color:#0a0a0c;border-color:transparent;}
+  .dock-btn svg{width:19px;height:19px;}
+
+  /* ---------- ② 编辑器 ---------- */
+  #s-editor{background:#000;}
+  .canvas-wrap{position:absolute;inset:0;}
+  .canvas-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  #maskCanvas{touch-action:none;cursor:crosshair;}
+  .vignette{
+    position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 80% at 50% 45%,transparent 42%,rgba(0,0,0,.5) 100%);
+  }
+
+  .top-bar{
+    position:absolute;top:62px;left:16px;right:16px;z-index:20;
+    display:flex;align-items:center;gap:10px;
+  }
+  .circle-btn{
+    width:42px;height:42px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;flex-shrink:0;border:1px solid var(--glass-line);
+    background:var(--glass-bg);backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:0 8px 24px -8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.3);
+    transition:.2s var(--spring);
+  }
+  .circle-btn:active{transform:scale(.9);}
+  .circle-btn svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+  .circle-btn.dim{opacity:.34;pointer-events:none;}
+  .top-spacer{flex:1;}
+
+  .bottom-panel{
+    position:absolute;left:12px;right:12px;bottom:26px;z-index:20;
+    border-radius:var(--r-lg);padding:16px 16px 14px;
+  }
+  .brush-row{display:flex;align-items:center;gap:13px;padding:0 4px 4px;}
+  .brush-icon{color:var(--ink-2);display:flex;align-items:center;}
+  .brush-icon svg{width:16px;height:16px;fill:currentColor;}
+  .brush-dot{
+    width:26px;height:26px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .brush-dot i{display:block;border-radius:999px;background:#fff;transition:.16s var(--spring);}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;flex:1;height:4px;border-radius:2px;
+    background:rgba(255,255,255,.18);outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:22px;height:22px;border-radius:999px;background:#fff;
+    box-shadow:0 2px 10px rgba(0,0,0,.45);cursor:pointer;
+  }
+  .action-row{display:flex;gap:8px;margin-top:12px;}
+  .act{
+    flex:1;height:50px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+    gap:6px;font-size:15.5px;font-weight:600;cursor:pointer;
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.10);
+    transition:.2s var(--spring);color:var(--ink);
+  }
+  .act:active{transform:scale(.96);background:rgba(255,255,255,.16);}
+  .act.cta{
+    flex:1.5;background:var(--red);border-color:transparent;
+    box-shadow:0 8px 26px -8px rgba(255,69,92,.85), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .act.cta:active{background:#ff2d47;}
+  .act svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+
+  .hint{
+    position:absolute;bottom:300px;left:0;right:0;text-align:center;font-size:12.5px;
+    color:rgba(255,255,255,.62);letter-spacing:.3px;pointer-events:none;
+    text-shadow:0 1px 8px rgba(0,0,0,.6);
+    transition:opacity .35s ease;
+  }
+
+  /* ---------- ③ 处理中 ---------- */
+  #s-processing{background:#050507;align-items:center;justify-content:center;}
+  .proc-wrap{display:flex;flex-direction:column;align-items:center;gap:22px;}
+  .proc-ring{width:112px;height:112px;position:relative;}
+  .proc-ring svg{transform:rotate(-90deg);}
+  .proc-ring .track{stroke:rgba(255,255,255,.10);}
+  .proc-ring .bar{
+    stroke:var(--red);stroke-linecap:round;
+    transition:stroke-dashoffset .35s linear;
+    filter:drop-shadow(0 0 8px rgba(255,69,92,.8));
+  }
+  .proc-pct{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:23px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums;
+  }
+  .proc-title{font-size:19px;font-weight:650;letter-spacing:-.2px;}
+  .proc-sub{font-size:13px;color:var(--ink-3);margin-top:-14px;}
+
+  /* ---------- ④ 结果 ---------- */
+  #s-result{background:#000;}
+  .result-badge{
+    position:absolute;top:66px;left:50%;transform:translateX(-50%);z-index:20;
+    padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.3px;
+    background:rgba(0,0,0,.45);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);
+    white-space:nowrap;
+  }
+  .result-dock{
+    position:absolute;left:12px;right:12px;bottom:26px;z-index:20;border-radius:var(--r-lg);
+    padding:13px;display:flex;gap:8px;
+  }
+  .rd{
+    height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;
+    font-size:15.5px;font-weight:600;cursor:pointer;transition:.2s var(--spring);
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.10);color:var(--ink);
+  }
+  .rd:active{transform:scale(.96);}
+  .rd.main{flex:1.6;background:rgba(255,255,255,.95);color:#0a0a0c;border-color:transparent;}
+  .rd.icon{width:52px;flex:0 0 52px;}
+  .rd svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* ---------- ⑤ 模型下载 Sheet ---------- */
+  .scrim{
+    position:absolute;inset:0;z-index:80;background:rgba(0,0,0,.5);
+    opacity:0;pointer-events:none;transition:opacity .32s ease;
+    backdrop-filter:blur(2px);
+  }
+  .scrim.on{opacity:1;pointer-events:auto;}
+  .sheet{
+    position:absolute;left:0;right:0;bottom:0;z-index:81;
+    border-radius:var(--r-lg) var(--r-lg) 0 0;padding:10px 20px 30px;
+    transform:translateY(105%);transition:transform .46s var(--spring);
+    background:linear-gradient(180deg,rgba(38,38,44,.92),rgba(18,18,22,.97));
+    -webkit-backdrop-filter:blur(36px) saturate(180%);
+    backdrop-filter:blur(36px) saturate(180%);
+    border-top:1px solid rgba(255,255,255,.18);
+    box-shadow:0 -22px 60px -12px rgba(0,0,0,.8);
+  }
+  .sheet.on{transform:translateY(0);}
+  .grabber{width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.26);margin:0 auto 16px;}
+  .sheet h3{margin:0;font-size:20px;font-weight:700;letter-spacing:-.3px;}
+  .sheet p.desc{margin:6px 0 18px;font-size:13px;line-height:1.5;color:var(--ink-3);}
+
+  .model-card{
+    display:flex;align-items:center;gap:13px;padding:14px;border-radius:20px;
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);
+    margin-bottom:10px;cursor:pointer;transition:.22s var(--spring);position:relative;overflow:hidden;
+  }
+  .model-card:active{transform:scale(.985);}
+  .model-card.sel{border-color:rgba(255,69,92,.65);background:rgba(255,69,92,.10);}
+  .mc-icon{
+    width:44px;height:44px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+    border:1px solid rgba(255,255,255,.14);
+  }
+  .mc-icon svg{width:21px;height:21px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .mc-body{flex:1;min-width:0;}
+  .mc-name{font-size:15px;font-weight:640;display:flex;align-items:center;gap:7px;}
+  .tag{
+    font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:5px;letter-spacing:.4px;
+    background:rgba(255,69,92,.9);color:#fff;
+  }
+  .tag.gray{background:rgba(255,255,255,.14);color:var(--ink-2);}
+  .mc-meta{font-size:12px;color:var(--ink-3);margin-top:3px;}
+  .radio{
+    width:22px;height:22px;border-radius:999px;border:1.6px solid rgba(255,255,255,.3);
+    flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:.2s var(--spring);
+  }
+  .model-card.sel .radio{border-color:var(--red);background:var(--red);}
+  .radio svg{width:12px;height:12px;stroke:#fff;stroke-width:3;fill:none;opacity:0;transition:.2s;}
+  .model-card.sel .radio svg{opacity:1;}
+
+  .wifi-note{
+    display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-3);
+    margin:14px 0 16px;padding-left:2px;
+  }
+  .wifi-note svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;}
+
+  .sheet-cta{
+    height:54px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;
+    font-size:16.5px;font-weight:650;cursor:pointer;background:var(--red);color:#fff;
+    box-shadow:0 10px 30px -10px rgba(255,69,92,.9), inset 0 1px 0 rgba(255,255,255,.3);
+    transition:.2s var(--spring);
+  }
+  .sheet-cta:active{transform:scale(.975);}
+  .sheet-cta.done{background:rgba(255,255,255,.12);color:var(--ink);box-shadow:none;}
+  .dl-progress{
+    display:none;align-items:center;gap:12px;margin-top:14px;
+  }
+  .dl-progress.on{display:flex;}
+  .dl-bar{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;}
+  .dl-bar i{display:block;height:100%;width:0%;border-radius:3px;background:var(--red);transition:width .2s linear;}
+  .dl-txt{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;min-width:76px;text-align:right;}
+
+  /* Toast */
+  .toast{
+    position:absolute;left:50%;bottom:120px;transform:translate(-50%,14px);z-index:90;
+    padding:11px 20px;border-radius:999px;font-size:13.5px;font-weight:560;white-space:nowrap;
+    background:rgba(255,255,255,.94);color:#0a0a0c;box-shadow:0 12px 30px rgba(0,0,0,.5);
+    opacity:0;pointer-events:none;transition:.3s var(--spring);
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0);}
+
+  /* ---------- 右侧说明 ---------- */
+  .spec{
+    width:340px;flex-shrink:0;padding-top:64px;
+  }
+  .spec h2{font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink-3);margin:0 0 16px;}
+  .spec-card{
+    border-radius:22px;padding:20px;background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.08);margin-bottom:14px;
+  }
+  .spec-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;font-size:13.5px;border-bottom:1px solid rgba(255,255,255,.055);}
+  .spec-row:last-child{border-bottom:none;}
+  .spec-row span:first-child{color:var(--ink-3);}
+  .spec-row span:last-child{font-weight:600;letter-spacing:.2px;}
+  .swatches{display:flex;gap:8px;margin-top:4px;}
+  .sw{width:34px;height:34px;border-radius:11px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3);}
+  .flow{font-size:12.5px;line-height:2.1;color:var(--ink-2);}
+  .flow b{color:var(--ink);font-weight:620;}
+  .flow .num{
+    display:inline-flex;width:17px;height:17px;border-radius:999px;align-items:center;justify-content:center;
+    font-size:10px;font-weight:700;background:rgba(255,255,255,.14);color:#fff;margin-right:7px;
+  }
+  .foot{font-size:11.5px;color:var(--ink-3);line-height:1.7;margin-top:6px;}
+
+  @media (max-width:900px){
+    body{flex-direction:column;align-items:center;padding:28px 16px 48px;}
+    .spec{width:100%;max-width:460px;padding-top:0;}
+    .phone{transform:scale(.86);transform-origin:top center;margin-bottom:-110px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="chips" id="chips">
+    <div class="chip on" data-goto="home">① 首页</div>
+    <div class="chip" data-goto="editor">② 编辑器</div>
+    <div class="chip" data-goto="processing">③ 处理中</div>
+    <div class="chip" data-goto="result">④ 结果</div>
+    <div class="chip" data-sheet="1">⑤ 模型下载</div>
+  </div>
+
+  <div class="phone">
+    <div class="bezel">
+
+      <!-- 状态栏 -->
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="sb-right">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="#fff"><rect x="0" y="7.5" width="3" height="3.5" rx="1"/><rect x="4.6" y="5.4" width="3" height="5.6" rx="1"/><rect x="9.2" y="3" width="3" height="8" rx="1"/><rect x="13.8" y="0.6" width="3" height="10.4" rx="1"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="#fff"><path d="M8 11.2 5.6 8.6a3.4 3.4 0 0 1 4.8 0L8 11.2Zm-4-4.2L2.4 5.3a8 8 0 0 1 11.2 0L12 7a5.6 5.6 0 0 0-8 0Z"/></svg>
+          <svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x="0.6" y="0.6" width="21" height="10.8" rx="3.2" stroke="#fff" stroke-opacity=".4"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="2" fill="#fff"/><path d="M23.4 4v4a2.2 2.2 0 0 0 0-4Z" fill="#fff" fill-opacity=".45"/></svg>
+        </span>
+      </div>
+
+      <!-- ① 首页 -->
+      <section class="screen active" id="s-home">
+        <div class="home-body">
+          <h1 class="home-title">消除笔</h1>
+          <p class="home-sub">涂抹，然后让它们消失。</p>
+          <div class="sec-label">最近</div>
+          <div class="grid" id="photoGrid"></div>
+          <div class="tip-card glass">
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,69,92,.95)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16 8-8 5 5-8 8H4v-5Z"/><path d="M13.5 6.5 17 3l4 4-3.5 3.5"/></svg>
+            <div>
+              <b>怎么用</b>
+              <span>选一张照片，用手指涂抹要消失的物体，点「消除」即可。</span>
+            </div>
+          </div>
+        </div>
+        <div class="home-dock">
+          <div class="dock-btn primary" onclick="openEditor()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg>
+            相册
+          </div>
+          <div class="dock-btn" onclick="openEditor()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.4A2 2 0 0 1 10.3 5h3.4a2 2 0 0 1 1.7.6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.4"/></svg>
+            拍摄
+          </div>
+        </div>
+      </section>
+
+      <!-- ② 编辑器 -->
+      <section class="screen" id="s-editor">
+        <div class="canvas-wrap">
+          <canvas id="photoCanvas"></canvas>
+          <canvas id="maskCanvas"></canvas>
+          <div class="vignette"></div>
+        </div>
+
+        <div class="top-bar">
+          <div class="circle-btn" onclick="go('home')">
+            <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>
+          </div>
+          <div class="top-spacer"></div>
+          <div class="circle-btn" id="btnUndo" onclick="undoStroke()">
+            <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a6 6 0 0 1 0 12h-3"/></svg>
+          </div>
+          <div class="circle-btn" id="btnClear" onclick="clearMask()">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+          </div>
+        </div>
+
+        <div class="hint" id="hint">用手指涂抹要消除的物体</div>
+
+        <div class="bottom-panel glass">
+          <div class="brush-row">
+            <div class="brush-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></svg></div>
+            <div class="brush-dot"><i id="dotPreview" style="width:8px;height:8px"></i></div>
+            <input type="range" id="brushRange" min="10" max="100" value="34">
+            <div class="brush-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div>
+          </div>
+          <div class="action-row">
+            <div class="act" onclick="toggleCompare()">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l-3 4 3 4M19 8l3 4-3 4"/></svg>
+              对比
+            </div>
+            <div class="act cta" onclick="startErase()">
+              <svg viewBox="0 0 24 24"><path d="m4 16 8-8 5 5-8 8H4v-5Z"/><path d="M13.5 6.5 17 3l4 4-3.5 3.5"/></svg>
+              消除
+            </div>
+            <div class="act" onclick="openSheet()">
+              <svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+              模型
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ③ 处理中 -->
+      <section class="screen" id="s-processing">
+        <div class="proc-wrap">
+          <div class="proc-ring">
+            <svg width="112" height="112">
+              <circle class="track" cx="56" cy="56" r="48" stroke-width="7" fill="none"/>
+              <circle class="bar" id="procBar" cx="56" cy="56" r="48" stroke-width="7" fill="none"
+                      stroke-dasharray="301.6" stroke-dashoffset="301.6"/>
+            </svg>
+            <div class="proc-pct" id="procPct">0%</div>
+          </div>
+          <div class="proc-title">正在消除…</div>
+          <div class="proc-sub">MI-GAN · 512×512 · 端侧推理</div>
+        </div>
+      </section>
+
+      <!-- ④ 结果 -->
+      <section class="screen" id="s-result">
+        <div class="canvas-wrap">
+          <canvas id="resultCanvas"></canvas>
+          <canvas id="origCanvas" style="opacity:0;transition:opacity .18s ease"></canvas>
+          <div class="vignette"></div>
+        </div>
+        <div class="result-badge" id="compareBadge">长按画面查看原图</div>
+        <div class="result-dock glass">
+          <div class="rd" onclick="go('editor')">
+            <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a6 6 0 0 1 0 12h-3"/></svg>
+          </div>
+          <div class="rd main" onclick="toast('已存入相册')">
+            <svg viewBox="0 0 24 24"><path d="M12 15V4m0 11-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            保存到相册
+          </div>
+          <div class="rd icon" onclick="toast('分享面板')">
+            <svg viewBox="0 0 24 24"><path d="M12 3v13M12 3 8 7m4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ⑤ 模型下载 Sheet -->
+      <div class="scrim" id="scrim" onclick="closeSheet()"></div>
+      <div class="sheet" id="sheet">
+        <div class="grabber"></div>
+        <h3>选择消除模型</h3>
+        <p class="desc">模型不随 App 打包，下载后离线可用，全程不上传你的照片。</p>
+
+        <div class="model-card sel" data-model="migan" onclick="selectModel(this)">
+          <div class="mc-icon">
+            <svg viewBox="0 0 24 24"><path d="m12 3 7 4v10l-7 4-7-4V7l7-4Z"/><path d="M12 12v9M12 12 5 7M12 12l7-5"/></svg>
+          </div>
+          <div class="mc-body">
+            <div class="mc-name">标准模型 <span class="tag">推荐</span></div>
+            <div class="mc-meta">MI-GAN · 22 MB · 6.2M 参数</div>
+          </div>
+          <div class="radio"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L19 7"/></svg></div>
+        </div>
+
+        <div class="model-card" data-model="lama" onclick="selectModel(this)">
+          <div class="mc-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <div class="mc-body">
+            <div class="mc-name">高清模型 <span class="tag gray">大遮罩更佳</span></div>
+            <div class="mc-meta">LaMa · 105 MB · 51M 参数</div>
+          </div>
+          <div class="radio"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L19 7"/></svg></div>
+        </div>
+
+        <div class="wifi-note">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8 16a6 6 0 0 1 8 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          建议在 Wi-Fi 下下载 · 支持断点续传
+        </div>
+
+        <div class="sheet-cta" id="sheetCta" onclick="downloadModel()">下载并开始消除</div>
+        <div class="dl-progress" id="dlProgress">
+          <div class="dl-bar"><i id="dlBar"></i></div>
+          <div class="dl-txt" id="dlTxt">0%</div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast">已存入相册</div>
+
+      <div class="island"></div>
+      <div class="home-bar"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 右侧设计说明 -->
+<aside class="spec">
+  <h2>Design Tokens</h2>
+  <div class="spec-card">
+    <div class="spec-row"><span>材质</span><span>Liquid Glass</span></div>
+    <div class="spec-row"><span>模糊 / 饱和</span><span>28px · 180%</span></div>
+    <div class="spec-row"><span>圆角</span><span>28 / 34 / 999</span></div>
+    <div class="spec-row"><span>动效</span><span>spring(.36, .82)</span></div>
+    <div class="spec-row"><span>设备基准</span><span>402 × 874 pt</span></div>
+    <div class="swatches" style="margin-top:14px">
+      <div class="sw" style="background:#FF455C"></div>
+      <div class="sw" style="background:#0A84FF"></div>
+      <div class="sw" style="background:#1C1C1E"></div>
+      <div class="sw" style="background:#F5F5F7"></div>
+    </div>
+  </div>
+
+  <h2>流程</h2>
+  <div class="spec-card">
+    <div class="flow">
+      <div><span class="num">1</span><b>选图</b> — PhotosPicker，保留 EXIF</div>
+      <div><span class="num">2</span><b>涂抹</b> — 软边笔刷，径向渐变遮罩</div>
+      <div><span class="num">3</span><b>下载</b> — 首次按需拉取模型</div>
+      <div><span class="num">4</span><b>推理</b> — ROI 裁剪 → CoreML → 回贴</div>
+      <div><span class="num">5</span><b>对比</b> — 长按交叉淡入原图</div>
+      <div><span class="num">6</span><b>保存</b> — 原图分辨率写回相册</div>
+    </div>
+    <div class="foot" style="margin-top:14px">试试在「② 编辑器」里直接涂抹，然后点「消除」走完整流程。</div>
+  </div>
+</aside>
+
+<script>
+/* ============================================================
+   场景绘制（程序化生成，无需外部图片资源）
+   ============================================================ */
+// 固定种子随机，保证原图/结果图纹理一致
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function drawScene(ctx, W, H, withObject){
+  const rnd = mulberry32(20261202);
+  ctx.clearRect(0,0,W,H);
+
+  // 天空
+  const sky = ctx.createLinearGradient(0,0,0,H*0.56);
+  sky.addColorStop(0,   '#0b1533');
+  sky.addColorStop(0.42,'#2a2f5e');
+  sky.addColorStop(0.72,'#8e5470');
+  sky.addColorStop(0.9, '#e08a5f');
+  sky.addColorStop(1,   '#f6b276');
+  ctx.fillStyle = sky; ctx.fillRect(0,0,W,H*0.56);
+
+  // 太阳
+  const sx = W*0.74, sy = H*0.435;
+  const glow = ctx.createRadialGradient(sx,sy,0,sx,sy,W*0.42);
+  glow.addColorStop(0,'rgba(255,214,150,.95)');
+  glow.addColorStop(0.16,'rgba(255,178,110,.55)');
+  glow.addColorStop(0.5,'rgba(255,140,90,.14)');
+  glow.addColorStop(1,'rgba(255,120,80,0)');
+  ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(sx,sy,W*0.42,0,7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,240,210,.95)';
+  ctx.beginPath(); ctx.arc(sx,sy,W*0.055,0,7); ctx.fill();
+
+  // 远山
+  ctx.fillStyle = 'rgba(28,26,54,.72)';
+  ctx.beginPath(); ctx.moveTo(0,H*0.56);
+  ctx.quadraticCurveTo(W*0.16,H*0.47, W*0.3,H*0.535);
+  ctx.quadraticCurveTo(W*0.42,H*0.585, W*0.56,H*0.52);
+  ctx.quadraticCurveTo(W*0.72,H*0.455, W*0.86,H*0.525);
+  ctx.quadraticCurveTo(W*0.95,H*0.56, W,H*0.545);
+  ctx.lineTo(W,H*0.56); ctx.closePath(); ctx.fill();
+
+  // 海面
+  const sea = ctx.createLinearGradient(0,H*0.56,0,H*0.74);
+  sea.addColorStop(0,'#3d3a63');
+  sea.addColorStop(0.45,'#2a2b4d');
+  sea.addColorStop(1,'#1b1c33');
+  ctx.fillStyle = sea; ctx.fillRect(0,H*0.56,W,H*0.18);
+
+  // 水面反光：柔和竖向光晕 + 极淡波光
+  ctx.save();
+  ctx.translate(sx, H*0.625);
+  ctx.scale(0.40, 0.95);
+  const rg2 = ctx.createRadialGradient(0,0,0,0,0,W*0.32);
+  rg2.addColorStop(0,   'rgba(255,190,130,.58)');
+  rg2.addColorStop(0.45,'rgba(255,175,115,.17)');
+  rg2.addColorStop(1,   'rgba(255,165,105,0)');
+  ctx.fillStyle = rg2;
+  ctx.beginPath(); ctx.arc(0,0,W*0.32,0,7); ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  for(let i=0;i<7;i++){
+    const t = i/7;
+    const y = H*0.578 + t*H*0.145;
+    const w = W*(0.11 - t*0.07)*(0.7 + rnd()*0.7);
+    ctx.globalAlpha = 0.13*(1 - t*0.65);
+    ctx.fillStyle = 'rgba(255,214,164,1)';
+    ctx.beginPath();
+    ctx.ellipse(sx + (rnd()-0.5)*W*0.05, y, w/2, Math.max(1, H*0.0016), 0, 0, 7);
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // 沙滩
+  const sand = ctx.createLinearGradient(0,H*0.73,0,H);
+  sand.addColorStop(0,'#c9a273');
+  sand.addColorStop(0.35,'#b8915f');
+  sand.addColorStop(1,'#8e6c45');
+  ctx.fillStyle = sand; ctx.fillRect(0,H*0.73,W,H*0.27);
+
+  // 沙滩颗粒
+  for(let i=0;i<420;i++){
+    const y = H*0.735 + rnd()*H*0.265;
+    const t = (y - H*0.73)/(H*0.27);
+    ctx.fillStyle = 'rgba(255,235,200,'+(0.03+rnd()*0.06)*(1-t*0.6)+')';
+    ctx.fillRect(rnd()*W, y, 1.6, 1.6);
+  }
+
+  // 潮线
+  ctx.strokeStyle = 'rgba(255,240,215,.22)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0,H*0.735);
+  for(let x=0;x<=W;x+=12) ctx.lineTo(x, H*0.735 + Math.sin(x*0.03)*2.4);
+  ctx.stroke();
+
+  // 要消除的物体：一个人 + 一把伞
+  if(withObject){
+    drawPerson(ctx, W*0.30, H*0.845, H*0.115);
+    drawUmbrella(ctx, W*0.62, H*0.80, W*0.11);
+  }
+
+  // 暗角
+  const vig = ctx.createRadialGradient(W/2,H*0.5,H*0.2,W/2,H*0.5,H*0.82);
+  vig.addColorStop(0,'rgba(0,0,0,0)');
+  vig.addColorStop(1,'rgba(0,0,0,.42)');
+  ctx.fillStyle = vig; ctx.fillRect(0,0,W,H);
+}
+
+function drawPerson(ctx, x, baseY, h){
+  const s = h/100;
+  ctx.save();
+  ctx.fillStyle = '#15121f';
+  // 影子
+  ctx.save();
+  ctx.globalAlpha = .28; ctx.fillStyle = '#000';
+  ctx.beginPath(); ctx.ellipse(x, baseY+2*s, 26*s, 6*s, 0, 0, 7); ctx.fill();
+  ctx.restore();
+  ctx.fillStyle = '#15121f';
+  // 腿
+  ctx.fillRect(x-8*s, baseY-38*s, 6.5*s, 38*s);
+  ctx.fillRect(x+2*s,  baseY-38*s, 6.5*s, 38*s);
+  // 躯干
+  ctx.beginPath();
+  ctx.moveTo(x-11*s, baseY-38*s);
+  ctx.lineTo(x-8*s,  baseY-72*s);
+  ctx.quadraticCurveTo(x, baseY-78*s, x+8*s, baseY-72*s);
+  ctx.lineTo(x+11*s, baseY-38*s);
+  ctx.closePath(); ctx.fill();
+  // 手臂
+  ctx.lineWidth = 5*s; ctx.strokeStyle = '#15121f'; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x-8*s, baseY-68*s); ctx.lineTo(x-15*s, baseY-48*s); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x+8*s, baseY-68*s); ctx.lineTo(x+16*s, baseY-50*s); ctx.stroke();
+  // 头
+  ctx.beginPath(); ctx.arc(x, baseY-84*s, 9*s, 0, 7); ctx.fill();
+  // 头发
+  ctx.beginPath(); ctx.arc(x, baseY-87*s, 9*s, Math.PI*1.05, Math.PI*1.95); ctx.fill();
+  ctx.restore();
+}
+
+function drawUmbrella(ctx, x, baseY, r){
+  ctx.save();
+  // 杆
+  ctx.strokeStyle = '#2a2233'; ctx.lineWidth = r*0.045; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(x, baseY); ctx.lineTo(x, baseY - r*1.55); ctx.stroke();
+  // 影子
+  ctx.globalAlpha=.25; ctx.fillStyle='#000';
+  ctx.beginPath(); ctx.ellipse(x, baseY+2, r*0.55, r*0.12, 0, 0, 7); ctx.fill();
+  ctx.globalAlpha=1;
+  // 伞面
+  const top = baseY - r*1.55;
+  const g = ctx.createLinearGradient(x-r, top, x+r, top+r*0.7);
+  g.addColorStop(0,'#e8564f'); g.addColorStop(0.5,'#f2f0ea'); g.addColorStop(1,'#d9453f');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.moveTo(x-r, top+r*0.62);
+  ctx.quadraticCurveTo(x-r*0.7, top-r*0.28, x, top-r*0.34);
+  ctx.quadraticCurveTo(x+r*0.7, top-r*0.28, x+r, top+r*0.62);
+  ctx.quadraticCurveTo(x+r*0.5, top+r*0.40, x, top+r*0.62);
+  ctx.quadraticCurveTo(x-r*0.5, top+r*0.40, x-r, top+r*0.62);
+  ctx.closePath(); ctx.fill();
+  // 分片线
+  ctx.strokeStyle='rgba(120,60,60,.35)'; ctx.lineWidth=r*0.02;
+  for(const k of [-0.55,0,0.55]){
+    ctx.beginPath(); ctx.moveTo(x + k*r*0.9, top+r*0.62);
+    ctx.quadraticCurveTo(x + k*r*0.45, top-r*0.1, x, top-r*0.34); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* ============================================================
+   画布管理
+   ============================================================ */
+const photoCanvas  = document.getElementById('photoCanvas');
+const maskCanvas   = document.getElementById('maskCanvas');
+const resultCanvas = document.getElementById('resultCanvas');
+const origCanvas   = document.getElementById('origCanvas');
+const photoCtx  = photoCanvas.getContext('2d');
+const maskCtx   = maskCanvas.getContext('2d');
+const resultCtx = resultCanvas.getContext('2d');
+const origCtx   = origCanvas.getContext('2d');
+
+let dpr = 1, cssW = 0, cssH = 0;
+
+function sizeCanvas(c){
+  const r = c.getBoundingClientRect();
+  if(!r.width) return false;
+  const d = Math.min(window.devicePixelRatio || 1, 2);
+  c.width  = Math.round(r.width  * d);
+  c.height = Math.round(r.height * d);
+  return d;
+}
+
+function renderAll(){
+  const el = document.getElementById('s-editor');
+  if(el.getBoundingClientRect().width === 0) return;
+  const r = photoCanvas.getBoundingClientRect();
+  cssW = r.width; cssH = r.height;
+  dpr = sizeCanvas(photoCanvas); sizeCanvas(maskCanvas);
+  sizeCanvas(resultCanvas); sizeCanvas(origCanvas);
+
+  photoCtx.setTransform(dpr,0,0,dpr,0,0);
+  drawScene(photoCtx, cssW, cssH, true);
+
+  maskCtx.setTransform(dpr,0,0,dpr,0,0);
+  replayStrokes();
+
+  resultCtx.setTransform(dpr,0,0,dpr,0,0);
+  drawScene(resultCtx, cssW, cssH, false);
+
+  origCtx.setTransform(dpr,0,0,dpr,0,0);
+  drawScene(origCtx, cssW, cssH, true);
+}
+
+/* ============================================================
+   笔刷引擎
+   ============================================================ */
+let strokes = [];
+let current = null;
+let painting = false;
+let brushSize = 0.34;   // 0..1 归一化
+
+function replayStrokes(){
+  maskCtx.clearRect(0,0,cssW,cssH);
+  for(const s of strokes) paintStroke(s);
+}
+
+function paintStroke(s){
+  const r = s.r * Math.min(cssW, cssH);
+  for(const p of s.points){
+    const x = p.x*cssW, y = p.y*cssH;
+    const g = maskCtx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,   'rgba(255,69,92,.60)');
+    g.addColorStop(0.62,'rgba(255,69,92,.52)');
+    g.addColorStop(0.88,'rgba(255,69,92,.20)');
+    g.addColorStop(1,   'rgba(255,69,92,0)');
+    maskCtx.fillStyle = g;
+    maskCtx.beginPath(); maskCtx.arc(x,y,r,0,7); maskCtx.fill();
+  }
+}
+
+function localPt(e){
+  const r = maskCanvas.getBoundingClientRect();
+  return { x:(e.clientX - r.left)/r.width, y:(e.clientY - r.top)/r.height };
+}
+
+maskCanvas.addEventListener('pointerdown', e=>{
+  if(e.pointerType === 'mouse' && e.button !== 0) return;
+  maskCanvas.setPointerCapture(e.pointerId);
+  painting = true;
+  current = { r: brushSize, points:[localPt(e)] };
+  strokes.push(current);
+  paintStroke(current);
+  hideHint();
+  updateUndo();
+});
+
+maskCanvas.addEventListener('pointermove', e=>{
+  if(!painting || !current) return;
+  const p = localPt(e);
+  const last = current.points[current.points.length-1];
+  const dist = Math.hypot((p.x-last.x)*cssW, (p.y-last.y)*cssH);
+  const r = current.r * Math.min(cssW, cssH);
+  const step = Math.max(r*0.22, 2);
+  const n = Math.floor(dist/step);
+  for(let i=1;i<=n;i++){
+    const t = i/(n+1);
+    current.points.push({ x:last.x+(p.x-last.x)*t, y:last.y+(p.y-last.y)*t });
+  }
+  current.points.push(p);
+  paintStroke({ r: current.r, points: current.points.slice(-Math.max(n+1,1)) });
+});
+
+function endStroke(){ painting = false; current = null; }
+maskCanvas.addEventListener('pointerup', endStroke);
+maskCanvas.addEventListener('pointercancel', endStroke);
+
+function undoStroke(){
+  if(!strokes.length) return;
+  strokes.pop();
+  replayStrokes();
+  updateUndo();
+  if(!strokes.length) showHint();
+}
+
+function clearMask(){
+  strokes = [];
+  replayStrokes();
+  updateUndo();
+  showHint();
+}
+
+function updateUndo(){
+  document.getElementById('btnUndo').classList.toggle('dim', strokes.length === 0);
+  document.getElementById('btnClear').classList.toggle('dim', strokes.length === 0);
+}
+
+const hintEl = document.getElementById('hint');
+function hideHint(){ hintEl.style.opacity = 0; }
+function showHint(){ hintEl.style.opacity = 1; }
+
+/* 笔刷滑块 */
+const brushRange = document.getElementById('brushRange');
+const dotPreview = document.getElementById('dotPreview');
+brushRange.addEventListener('input', ()=>{
+  brushSize = brushRange.value/100;
+  const d = 5 + brushSize*15;
+  dotPreview.style.width = d+'px';
+  dotPreview.style.height = d+'px';
+});
+
+/* ============================================================
+   屏幕切换
+   ============================================================ */
+function go(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-'+name).classList.add('active');
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', c.dataset.goto === name));
+  if(name === 'editor' || name === 'result') setTimeout(renderAll, 30);
+}
+
+document.querySelectorAll('.chip[data-goto]').forEach(c=>{
+  c.onclick = ()=> go(c.dataset.goto);
+});
+document.querySelector('.chip[data-sheet]').onclick = ()=> openSheet();
+
+function openEditor(){
+  go('editor');
+  setTimeout(renderAll, 40);
+}
+
+/* 对比：长按 */
+const compareBadge = document.getElementById('compareBadge');
+let comparing = false;
+function setCompare(on){
+  comparing = on;
+  origCanvas.style.opacity = on ? 1 : 0;
+  compareBadge.textContent = on ? '原图' : '长按画面查看原图';
+}
+['pointerdown','pointerup','pointerleave'].forEach(ev=>{
+  document.getElementById('s-result').addEventListener(ev, e=>{
+    if(e.target.closest('.result-dock')) return;
+    setCompare(ev === 'pointerdown');
+  });
+});
+function toggleCompare(){
+  setCompare(!comparing);
+  setTimeout(()=> setCompare(false), 1100);
+}
+
+/* ============================================================
+   模型下载
+   ============================================================ */
+let modelReady = false;
+let downloading = false;
+
+function openSheet(){
+  document.getElementById('scrim').classList.add('on');
+  document.getElementById('sheet').classList.add('on');
+  if(modelReady){
+    const cta = document.getElementById('sheetCta');
+    cta.textContent = '模型已就绪';
+    cta.classList.add('done');
+  }
+}
+function closeSheet(){
+  if(downloading) return;
+  document.getElementById('scrim').classList.remove('on');
+  document.getElementById('sheet').classList.remove('on');
+}
+function selectModel(el){
+  if(downloading) return;
+  document.querySelectorAll('.model-card').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+function downloadModel(){
+  if(modelReady){ closeSheet(); startProcessing(); return; }
+  if(downloading) return;
+  downloading = true;
+
+  const cta  = document.getElementById('sheetCta');
+  const prog = document.getElementById('dlProgress');
+  const bar  = document.getElementById('dlBar');
+  const txt  = document.getElementById('dlTxt');
+
+  cta.style.display = 'none';
+  prog.classList.add('on');
+
+  let p = 0;
+  const timer = setInterval(()=>{
+    p += Math.random()*13 + 5;
+    if(p >= 100){
+      p = 100;
+      clearInterval(timer);
+      bar.style.width = '100%';
+      txt.textContent = '校验中…';
+      setTimeout(()=>{
+        downloading = false;
+        modelReady = true;
+        prog.classList.remove('on');
+        cta.style.display = 'flex';
+        cta.textContent = '模型已就绪，开始消除';
+        cta.classList.add('done');
+        toast('模型已安装 · 22 MB');
+        setTimeout(()=>{ closeSheet(); startProcessing(); }, 620);
+      }, 800);
+    } else {
+      bar.style.width = p+'%';
+      txt.textContent = (p*0.22).toFixed(1)+' / 22 MB';
+    }
+  }, 190);
+}
+
+/* ============================================================
+   推理流程
+   ============================================================ */
+function startErase(){
+  if(strokes.length === 0){ toast('先涂抹要消除的区域'); return; }
+  if(!modelReady){ openSheet(); return; }
+  startProcessing();
+}
+
+function startProcessing(){
+  go('processing');
+  const bar = document.getElementById('procBar');
+  const pct = document.getElementById('procPct');
+  const C = 2*Math.PI*48;
+  bar.setAttribute('stroke-dasharray', C);
+  bar.setAttribute('stroke-dashoffset', C);
+
+  let p = 0;
+  const timer = setInterval(()=>{
+    p += Math.random()*16 + 7;
+    if(p >= 100) p = 100;
+    bar.setAttribute('stroke-dashoffset', C*(1-p/100));
+    pct.textContent = Math.round(p)+'%';
+    if(p >= 100){
+      clearInterval(timer);
+      setTimeout(()=>{ go('result'); toast('消除完成'); }, 340);
+    }
+  }, 150);
+}
+
+/* ============================================================
+   Toast
+   ============================================================ */
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('on'), 1800);
+}
+
+/* ============================================================
+   首页照片网格（缩略场景）
+   ============================================================ */
+function buildGrid(){
+  const grid = document.getElementById('photoGrid');
+  const names = ['海边','日落','街头','山径','窗边','桌面','旧墙','码头','天台'];
+  for(let i=0;i<9;i++){
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    const cv = document.createElement('canvas');
+    cell.appendChild(cv);
+    if(i===0){
+      const b = document.createElement('div');
+      b.className = 'badge'; b.textContent = '刚刚';
+      cell.appendChild(b);
+    }
+    grid.appendChild(cell);
+    requestAnimationFrame(()=>{
+      const r = cell.getBoundingClientRect();
+      if(!r.width) return;
+      const d = Math.min(window.devicePixelRatio||1, 2);
+      cv.width = r.width*d; cv.height = r.height*d;
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(d,0,0,d,0,0);
+      drawThumb(ctx, r.width, r.height, i);
+    });
+    cell.onclick = openEditor;
+  }
+}
+
+function drawThumb(ctx, w, h, seed){
+  const hues = [[220,20],[18,32],[280,16],[140,18],[200,24],[36,30],[0,10],[190,20],[320,14]];
+  const [hh, spread] = hues[seed % hues.length];
+  const g = ctx.createLinearGradient(0,0,w,h);
+  g.addColorStop(0, 'hsl('+(hh-spread)+',42%,'+(14+seed*2)+'%)');
+  g.addColorStop(0.55,'hsl('+(hh+6)+',38%,'+(26+seed*2)+'%)');
+  g.addColorStop(1, 'hsl('+(hh+spread)+',34%,'+(11+seed)+'%)');
+  ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+
+  // 光斑
+  const rg = ctx.createRadialGradient(w*0.7,h*0.28,0,w*0.7,h*0.28,w*0.8);
+  rg.addColorStop(0,'rgba(255,220,170,.42)');
+  rg.addColorStop(1,'rgba(255,220,170,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0,0,w,h);
+
+  // 几何
+  ctx.fillStyle = 'rgba(0,0,0,.22)';
+  for(let i=0;i<3;i++){
+    const bw = w*(0.18+Math.random()*0.3);
+    ctx.fillRect(Math.random()*(w-bw), h*(0.45+Math.random()*0.35), bw, h*0.5);
+  }
+}
+
+/* 初始化 */
+window.addEventListener('load', ()=>{
+  buildGrid();
+  setTimeout(renderAll, 120);
+
+  // 支持 ?s=editor|result|processing|sheet 直达某屏，便于设计评审
+  const s = new URLSearchParams(location.search).get('s');
+  if(s){
+    setTimeout(()=>{
+      if(s === 'sheet'){ go('editor'); openSheet(); }
+      else go(s);
+    }, 260);
+  }
+});
+window.addEventListener('resize', ()=>{ setTimeout(renderAll, 120); });
+
+// 切到编辑器时确保画布已布局
+const obs = new MutationObserver(()=>{
+  if(document.getElementById('s-editor').classList.contains('active')) renderAll();
+});
+obs.observe(document.getElementById('s-editor'), { attributes:true, attributeFilter:['class'] });
+</script>
+</body>
+</html>

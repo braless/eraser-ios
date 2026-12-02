@@ -1,0 +1,75 @@
+name: Eraser
+
+options:
+  bundleIdPrefix: com.oaife
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+    SWIFT_EMIT_LOC_STRINGS: "YES"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+
+packages:
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation.git
+    from: 0.9.19
+
+schemes:
+  Eraser:
+    build:
+      targets:
+        Eraser: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+
+targets:
+  Eraser:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Sources
+    resources:
+      - path: Resources
+    dependencies:
+      - package: ZIPFoundation
+        product: ZIPFoundation
+    info:
+      path: Config/Info.plist
+      properties:
+        CFBundleDisplayName: 消除笔
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSPhotoLibraryUsageDescription: 需要访问相册，以便你选择要消除的照片。
+        NSPhotoLibraryAddUsageDescription: 需要写入相册，以便保存消除后的照片。
+        NSCameraUsageDescription: 需要使用相机，以便拍摄要消除的照片。
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.oaife.eraser
+        PRODUCT_NAME: Eraser
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        SUPPORTS_MACCATALYST: "NO"
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: "NO"
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: "NO"

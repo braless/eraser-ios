@@ -1,0 +1,24 @@
+# Xcode
+build/
+DerivedData/
+*.xcarchive
+*.ipa
+xcuserdata/
+*.xcodeproj/
+*.xcworkspace/
+
+# macOS
+.DS_Store
+
+# Python (model export)
+__pycache__/
+*.pyc
+.venv/
+tools/weights/
+tools/out/
+
+# misc
+*.log
+
+# WorkBuddy project data
+.workbuddy-ai/
