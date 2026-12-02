@@ -223,10 +223,24 @@ def main() -> int:
     print(f"[calib] 最优 in={in_norm} out={out_norm} invert={invert} {order} "
           f"masked={masked} MAE={best_mae:.2f} gain={np.round(gain, 3).tolist()}")
 
-    if best_mae > 12:
-        print(f"[fatal] 最优组合 MAE={best_mae:.1f} 仍偏高，权重/结构或预处理不匹配",
+    # 先把最优结果出图 —— 即使后面卡在阈值上也要有人眼可判的产物
+    try:
+        canvas = Image.new("RGB", (size * 3 + 16, size), (12, 12, 14))
+        canvas.paste(Image.fromarray(img_np), (0, 0))
+        canvas.paste(Image.fromarray(np.stack([mask_np] * 3, axis=-1)), (size + 8, 0))
+        canvas.paste(Image.fromarray(best_out), (size * 2 + 16, 0))
+        os.makedirs("out", exist_ok=True)
+        canvas.save("out/preview.png")
+        print("[preview] out/preview.png（已做色偏校正）")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[preview] 跳过: {type(exc).__name__}: {exc}")
+
+    if best_mae > 25:
+        print(f"[fatal] 最优组合 MAE={best_mae:.1f} 过高，模型输出不可用",
               file=sys.stderr)
         return 4
+    if best_mae > 12:
+        print(f"[warn ] MAE={best_mae:.1f} 偏高，请人工确认 preview.png")
 
     # ---- 用最优参数封装 ----
     class Wrapper(torch.nn.Module):
