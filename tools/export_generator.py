@@ -89,14 +89,26 @@ def build_from_state_dict(repo, state, resolution, torch):
 # 归一化网格搜索
 # --------------------------------------------------------------------------- #
 
-def evaluate(model, img_np, mask_np, in_norm, out_norm, invert, size, torch, np):
-    """跑一次前向，返回 (洞外通道相关性均值, 输出图)。"""
+def evaluate(model, img_np, mask_np, cfg, size, torch, np):
+    """跑一次前向，返回 (校正后 MAE, 逐通道 gain, 校正后输出图)。
+
+    注意：不能用相关系数当评分 —— Pearson 对逐通道仿射不变，
+    整体偏色的图照样能拿 0.86。必须用校正后的像素误差。
+    """
+    in_norm, out_norm, invert, order, masked = cfg
+
     gray = mask_np.astype(np.float32) / 255.0
     if invert:
         gray = 1.0 - gray
 
-    x_img = torch.from_numpy(img_np.transpose(2, 0, 1)[None].astype(np.float32) / 255.0)
-    x_mask = torch.from_numpy(gray[None, None])
+    src = img_np.astype(np.float32) / 255.0
+    if order == "bgr":
+        src = src[..., ::-1]
+
+    x_img = torch.from_numpy(np.ascontiguousarray(src.transpose(2, 0, 1)[None]))
+    x_mask = torch.from_numpy(gray[None, None].copy())
+    if masked:
+        x_img = x_img * (1.0 - x_mask)
     if in_norm == "pm1":
         x_img = x_img * 2.0 - 1.0
 
@@ -107,18 +119,26 @@ def evaluate(model, img_np, mask_np, in_norm, out_norm, invert, size, torch, np)
 
     arr = y.detach().cpu().numpy()[0].transpose(1, 2, 0)
     arr = (arr + 1.0) * 127.5 if out_norm == "pm1to255" else arr * 255.0
+    if order == "bgr":
+        arr = arr[..., ::-1]
     out = np.clip(arr, 0, 255).astype(np.uint8)
 
     keep = mask_np < 128
-    scores = []
+    gain = np.ones(3, dtype=np.float32)
+    bias = np.zeros(3, dtype=np.float32)
     for c in range(3):
-        a = img_np[..., c][keep].astype(np.float32)
-        b = out[..., c][keep].astype(np.float32)
-        if a.std() < 1e-3 or b.std() < 1e-3:
+        s = img_np[..., c][keep].astype(np.float32)
+        d = out[..., c][keep].astype(np.float32)
+        if d.std() < 1e-3:
             continue
-        scores.append(float(np.corrcoef(a, b)[0, 1]))
+        design = np.stack([d, np.ones_like(d)], axis=1)
+        coef, *_ = np.linalg.lstsq(design, s, rcond=None)
+        gain[c], bias[c] = float(coef[0]), float(coef[1])
 
-    return (sum(scores) / len(scores) if scores else -1.0), out
+    corrected = np.clip(out.astype(np.float32) * gain + bias, 0, 255)
+    mae = float(np.abs(corrected[keep] - img_np.astype(np.float32)[keep]).mean())
+
+    return mae, gain, bias, corrected.astype(np.uint8)
 
 
 def main() -> int:
@@ -175,62 +195,37 @@ def main() -> int:
     mask_np[cy - half:cy + half, cx - half:cx + half] = 255
 
     # ---- 网格搜索 ----
-    print("[calib] 归一化网格搜索（评分 = 洞外通道相关性）")
+    print("[calib] 网格搜索（评分 = 校正后洞外 MAE，越小越好）")
     results = []
     for in_norm in ("01", "pm1"):
         for out_norm in ("x255", "pm1to255"):
             for invert in (False, True):
-                score, out = evaluate(model, img_np, mask_np, in_norm, out_norm,
-                                      invert, size, torch, np)
-                results.append((score, in_norm, out_norm, invert, out))
-                print(f"        in={in_norm:4} out={out_norm:9} invert={str(invert):5} -> {score:+.3f}")
+                for order in ("rgb", "bgr"):
+                    for masked in (False, True):
+                        cfg = (in_norm, out_norm, invert, order, masked)
+                        mae, g, b, out = evaluate(model, img_np, mask_np, cfg, size, torch, np)
+                        results.append((mae, cfg, g, b, out))
+                        print(f"        in={in_norm:3} out={out_norm:8} inv={str(invert):5} "
+                              f"{order} masked={str(masked):5} -> MAE={mae:6.2f} "
+                              f"gain={np.round(g, 2).tolist()}")
 
-    results.sort(key=lambda r: r[0], reverse=True)
-    best_score, in_norm, out_norm, invert, best_out = results[0]
-    print(f"[calib] 最优 in={in_norm} out={out_norm} invert={invert} score={best_score:+.3f}")
+    results.sort(key=lambda r: r[0])
+    best_mae, cfg, gain, bias, best_out = results[0]
+    in_norm, out_norm, invert, order, masked = cfg
+    print(f"[calib] 最优 in={in_norm} out={out_norm} invert={invert} {order} "
+          f"masked={masked} MAE={best_mae:.2f} gain={np.round(gain, 3).tolist()}")
 
-    # 相关系数对线性变换不敏感 —— 整体偏色也能拿到 0.86。
-    # 所以再逐通道最小二乘拟合 out -> src，把系统性色偏校正掉，
-    # 同一组系数应用到全图（洞内也一样），这等价于回贴时的色彩匹配。
-    keep = mask_np < 128
-    gain = np.ones(3, dtype=np.float32)
-    bias = np.zeros(3, dtype=np.float32)
-    for c in range(3):
-        src = img_np[..., c][keep].astype(np.float32)
-        dst = best_out[..., c][keep].astype(np.float32)
-        if dst.std() < 1e-3:
-            continue
-        design = np.stack([dst, np.ones_like(dst)], axis=1)
-        coef, *_ = np.linalg.lstsq(design, src, rcond=None)
-        gain[c], bias[c] = float(coef[0]), float(coef[1])
-
-    print(f"[calib] 色偏校正 gain={np.round(gain, 3).tolist()} "
-          f"bias={np.round(bias, 1).tolist()}")
-
-    corrected = np.clip(best_out.astype(np.float32) * gain + bias, 0, 255).astype(np.uint8)
-
-    scores = []
-    for c in range(3):
-        a_ = img_np[..., c][keep].astype(np.float32)
-        b_ = corrected[..., c][keep].astype(np.float32)
-        if a_.std() < 1e-3 or b_.std() < 1e-3:
-            continue
-        scores.append(float(np.corrcoef(a_, b_)[0, 1]))
-    post_score = sum(scores) / len(scores) if scores else -1.0
-    print(f"[calib] 校正后洞外相关性 {post_score:+.3f}")
-
-    if post_score < 0.9:
-        print("[fatal] 校正后仍无法还原洞外区域，权重或结构不匹配", file=sys.stderr)
+    if best_mae > 12:
+        print(f"[fatal] 最优组合 MAE={best_mae:.1f} 仍偏高，权重/结构或预处理不匹配",
+              file=sys.stderr)
         return 4
 
     # ---- 用最优参数封装 ----
     class Wrapper(torch.nn.Module):
-        def __init__(self, inner, in_norm, out_norm, invert, gain, bias):
+        def __init__(self, inner, cfg, gain, bias):
             super().__init__()
             self.inner = inner
-            self.in_norm = in_norm
-            self.out_norm = out_norm
-            self.invert = invert
+            self.in_norm, self.out_norm, self.invert, self.order, self.masked = cfg
             self.register_buffer("gain", torch.tensor(gain).view(1, 3, 1, 1))
             self.register_buffer("bias", torch.tensor(bias).view(1, 3, 1, 1))
 
@@ -238,15 +233,24 @@ def main() -> int:
             gray = mask.mean(dim=1, keepdim=True)
             if self.invert:
                 gray = 1.0 - gray
-            x = image * 2.0 - 1.0 if self.in_norm == "pm1" else image
+
+            x = torch.flip(image, dims=[1]) if self.order == "bgr" else image
+            if self.masked:
+                x = x * (1.0 - gray)
+            if self.in_norm == "pm1":
+                x = x * 2.0 - 1.0
+
             out = self.inner(torch.cat([x, gray], dim=1))
             if isinstance(out, (list, tuple)):
                 out = out[0]
+
             out = (out + 1.0) * 127.5 if self.out_norm == "pm1to255" else out * 255.0
-            # 烘进色偏校正，保证 Core ML 侧输出与训练域一致
+            if self.order == "bgr":
+                out = torch.flip(out, dims=[1])
+            # 烘进色偏校正，保证 Core ML 输出落在训练域
             return torch.clamp(out * self.gain + self.bias, 0.0, 255.0)
 
-    wrapped = Wrapper(model, in_norm, out_norm, invert, gain, bias).eval()
+    wrapped = Wrapper(model, cfg, gain, bias).eval()
 
     dummy_image = torch.zeros(1, 3, size, size)
     dummy_mask = torch.zeros(1, 3, size, size)
@@ -296,7 +300,7 @@ def main() -> int:
         canvas = Image.new("RGB", (size * 3 + 16, size), (12, 12, 14))
         canvas.paste(Image.fromarray(img_np), (0, 0))
         canvas.paste(Image.fromarray(np.stack([mask_np] * 3, axis=-1)), (size + 8, 0))
-        canvas.paste(Image.fromarray(corrected), (size * 2 + 16, 0))
+        canvas.paste(Image.fromarray(best_out), (size * 2 + 16, 0))
         os.makedirs("out", exist_ok=True)
         canvas.save("out/preview.png")
         print("[preview] out/preview.png")
