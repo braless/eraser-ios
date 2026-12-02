@@ -179,10 +179,16 @@ def main() -> int:
         def forward(self, image, mask):
             gray = mask.mean(dim=1, keepdim=True)
             if self.call_kind == "concat4":
-                return self.inner(torch.cat([image, gray], dim=1))
-            if self.call_kind == "two_3_1":
-                return self.inner(image, gray)
-            return self.inner(image, mask)
+                out = self.inner(torch.cat([image, gray], dim=1))
+            elif self.call_kind == "two_3_1":
+                out = self.inner(image, gray)
+            else:
+                out = self.inner(image, mask)
+            if isinstance(out, (list, tuple)):
+                out = out[0]
+            # coremltools 不允许给输出 ImageType 设 scale，
+            # 所以在模型内部就把 [0,1] 还原成 0-255。
+            return torch.clamp(out * 255.0, 0.0, 255.0)
 
     wrapped = Wrapper(model, kind).eval()
 
@@ -220,10 +226,8 @@ def main() -> int:
                              color_layout=ct.colorlayout.RGB),
             ],
             outputs=[
-                # 注意：输出不能指定 shape，coremltools 会从输入和图自动推断
-                ct.ImageType(name="output",
-                             scale=255.0, bias=[0.0, 0.0, 0.0],
-                             color_layout=ct.colorlayout.RGB),
+                # 输出不能指定 shape，也不能设 scale —— 模型内部已经乘回 0-255
+                ct.ImageType(name="output", color_layout=ct.colorlayout.RGB),
             ],
             convert_to="mlprogram",
             compute_precision=precision,
