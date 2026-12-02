@@ -65,7 +65,7 @@ def load_generator(repo, weights_path, resolution, torch):
     return model.eval(), "state_dict"
 
 
-def roi_box(mask, expand=3.0, min_side_ratio=0.25):
+def roi_box(mask, np, expand=3.0, min_side_ratio=0.25):
     """mask 外接框外扩成正方形，和 App 里的 ROICropper 一个思路。"""
     ys, xs = np.where(mask > 127)
     if xs.size == 0:
@@ -94,7 +94,7 @@ def run_config(model, img, mask, cfg, torch, np, size, use_roi=True):
 
     # 和官方流水线 / App 一致：先裁 mask 附近的正方形再放大到模型分辨率，
     # 否则洞在整帧里占比太小，模型会直接把原物体抄过去（幽灵）。
-    box = roi_box(mask) if use_roi else None
+    box = roi_box(mask, np) if use_roi else None
     if box:
         left, top, side = box
         sub_img = img[top:top + side, left:left + side]
