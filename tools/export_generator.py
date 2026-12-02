@@ -82,6 +82,37 @@ def roi_box(mask, np, expand=3.0, min_side_ratio=0.25):
     return left, top, side
 
 
+def normalize_separable_weights(model, torch):
+    """对齐训练版的权重归一化。
+
+    `lib/model_zoo/migan.py` 的 Conv2d.forward 里有：
+        w = w * (w.square().sum(dim=[1,2,3]) + 1e-8).rsqrt()
+    也就是每次前向都对卷积核做 L2 归一化。而 `migan_inference.py` 用的是
+    普通 nn.Conv2d，没有这一步。若 checkpoint 存的是未归一化的原始权重，
+    直接灌进推理版会得到结构对但数值全错的结果。
+
+    L2 归一化是幂等的，已归一化的权重再算一次不变，所以默认执行是安全的。
+    只处理 SeparableConv2d 的 conv1/conv2 —— fromrgb/torgb 和固定的
+    downsample/upsample filter 在训练版里本来就不归一化。
+    """
+    count = 0
+    sample = []
+    with torch.no_grad():
+        for name, module in model.named_modules():
+            if not isinstance(module, torch.nn.Conv2d) or module.weight is None:
+                continue
+            if not (name.endswith("conv1") or name.endswith("conv2")):
+                continue
+            w = module.weight
+            norm = w.square().sum(dim=[1, 2, 3], keepdim=True).sqrt()
+            if len(sample) < 3:
+                sample.append(round(float(norm.mean()), 3))
+            w.div_(norm.add(1e-8))
+            count += 1
+    print(f"[norm] 归一化 {count} 个 conv 权重，前 3 个平均范数 {sample}")
+    return model
+
+
 def run_config(model, img, mask, cfg, torch, np, size, use_roi=True):
     """按一种预处理组合跑一次，返回 (贴回原图的成品, 原始生成结果)。"""
     from PIL import Image as PILImage
@@ -199,6 +230,8 @@ def main() -> int:
     parser.add_argument("--resolution", type=int, default=512)
     parser.add_argument("--precision", choices=["fp16", "fp32"], default="fp16")
     parser.add_argument("--sample", default="1")
+    parser.add_argument("--no-normalize", action="store_true",
+                        help="跳过权重 L2 归一化（用于对比验证）")
     args = parser.parse_args()
 
     import numpy as np
@@ -220,6 +253,9 @@ def main() -> int:
 
     model, kind = load_generator(repo, pts[0], size, torch)
     print(f"[weights] {kind}")
+
+    if not args.no_normalize:
+        model = normalize_separable_weights(model, torch)
 
     # ---- 样例 + 官方结果 ----
     base, ref_path = find_reference(repo, size, args.sample)
