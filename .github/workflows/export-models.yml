@@ -38,26 +38,13 @@ jobs:
           pip install -r tools/requirements.txt
           pip install gdown
 
-      - name: Clone MI-GAN
-        run: |
-          git clone --depth 1 https://github.com/Picsart-AI-Research/MI-GAN.git MI-GAN
-          ls MI-GAN
-          ls MI-GAN/examples || true
-
-      - name: Install MI-GAN requirements
-        run: |
-          if [ -f MI-GAN/requirements.txt ]; then
-            pip install -r MI-GAN/requirements.txt || echo "::warning::MI-GAN requirements 部分安装失败，继续"
-          fi
-
       - name: Download weights
         run: |
           mkdir -p weights
           gdown --folder "https://drive.google.com/drive/folders/1xNtvN2lto0p5yFKOEEg9RioMjGrYM74w" \
-            -O weights --quiet || echo "::warning::gdown 失败（可能被限流），继续尝试"
+            -O weights --quiet || echo "::warning::gdown 失败（可能被限流）"
           echo "--- weights ---"
-          find weights -type f | head -20
-          du -sh weights || true
+          find weights -name "*.pt" -o -name "*.pkl" | head -20
 
       - name: Export and convert
         env:
@@ -65,7 +52,6 @@ jobs:
           PRECISION: ${{ inputs.precision }}
         run: |
           python tools/export_generator.py \
-            --repo MI-GAN \
             --weights weights \
             --out "out/migan-${SIZE}-${PRECISION}.mlpackage" \
             --resolution "$SIZE" \
