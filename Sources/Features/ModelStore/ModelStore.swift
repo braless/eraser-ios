@@ -126,7 +126,7 @@ final class ModelStore {
             if found.pathExtension == "mlmodelc" {
                 try FileManager.default.moveItem(at: found, to: target)
             } else {
-                let compiled = try MLModel.compileModel(at: found)
+                let compiled = try await MLModel.compileModel(at: found)
                 try FileManager.default.moveItem(at: compiled, to: target)
             }
 

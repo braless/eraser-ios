@@ -1,4 +1,5 @@
 import CoreGraphics
+import Foundation
 
 /// 一笔涂抹。坐标全部归一化到 0...1（左上角原点），与图片实际分辨率解耦。
 struct MaskStroke: Identifiable {
