@@ -2,55 +2,127 @@
 """
 MI-GAN 生成器 -> Core ML (.mlpackage)
 
-权重来源：官方 Google Drive 文件夹（gdown），里面已经有一个导出好的
-TorchScript：`migan_512_places2.pt`（约 30 MB）。优先直接用它，
-不再跑官方的 export_inference_model（那个要读 580 MB 的 .pkl，而且
-.pkl 里带 CUDA 设备信息，在 CPU runner 上会报反序列化错误）。
+权重：官方 Google Drive（gdown）里的 `migan_512_places2.pt`（29.6 MB）。
+      注意它是 **state_dict**，不是 TorchScript —— 没有计算图，
+      必须借官方仓库里的网络结构来实例化。
 
 为什么不用 HuggingFace 上的 migan_pipeline_v2.onnx：
-    那是「整条流水线」，内部用 NonZero / ReduceMin / Range 动态算裁剪框，
-    转 TorchScript 时尺寸会被固化成常量 —— 模型只对 trace 那一刻的 mask
-    位置有效。而且 onnx2torch 对图里的 Gather 直接报错
-    （indices.shape[-1]=128 > data.dim()=1）。
-
-前置条件（workflow 准备）：
-    --weights 目录下已有 gdown 下来的 migan_512_places2.pt
+    那是整条流水线，内部用 NonZero/ReduceMin/Range 动态算裁剪框，
+    trace 会把尺寸固化成常量，模型只对 trace 时的 mask 位置有效；
+    而且 onnx2torch 对图里的 Gather 直接报错。
 
 用法:
-    python tools/export_generator.py --weights weights --out out/migan-512-fp16.mlpackage
+    python tools/export_generator.py --repo MI-GAN --weights weights \
+        --out out/migan-512-fp16.mlpackage
 """
 
 import argparse
 import glob
+import importlib
 import os
 import sys
 
 
-def load_module(path, torch):
-    """优先当 TorchScript 加载，失败再当普通 nn.Module。"""
-    try:
-        module = torch.jit.load(path, map_location="cpu")
-        return module.eval(), "torchscript"
-    except Exception:  # noqa: BLE001
-        obj = torch.load(path, map_location="cpu", weights_only=False)
-        if isinstance(obj, torch.nn.Module):
-            return obj.eval(), "nn.Module"
-        raise RuntimeError(f"{path} 既不是 TorchScript 也不是 nn.Module（{type(obj)}）")
+# --------------------------------------------------------------------------- #
+# 权重加载
+# --------------------------------------------------------------------------- #
+
+def strip_prefixes(state):
+    for prefix in ("module.", "model.", "generator.", "_orig_mod.", "net."):
+        if state and all(k.startswith(prefix) for k in state):
+            print(f"[arch] 去掉前缀 {prefix}")
+            state = {k[len(prefix):]: v for k, v in state.items()}
+    return state
 
 
-def forward_arity(module) -> int:
-    """探测 forward 接受几个张量参数。"""
-    try:
-        schema = module.forward.schema
-        return sum(
-            arg.type.kind() == "Tensor" for arg in schema.arguments
-        )
-    except Exception:  # noqa: BLE001
-        return 2
+def build_from_state_dict(repo, state, resolution, torch):
+    sys.path.insert(0, repo)
+
+    module = None
+    for name in (
+        "lib.model_zoo.migan_inference",
+        "lib.model_zoo.migan",
+        "lib.model_zoo",
+    ):
+        try:
+            module = importlib.import_module(name)
+            print(f"[arch] import {name} ok")
+            break
+        except Exception as exc:  # noqa: BLE001
+            print(f"[arch] import {name} failed: {type(exc).__name__}: {exc}")
+
+    if module is None:
+        return None
+
+    classes = [n for n in dir(module) if isinstance(getattr(module, n), type)]
+    print(f"[arch] classes: {classes}")
+
+    candidates = [n for n in classes if "enerator" in n] or classes
+    print(f"[arch] candidates: {candidates}")
+
+    for name in candidates:
+        cls = getattr(module, name)
+        for kwargs in (
+            {"resolution": resolution},
+            {"img_size": resolution},
+            {"size": resolution},
+            {},
+        ):
+            try:
+                model = cls(**kwargs)
+            except Exception as exc:  # noqa: BLE001
+                print(f"[arch] {name}(**{kwargs}) -> {type(exc).__name__}: {exc}")
+                continue
+
+            try:
+                result = model.load_state_dict(state, strict=False)
+            except Exception as exc:  # noqa: BLE001
+                print(f"[arch] {name}(**{kwargs}) load -> {type(exc).__name__}: {exc}")
+                continue
+
+            missing = list(getattr(result, "missing_keys", []))
+            unexpected = list(getattr(result, "unexpected_keys", []))
+            print(f"[arch] {name}(**{kwargs}) load ok "
+                  f"missing={len(missing)} unexpected={len(unexpected)}")
+            if missing:
+                print(f"         missing sample: {missing[:5]}")
+            if unexpected:
+                print(f"         unexpected sample: {unexpected[:5]}")
+
+            if not missing and not unexpected:
+                print(f"[arch] 命中 {name}")
+                return model.eval()
+
+    return None
+
+
+# --------------------------------------------------------------------------- #
+# 调用形态探测
+# --------------------------------------------------------------------------- #
+
+def probe(model, size, torch):
+    """返回 (kind, output)。MI-GAN 生成器一般是 4 通道拼接输入。"""
+    attempts = [
+        ("concat4", lambda: model(torch.zeros(1, 4, size, size))),
+        ("two_3_1", lambda: model(torch.zeros(1, 3, size, size), torch.zeros(1, 1, size, size))),
+        ("two_3_3", lambda: model(torch.zeros(1, 3, size, size), torch.zeros(1, 3, size, size))),
+    ]
+    for kind, fn in attempts:
+        try:
+            with torch.no_grad():
+                out = fn()
+            if isinstance(out, (list, tuple)):
+                out = out[0]
+            print(f"[probe] {kind} ok -> {tuple(out.shape)}")
+            return kind, out
+        except Exception as exc:  # noqa: BLE001
+            print(f"[probe] {kind} failed: {type(exc).__name__}: {str(exc)[:120]}")
+    return None, None
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--repo", default="MI-GAN")
     parser.add_argument("--weights", default="weights")
     parser.add_argument("--out", default="out/migan-512-fp16.mlpackage")
     parser.add_argument("--resolution", type=int, default=512)
@@ -64,9 +136,6 @@ def main() -> int:
     size = args.resolution
     tag = str(size)
 
-    # ------------------------------------------------------------------ #
-    # 1. 挑权重：优先 TorchScript
-    # ------------------------------------------------------------------ #
     pts = sorted(glob.glob(os.path.join(args.weights, "**", "*.pt"), recursive=True))
     print("[weights] .pt 候选:")
     for p in pts:
@@ -74,58 +143,68 @@ def main() -> int:
 
     matched = [p for p in pts if tag in os.path.basename(p)]
     if not matched:
-        print(f"[fatal] 没有匹配分辨率 {size} 的 .pt", file=sys.stderr)
+        print(f"[fatal] 没有匹配 {size} 的 .pt", file=sys.stderr)
         return 1
 
     weights_path = matched[0]
     print(f"[weights] 选用 {weights_path}")
 
-    module, kind = load_module(weights_path, torch)
-    print(f"[weights] 加载方式 = {kind}")
+    obj = torch.load(weights_path, map_location="cpu", weights_only=False)
 
-    arity = forward_arity(module)
-    print(f"[weights] forward 张量参数个数 = {arity}")
+    if isinstance(obj, torch.nn.Module):
+        print("[weights] 直接是 nn.Module")
+        model = obj.eval()
+    elif isinstance(obj, dict):
+        print(f"[weights] 是 state_dict，共 {len(obj)} 个张量，需要网络结构")
+        state = strip_prefixes(dict(obj))
+        model = build_from_state_dict(os.path.abspath(args.repo), state, size, torch)
+        if model is None:
+            print("[fatal] 无法用官方结构加载 state_dict", file=sys.stderr)
+            return 2
+    else:
+        print(f"[fatal] 不认识的权重类型 {type(obj)}", file=sys.stderr)
+        return 2
 
-    # ------------------------------------------------------------------ #
-    # 2. 包装成 App 需要的接口：image(3ch) + mask(3ch) -> image(3ch)
-    # ------------------------------------------------------------------ #
+    kind, _ = probe(model, size, torch)
+    if kind is None:
+        print("[fatal] 模型无法调用，输入形态未知", file=sys.stderr)
+        return 3
+
     class Wrapper(torch.nn.Module):
-        def __init__(self, inner, inner_arity):
+        def __init__(self, inner, call_kind):
             super().__init__()
             self.inner = inner
-            self.inner_arity = inner_arity
+            self.call_kind = call_kind
 
         def forward(self, image, mask):
             gray = mask.mean(dim=1, keepdim=True)
-            if self.inner_arity >= 2:
+            if self.call_kind == "concat4":
+                return self.inner(torch.cat([image, gray], dim=1))
+            if self.call_kind == "two_3_1":
                 return self.inner(image, gray)
-            # 单输入版本：通常是 4 通道拼接
-            return self.inner(torch.cat([image, gray], dim=1))
+            return self.inner(image, mask)
 
-    wrapped = Wrapper(module, arity).eval()
+    wrapped = Wrapper(model, kind).eval()
 
     dummy_image = torch.zeros(1, 3, size, size)
     dummy_mask = torch.zeros(1, 3, size, size)
     dummy_mask[:, :, size // 2 - 32:size // 2 + 32, size // 2 - 32:size // 2 + 32] = 1.0
 
-    print("[trace] 封装并 trace")
+    print("[trace] torch.jit.trace")
     try:
         with torch.no_grad():
             runnable = torch.jit.trace(wrapped, (dummy_image, dummy_mask), strict=False)
     except Exception as exc:  # noqa: BLE001
         print(f"[fatal] trace 失败: {type(exc).__name__}: {exc}", file=sys.stderr)
-        return 2
+        return 4
 
     with torch.no_grad():
-        probe = runnable(dummy_image, dummy_mask)
-    if isinstance(probe, (list, tuple)):
-        probe = probe[0]
-    print(f"[trace] 输出 shape={tuple(probe.shape)} "
-          f"min={float(probe.min()):.3f} max={float(probe.max()):.3f}")
+        probe_out = runnable(dummy_image, dummy_mask)
+    if isinstance(probe_out, (list, tuple)):
+        probe_out = probe_out[0]
+    print(f"[trace] out shape={tuple(probe_out.shape)} "
+          f"min={float(probe_out.min()):.3f} max={float(probe_out.max()):.3f}")
 
-    # ------------------------------------------------------------------ #
-    # 3. 转 Core ML
-    # ------------------------------------------------------------------ #
     precision = ct.precision.FLOAT16 if args.precision == "fp16" else ct.precision.FLOAT32
 
     print(f"[coreml] converting ({args.precision}, {size}x{size})")
@@ -151,7 +230,7 @@ def main() -> int:
         )
     except Exception as exc:  # noqa: BLE001
         print(f"[fatal] coremltools 失败: {type(exc).__name__}: {exc}", file=sys.stderr)
-        return 3
+        return 5
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     mlmodel.save(args.out)
@@ -162,9 +241,7 @@ def main() -> int:
             total += os.path.getsize(os.path.join(root, name))
     print(f"[done ] {args.out}  ({total / 1e6:.1f} MB)")
 
-    # ------------------------------------------------------------------ #
-    # 4. 预览三联图（用 PyTorch 模块出图，coremltools.predict 只能在 macOS 跑）
-    # ------------------------------------------------------------------ #
+    # 预览三联图（用 torch 模块出图，coremltools.predict 只能在 macOS 跑）
     try:
         from PIL import Image
 

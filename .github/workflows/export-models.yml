@@ -38,6 +38,11 @@ jobs:
           pip install -r tools/requirements.txt
           pip install gdown
 
+      - name: Clone MI-GAN
+        run: |
+          git clone --depth 1 https://github.com/Picsart-AI-Research/MI-GAN.git MI-GAN
+          ls MI-GAN/lib/model_zoo 2>/dev/null || ls MI-GAN/lib || true
+
       - name: Download weights
         run: |
           mkdir -p weights
