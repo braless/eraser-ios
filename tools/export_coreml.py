@@ -68,8 +68,15 @@ def describe(model) -> dict:
     op_counter = Counter(node.op_type for node in graph.node)
 
     print(f"[graph] nodes={len(graph.node)} initializers={len(graph.initializer)}")
-    print(f"[graph] inputs={[i.name for i in graph.input]}")
-    print(f"[graph] outputs={[o.name for o in graph.output]}")
+    type_names = {1: "float32", 2: "uint8", 3: "int8", 6: "int32", 7: "int64", 10: "float16"}
+    for i in graph.input:
+        tt = i.type.tensor_type
+        dims = [d.dim_value or d.dim_param for d in tt.shape.dim]
+        print(f"[graph] input {i.name}: {type_names.get(tt.elem_type, tt.elem_type)} {dims}")
+    for o in graph.output:
+        tt = o.type.tensor_type
+        dims = [d.dim_value or d.dim_param for d in tt.shape.dim]
+        print(f"[graph] output {o.name}: {type_names.get(tt.elem_type, tt.elem_type)} {dims}")
     print("[graph] ops: " + ", ".join(f"{k}x{v}" for k, v in op_counter.most_common(25)))
 
     return {"ops": op_counter}
@@ -204,7 +211,11 @@ def main() -> int:
 
     size = args.size
     dummy_image = torch.rand(1, 3, size, size)
+    # 注意：不能全 0。官方管线用 NonZero 求 mask 的 bbox，
+    # 空 mask 会让 Gather 拿到空索引直接抛错。
     dummy_mask = torch.zeros(1, 3, size, size)
+    _h = size // 8
+    dummy_mask[:, :, size // 2 - _h:size // 2 + _h, size // 2 - _h:size // 2 + _h] = 1.0
 
     print("[trace] torch.jit.trace")
     try:
@@ -221,6 +232,45 @@ def main() -> int:
     if not torch.isfinite(probe).all():
         print("[fatal] output has NaN/Inf", file=sys.stderr)
         return 3
+
+    # 关键校验：官方 pipeline 用 NonZero/ReduceMin/Range 动态算裁剪框，
+    # trace 会把 Range 的尺寸固化成常量。如果不同位置的 mask 表现不一致，
+    # 说明几何被写死了，这个模型不能用。
+    print("[verify] mask 位置泛化校验")
+    generalize_ok = True
+    probe_image = torch.rand(1, 3, size, size)
+    for tag, (cx, cy, half) in {
+        "center": (size // 2, size // 2, size // 8),
+        "offset": (size // 3, size * 2 // 3, size // 14),
+    }.items():
+        m = torch.zeros(1, 3, size, size)
+        m[:, :, cy - half:cy + half, cx - half:cx + half] = 1.0
+        with torch.no_grad():
+            out = traced(probe_image, m)
+
+        if tuple(out.shape[-2:]) != (size, size):
+            print(f"        [{tag}] 输出尺寸异常 {tuple(out.shape)}")
+            generalize_ok = False
+            continue
+
+        hole_changed = (out[:, :, cy - half:cy + half, cx - half:cx + half]
+                        - probe_image[:, :, cy - half:cy + half, cx - half:cx + half]
+                        ).abs().mean().item()
+        outside_kept = (out[:, :, 0:16, 0:16] - probe_image[:, :, 0:16, 0:16]).abs().mean().item()
+        print(f"        [{tag}] hole_changed={hole_changed:.4f} outside_kept={outside_kept:.4f}")
+
+        if hole_changed < 1e-3:
+            print(f"        [{tag}] 洞内没被修改 —— 模型没生效")
+            generalize_ok = False
+        if outside_kept > 0.02:
+            print(f"        [{tag}] 洞外被改动 —— 裁剪几何被 trace 写死")
+            generalize_ok = False
+
+    if not generalize_ok:
+        print("[fatal] 该 pipeline 模型对 mask 位置不泛化，无法用于 App。"
+              "需要改用 generator-only 路线（官方 .pkl 权重 + export_inference_model）。",
+              file=sys.stderr)
+        return 5
 
     precision = ct.precision.FLOAT16 if args.precision == "fp16" else ct.precision.FLOAT32
 
