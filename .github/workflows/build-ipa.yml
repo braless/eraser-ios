@@ -61,10 +61,17 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             -quiet
 
-      - name: Package IPA
+      - name: Verify bundle
         run: |
           APP="build/Eraser.xcarchive/Products/Applications/Eraser.app"
           test -d "$APP" || { echo "::error::Eraser.app not found"; exit 1; }
+          test -f "$APP/Assets.car" || { echo "::error::Assets.car missing — asset catalog was not compiled"; exit 1; }
+          ls -la "$APP"
+          du -sh "$APP"
+
+      - name: Package IPA
+        run: |
+          APP="build/Eraser.xcarchive/Products/Applications/Eraser.app"
           mkdir -p build/Payload
           cp -R "$APP" build/Payload/
           cd build

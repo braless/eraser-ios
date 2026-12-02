@@ -39,8 +39,8 @@ targets:
     deploymentTarget: "18.0"
     sources:
       - path: Sources
-    resources:
       - path: Resources
+        buildPhase: resources
     dependencies:
       - package: ZIPFoundation
         product: ZIPFoundation
