@@ -1,0 +1,65 @@
+name: Export Models
+
+on:
+  workflow_dispatch:
+    inputs:
+      size:
+        description: "Input resolution"
+        required: true
+        default: "512"
+      precision:
+        description: "fp16 or fp32"
+        required: true
+        default: "fp16"
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    name: Export MI-GAN to CoreML
+    runs-on: macos-15
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch onnx onnx2torch coremltools numpy pillow
+
+      - name: Convert
+        run: |
+          python tools/export_coreml.py \
+            --out out/migan-${{ inputs.size }}-${{ inputs.precision }}.mlpackage \
+            --size ${{ inputs.size }} \
+            --precision ${{ inputs.precision }}
+
+      - name: Package
+        run: |
+          cd out
+          zip -qry "migan-${{ inputs.size }}-${{ inputs.precision }}.zip" \
+            "migan-${{ inputs.size }}-${{ inputs.precision }}.mlpackage"
+          ls -lh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: migan-coreml
+          path: out/migan-${{ inputs.size }}-${{ inputs.precision }}.zip
+          if-no-files-found: error
+
+      - name: Publish to models-v1 release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: models-v1
+          name: Models v1
+          body: |
+            端侧消除模型（Core ML mlpackage）。
+            App 首次使用时从这里下载。
+          files: out/migan-${{ inputs.size }}-${{ inputs.precision }}.zip
